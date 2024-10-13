@@ -67,7 +67,7 @@ export default function Hero() {
               textAlign="center"
               color="text.secondary"
             >
-              Discover our innovative dashboard, curated to deliver top-tier
+              Discover varuvahge our innovative dashboard, curated to deliver top-tier
               solutions tailored precisely to your needs. <br />
               Elevate your marketing experience with our cutting-edge features
               and services.
