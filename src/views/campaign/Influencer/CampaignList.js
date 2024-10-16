@@ -79,20 +79,20 @@ export default function CampaignList() {
           }}
         >
           <Typography
-            sx={{ fontSize: "20px", fontWeight: "bold", color: "#161a30" }}
+            sx={{ fontSize: "20px", fontWeight: "bold", color: "#495181" }}
           >
             Manage your Campaign
           </Typography>
           <Button
             sx={{
               color: "white",
-              backgroundColor: "#161a30",
-              borderColor: "#161a30",
+              backgroundColor: "#495181",
+              borderColor: "#495181",
               borderWidth: "2px",
               "&:hover": {
                 backgroundColor: "white",
-                color: "#161a30",
-                borderColor: "#161a30",
+                color: "#495181",
+                borderColor: "#495181",
                 borderWidth: "2px",
               },
             }}

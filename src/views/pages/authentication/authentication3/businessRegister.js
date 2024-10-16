@@ -217,7 +217,7 @@ const Login = () => {
                     type="submit"
                     size="large"
                     className="font-sty"
-                    sx={{ backgroundColor: "#161A30" }}
+                    sx={{ backgroundColor: "#495181" }}
                     endIcon={<SendIcon />}
                   >
                     Next

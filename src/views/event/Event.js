@@ -67,7 +67,7 @@ const checkDateFilter = (eventDate, filter) => {
         }}
       >
         <Typography
-          sx={{ fontSize: "20px", fontWeight: "bold", color: "#161a30" }}
+          sx={{ fontSize: "20px", fontWeight: "bold", color: "#495181" }}
         >
           Manage your Events
         </Typography>
@@ -76,13 +76,13 @@ const checkDateFilter = (eventDate, filter) => {
           to="/business/event/create-event"
           sx={{
             color: "white",
-            backgroundColor: "#161a30",
-            borderColor: "#161a30",
+            backgroundColor: "#495181",
+            borderColor: "#495181",
             borderWidth: "2px",
             "&:hover": {
               backgroundColor: "white",
-              color: "#161a30",
-              borderColor: "#161a30",
+              color: "#495181",
+              borderColor: "#495181",
               borderWidth: "2px",
             },
           }}
@@ -103,7 +103,7 @@ const checkDateFilter = (eventDate, filter) => {
           id="outlined-basic"
           placeholder="Search Event"
           variant="outlined"
-          sx={{ width: "75%", borderColor: "#161a30", borderWidth: "2px" }}
+          sx={{ width: "75%", borderColor: "#495181", borderWidth: "2px" }}
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />

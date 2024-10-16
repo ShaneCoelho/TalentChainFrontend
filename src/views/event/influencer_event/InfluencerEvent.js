@@ -39,7 +39,7 @@ const user=JSON.parse(localStorage.getItem('user'))
         }}
       >
         <Typography
-          sx={{ fontSize: "20px", fontWeight: "bold", color: "#161a30" }}
+          sx={{ fontSize: "20px", fontWeight: "bold", color: "#495181" }}
         >
           Manage your Events
         </Typography>
@@ -48,13 +48,13 @@ const user=JSON.parse(localStorage.getItem('user'))
           to="/influencer/event/explore"
           sx={{
             color: "white",
-            backgroundColor: "#161a30",
-            borderColor: "#161a30",
+            backgroundColor: "#495181",
+            borderColor: "#495181",
             borderWidth: "2px",
             "&:hover": {
               backgroundColor: "white",
-              color: "#161a30",
-              borderColor: "#161a30",
+              color: "#495181",
+              borderColor: "#495181",
               borderWidth: "2px",
             },
           }}
@@ -75,7 +75,7 @@ const user=JSON.parse(localStorage.getItem('user'))
           id="outlined-basic"
           placeholder="Explore Influvencers"
           variant="outlined"
-          sx={{ width: "75%", borderColor: "#161a30", borderWidth: "2px" }}
+          sx={{ width: "75%", borderColor: "#495181", borderWidth: "2px" }}
         />
 
         <FormControl sx={{ width: "22%" }}>

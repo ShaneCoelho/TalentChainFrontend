@@ -1,17 +1,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
 
-.app{
+.app {
     padding-top: 100px;
-    background-color: #161A30;
+    background-color: #495181;
     width: 100%;
     height: 95vh;
 }
-.font-sty{
+
+.font-sty {
     font-family: "Playfair Display", serif;
 }
-.app-title{
+
+.app-title {
     padding-bottom: 20px;
-    color: #161A30;
+    color: #495181;
     width: 100%;
     display: flex;
     justify-content: center;
@@ -19,32 +21,38 @@
     font-size: 30px;
     font-family: "Playfair Display", serif;
 }
-.app-container{
+
+.app-container {
     display: flex;
-    justify-content: center;
+    justify-content: space-between; /* Ensures space between the image and form */
     align-items: center;
-    
-    background-color: #161A30;
+    background-color: #495181;
+    padding: 0 50px; /* Adds padding to both sides */
 }
-.app-container img{
-    width: 400px;
+
+.form {
+    background-color: rgb(255, 255, 255);
+    width: 500px;
+    height: 500px;
 }
-.form{
-    background-color: white;
-    width: 400px;
-    height: 400px;
-}
-.form form{
-    background-color: #E98EAD;
+
+.form form {
+    background-color: #fcf5dc;
     margin: 20px;
     padding: 10px;
-    height: 300px;
+    height: 450px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
 }
-.next-bttn{
+
+.app-container img {
+    width: 500px; /* Adjust the image size as needed */
+    margin-left: 50px; /* Adds space between the form and the image */
+}
+
+.next-bttn {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -52,11 +60,10 @@
     width: 100%;
 }
 
-.acc-type-inf img{
-   width: 100%;
+.acc-type-inf img {
+    width: 100%;
 }
 
 .selected {
     border-color: white;
-  }
-  
+}

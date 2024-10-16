@@ -1,6 +1,6 @@
 import "./login.css";
 import { useEffect } from "react";
-import img2 from "./assets/Group2.png";
+// import img2 from "./assets/Group2.png";
 import img3 from "./assets/Group3.png";
 import { motion } from "framer-motion";
 import TextField from "@mui/material/TextField";
@@ -110,7 +110,7 @@ function Login() {
             ease: [0, 0.71, 0.2, 1.01],
           }}
         >
-          <img src={img2} alt="img1" />
+          {/* <img src={img2} alt="img1" /> */}
         </motion.div>
         <div className="form">
           <form onSubmit={handleSubmit}>
@@ -135,7 +135,7 @@ function Login() {
               className="font-sty"
               variant="contained"
               size="large"
-              sx={{ marginTop: "20px", backgroundColor: "#161A30" }}
+              sx={{ marginTop: "20px", backgroundColor: "#495181" }}
             >
               Login
             </Button>

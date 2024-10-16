@@ -51,7 +51,7 @@ export default function account() {
             aria-label="delete"
             size="large"
             sx={{
-              "&:hover": { backgroundColor: "#161A30", color: "white" },
+              "&:hover": { backgroundColor: "#495181", color: "white" },
             }}
           >
             <CreateIcon fontSize="inherit" />

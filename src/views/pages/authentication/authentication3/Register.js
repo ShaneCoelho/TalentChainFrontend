@@ -5,7 +5,6 @@ import SendIcon from "@mui/icons-material/Send";
 import { NavLink } from "react-router-dom";
 import { useState } from "react";
 import InputAdornment from "@mui/material/InputAdornment";
-// import FormControl from "@mui/material/FormControl";
 import OutlinedInput from "@mui/material/OutlinedInput";
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
@@ -56,7 +55,6 @@ const Register = () => {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            
           },
           body: JSON.stringify(formData),
         },
@@ -72,23 +70,18 @@ const Register = () => {
         console.log(data)
         console.log("success");
         navigate("/accounttype");
-        // Redirect to dashboard or other page
       } else {
         const errorResponse = await response.json();
-      console.log(errorResponse);
-      setUsernameError(errorResponse.username ? errorResponse.username[0] : "");
-      setEmailError(errorResponse.email ? errorResponse.email[0] : "");
-      setPassword1Error(errorResponse.password1 ? errorResponse.password1[0] : "");
-      setError(errorResponse.password1 ? errorResponse.password1[0] : "");
-      setOpenSnackbar(true);
-        
-        
+        setUsernameError(errorResponse.username ? errorResponse.username[0] : "");
+        setEmailError(errorResponse.email ? errorResponse.email[0] : "");
+        setPassword1Error(errorResponse.password1 ? errorResponse.password1[0] : "");
+        setError(errorResponse.password1 ? errorResponse.password1[0] : "");
+        setOpenSnackbar(true);
       }
     } catch (error) {
-    console.error("Error logging in:", error);
-    setError("Network error. Please try again later.");
-    setOpenSnackbar(true);
-      
+      console.error("Error logging in:", error);
+      setError("Network error. Please try again later.");
+      setOpenSnackbar(true);
     }
   };
 
@@ -96,8 +89,19 @@ const Register = () => {
     <AuthWrapper1>
       <Grid container>
         <Grid xs={6}>
-          <Box className="image-area" sx={{ height: "100vh", width: 1 }}>
-            <img src={img1} alt="img" />
+          {/* Updated Box with background color */}
+          <Box
+            className="image-area"
+            sx={{ 
+              height: "100vh", 
+              width: 1, 
+              backgroundColor: "#495181", // Set your desired background color
+              display: "flex", 
+              justifyContent: "center", 
+              alignItems: "center" 
+            }}
+          >
+            <img src={img1} alt="img" style={{ width: "100%", height: "auto" }} />
           </Box>
         </Grid>
         <Grid xs={6}>
@@ -117,7 +121,7 @@ const Register = () => {
                   Welcome to,
                 </Typography>
                 <Typography className="font-sty" sx={{ fontSize: "30px" }}>
-                  Influverse
+                  Talentify
                 </Typography>
               </Box>
 
@@ -157,10 +161,10 @@ const Register = () => {
 
                 <Box sx={{ width: "85%", marginY: "20px" }}>
                   <OutlinedInput
-                  sx={{width:1}}
+                    sx={{width:1}}
                     name="password1"
                     error={Boolean(password1Error)}
-                  helperText={password1Error}
+                    helperText={password1Error}
                     value={formData.password1}
                     onChange={handleChange}
                     id="outlined-adornment-password"
@@ -182,10 +186,10 @@ const Register = () => {
                 </Box>
                 <Box sx={{ width: "85%", marginY: "20px" }}>
                   <OutlinedInput
-                  sx={{width:1}}
+                    sx={{width:1}}
                     name="password2"
                     error={Boolean(password1Error)}
-                  helperText={password1Error}
+                    helperText={password1Error}
                     value={formData.password2}
                     onChange={handleChange}
                     id="outlined-adornment-password"
@@ -232,11 +236,11 @@ const Register = () => {
                     </Typography>
                   </Typography>
                   <Button
-                  type="submit"
+                    type="submit"
                     variant="contained"
                     size="large"
                     className="font-sty"
-                    sx={{ backgroundColor: "#161A30" }}
+                    sx={{ backgroundColor: "#495181" }}
                     endIcon={<SendIcon />}
                   >
                     Next

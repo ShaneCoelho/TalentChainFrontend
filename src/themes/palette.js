@@ -12,7 +12,7 @@ export default function themePalette(theme) {
     primary: {
       light: theme.colors?.primaryLight,
       main: theme.colors?.primaryMain,
-      dark: "#161A30",
+      dark: "#495181",
       200: theme.colors?.primary200,
       800: theme.colors?.primary800
     },
@@ -67,7 +67,7 @@ export default function themePalette(theme) {
     },
     background: {
       paper: theme.paper,
-      default: "#161A30"
+      default: "#495181"
     },
     login : {
       primary : "white"

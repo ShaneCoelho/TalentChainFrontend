@@ -59,18 +59,14 @@ export default function Hero() {
                 color: "white",
               }}
             >
-              Empower your brand&apos;s journey by connecting with influencers.
-              seamlessly
+                Web3 Talent Chain revolutionizes hiring through transparent, secure, and decentralized solutions. 
             </Typography>
             <Typography
               variant="body1"
               textAlign="center"
               color="text.secondary"
             >
-              Discover varuvahge our innovative dashboard, curated to deliver top-tier
-              solutions tailored precisely to your needs. <br />
-              Elevate your marketing experience with our cutting-edge features
-              and services.
+By connecting startups with skilled contributors, Web3 Talent Chain fosters collaboration, incentivizes quality work with cryptocurrency rewards, and drives the growth of blockchain and open-source innovation.
             </Typography>
             <Stack
               direction={{ xs: "column", sm: "row" }}
@@ -87,7 +83,7 @@ export default function Hero() {
             </Stack>
           </Stack>
           <Box
-            className="background-img"
+            className=""
             id="image"
             sx={(theme) => ({
               mt: { xs: 8, sm: 10 },

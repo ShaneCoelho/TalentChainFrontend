@@ -16,7 +16,7 @@ export default function BlogCard() {
           image="https://images.unsplash.com/photo-1547032175-7fc8c7bd15b3?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
           alt="green iguana"
         />
-        <CardContent sx={{backgroundColor:"#161A30", padding:0}}>
+        <CardContent sx={{backgroundColor:"#495181", padding:0}}>
           <Typography className='our-font' sx={{color:"white", paddingTop:"20px", fontSize:"20px"}}>
             Web 3 Marketing Suite
           </Typography>
