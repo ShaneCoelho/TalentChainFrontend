@@ -94,7 +94,7 @@ export default function Footer() {
                 }}
               />
               <ThemeProvider theme={theme}>
-              <Button variant="contained" color="secondary" sx={{ flexShrink: 0 }}>
+              <Button variant="contained" color="secondary" sx={{ flexShrink: 0, backgroundColor: 'white', color: 'black'  }}>
                 Subscribe
               </Button>
               </ThemeProvider>

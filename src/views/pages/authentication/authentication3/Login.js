@@ -1,13 +1,11 @@
 import "./login.css";
-import { useEffect } from "react";
-// import img2 from "./assets/Group2.png";
+import { useEffect, useState } from "react";
 import img3 from "./assets/Group3.png";
 import { motion } from "framer-motion";
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
-import { Typography } from "@mui/material";
+import { Typography, CircularProgress } from "@mui/material";
 import { NavLink } from "react-router-dom";
-import { useState } from "react";
 import Snackbar from "@mui/material/Snackbar";
 import { useNavigate } from "react-router-dom";
 
@@ -17,6 +15,7 @@ function Login() {
     password: "",
   });
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false); // Loading state
   const [openSnackbar, setOpenSnackbar] = useState(false);
   const [userType, setUserType] = useState(null);
   const navigate = useNavigate();
@@ -24,11 +23,16 @@ function Login() {
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
+
   const handleCloseSnackbar = () => {
     setOpenSnackbar(false);
   };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true); // Start loading animation
+    setError(""); // Clear any previous errors
+
     try {
       const response = await fetch(
         "https://influverse-backend.onrender.com/auth/login/",
@@ -40,40 +44,40 @@ function Login() {
           body: JSON.stringify(formData),
         },
       );
-      
-      console.log(response);
+
       if (response.ok) {
         const data = await response.json();
         localStorage.setItem("accessToken", data.access_token);
         localStorage.setItem("refreshToken", data.refresh_token);
         localStorage.setItem("user", JSON.stringify(data.user));
-        console.log(data.user);
-        console.log(data);
         fetchUserType();
-
-        console.log("success");
-
-        // Redirect to dashboard or other page
+        setLoading(false); // Stop loading animation
+        console.log("Login successful");
       } else {
-        const errorResponse = await response.json();
-        setError(errorResponse.message || "Please check your credentials!");
+        // const errorResponse = await response.json();
+setError("Email or Password Invalid"); // Custom error message
+
         setOpenSnackbar(true);
+        setLoading(false); // Stop loading animation
       }
     } catch (error) {
-      console.error("Error logging in:", error);
       setError("Network error. Please try again later.");
       setOpenSnackbar(true);
+      setLoading(false); // Stop loading animation
     }
   };
 
   const fetchUserType = async () => {
     try {
       const accessToken = localStorage.getItem("accessToken");
-      const response = await fetch("https://influverse-backend.onrender.com/user_is", {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
+      const response = await fetch(
+        "https://influverse-backend.onrender.com/user_is",
+        {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
         },
-      });
+      );
 
       if (response.ok) {
         const data = await response.json();
@@ -130,16 +134,52 @@ function Login() {
               type="password"
               sx={{ width: 1 }}
             />
+
+            <div className="forgot-password" style={{ marginTop: "10px" }}>
+              <Typography component={NavLink} to="/forgot-password">
+                Forgot password?
+              </Typography>
+            </div>
+
+            {/* Conditionally render loading spinner */}
+            {loading ? (
+              <div style={{ display: "flex", justifyContent: "center", marginTop: "20px" }}>
+                <CircularProgress />
+              </div>
+            ) : (
+              <Button
+                type="submit"
+                className="font-sty"
+                variant="contained"
+                size="large"
+                sx={{ marginTop: "20px", backgroundColor: "#495181", width: 1 }}
+              >
+                Login
+              </Button>
+            )}
+
+            {/* Sign in with Google button */}
             <Button
-              type="submit"
-              className="font-sty"
-              variant="contained"
+              variant="outlined"
               size="large"
-              sx={{ marginTop: "20px", backgroundColor: "#495181" }}
+              sx={{
+                marginTop: "20px",
+                width: 1,
+                borderColor: "#4285F4",
+                color: "#4285F4",
+                "&:hover": {
+                  borderColor: "#357AE8",
+                  backgroundColor: "#F5F5F5",
+                },
+              }}
+              onClick={() => {
+                // Add logic to handle Google Sign-In here
+              }}
             >
-              Login
+              Sign in with Google
             </Button>
-            <div className="next-bttn">
+
+            <div className="next-bttn" style={{ marginTop: "10px" }}>
               Create new account
               <Typography
                 sx={{ paddingLeft: "5px" }}
@@ -150,6 +190,7 @@ function Login() {
               </Typography>
             </div>
           </form>
+
           <Snackbar
             open={openSnackbar}
             autoHideDuration={6000}

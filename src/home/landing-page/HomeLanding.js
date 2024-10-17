@@ -76,9 +76,13 @@ By connecting startups with skilled contributors, Web3 Talent Chain fosters coll
               sx={{ pt: 2, width: { xs: "100%", sm: "auto" } }}
             >
               <ThemeProvider theme={theme}>
-                <Button variant="contained" color="secondary">
-                  Explore Now
-                </Button>
+              <Button 
+               variant="contained" 
+              color="secondary" 
+                sx={{ backgroundColor: 'white', color: 'black' }}
+              >
+               Explore Now
+              </Button>
               </ThemeProvider>
             </Stack>
           </Stack>
