@@ -16,29 +16,27 @@ import img1 from "./assets/register1.png";
 import "./login2.css";
 import Snackbar from "@mui/material/Snackbar";
 import { useNavigate } from "react-router-dom";
+import CircularProgress from "@mui/material/CircularProgress"; // Loading spinner
 
 const Register = () => {
-  const [showPassword, setShowPassword] = React.useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [usernameError, setUsernameError] = useState("");
   const [emailError, setEmailError] = useState("");
   const [password1Error, setPassword1Error] = useState("");
+  const [confirmPasswordError, setConfirmPasswordError] = useState(""); // Added error state for confirm password
   const [error, setError] = useState("");
   const [openSnackbar, setOpenSnackbar] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false); // To handle loading state
+
   const handleClickShowPassword = () => setShowPassword((show) => !show);
-
-  const handleCloseSnackbar = () => {
-    setOpenSnackbar(false);
-  };
-
-  const handleMouseDownPassword = (event) => {
-    event.preventDefault();
-  };
+  const handleCloseSnackbar = () => setOpenSnackbar(false);
+  const handleMouseDownPassword = (event) => event.preventDefault();
 
   const [formData, setFormData] = useState({
     username: "",
-    email:"",
+    email: "",
     password1: "",
-    password2: "",
+    password2: "", // Confirm password field
   });
 
   const navigate = useNavigate();
@@ -46,8 +44,26 @@ const Register = () => {
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    // Check if passwords match and meet criteria
+    if (formData.password1.length < 8 || formData.password1.length > 15) {
+      setPassword1Error("Password must be between 8 and 15 characters");
+      return;
+    } else {
+      setPassword1Error("");
+    }
+
+    if (formData.password1 !== formData.password2) {
+      setConfirmPasswordError("Passwords do not match");
+      return;
+    } else {
+      setConfirmPasswordError("");
+    }
+
+    setIsSubmitting(true); // Start loading
+
     try {
       const response = await fetch(
         "https://influverse-backend.onrender.com/auth/registration/",
@@ -57,18 +73,14 @@ const Register = () => {
             "Content-Type": "application/json",
           },
           body: JSON.stringify(formData),
-        },
+        }
       );
-      
+
       if (response.ok) {
         const data = await response.json();
         localStorage.setItem("accessToken", data.access_token);
         localStorage.setItem("refreshToken", data.refresh_token);
-        
-        localStorage.setItem("user", JSON.stringify(data.user) );
-        console.log(data.user)
-        console.log(data)
-        console.log("success");
+        localStorage.setItem("user", JSON.stringify(data.user));
         navigate("/accounttype");
       } else {
         const errorResponse = await response.json();
@@ -83,19 +95,20 @@ const Register = () => {
       setError("Network error. Please try again later.");
       setOpenSnackbar(true);
     }
+
+    setIsSubmitting(false); // Stop loading
   };
 
   return (
     <AuthWrapper1>
       <Grid container>
         <Grid xs={6}>
-          {/* Updated Box with background color */}
           <Box
             className="image-area"
             sx={{ 
               height: "100vh", 
               width: 1, 
-              backgroundColor: "#495181", // Set your desired background color
+              backgroundColor: "#495181", 
               display: "flex", 
               justifyContent: "center", 
               alignItems: "center" 
@@ -136,7 +149,6 @@ const Register = () => {
                 }}
               >
                 <TextField
-                  id="outlined-basic"
                   placeholder="Username"
                   variant="outlined"
                   sx={{ width: "85%", marginY: "20px" }}
@@ -147,7 +159,6 @@ const Register = () => {
                   helperText={usernameError}
                 />
                 <TextField
-                  id="outlined-basic"
                   placeholder="Email"
                   value={formData.email}
                   onChange={handleChange}
@@ -161,16 +172,14 @@ const Register = () => {
 
                 <Box sx={{ width: "85%", marginY: "20px" }}>
                   <OutlinedInput
-                    sx={{width:1}}
+                    sx={{ width: 1 }}
                     name="password1"
                     error={Boolean(password1Error)}
-                    helperText={password1Error}
                     value={formData.password1}
                     onChange={handleChange}
-                    id="outlined-adornment-password"
                     type={showPassword ? "text" : "password"}
                     endAdornment={
-                      <InputAdornment position="end" placeholder="Password">
+                      <InputAdornment position="end">
                         <IconButton
                           aria-label="toggle password visibility"
                           onClick={handleClickShowPassword}
@@ -183,19 +192,21 @@ const Register = () => {
                     }
                     placeholder="Password"
                   />
+                  <Typography variant="caption" color="error">
+                    {password1Error}
+                  </Typography>
                 </Box>
+
                 <Box sx={{ width: "85%", marginY: "20px" }}>
                   <OutlinedInput
-                    sx={{width:1}}
+                    sx={{ width: 1 }}
                     name="password2"
-                    error={Boolean(password1Error)}
-                    helperText={password1Error}
+                    error={Boolean(confirmPasswordError)}
                     value={formData.password2}
                     onChange={handleChange}
-                    id="outlined-adornment-password"
                     type={showPassword ? "text" : "password"}
                     endAdornment={
-                      <InputAdornment position="end" placeholder="Password">
+                      <InputAdornment position="end">
                         <IconButton
                           aria-label="toggle password visibility"
                           onClick={handleClickShowPassword}
@@ -208,7 +219,19 @@ const Register = () => {
                     }
                     placeholder="Confirm Password"
                   />
+                  <Typography variant="caption" color="error">
+                    {confirmPasswordError}
+                  </Typography>
                 </Box>
+
+                {/* Sign up with Google button */}
+                <Button
+                  variant="contained"
+                  sx={{ backgroundColor: "#495181", width: "85%", marginY: "10px" }}
+                  size="large"
+                >
+                  Sign Up with Google
+                </Button>
 
                 <Box
                   sx={{
@@ -235,15 +258,17 @@ const Register = () => {
                       LogIn
                     </Typography>
                   </Typography>
+
                   <Button
                     type="submit"
                     variant="contained"
                     size="large"
                     className="font-sty"
                     sx={{ backgroundColor: "#495181" }}
-                    endIcon={<SendIcon />}
+                    endIcon={isSubmitting ? <CircularProgress size={20} /> : <SendIcon />} // Add loading animation
+                    disabled={isSubmitting} // Disable button while submitting
                   >
-                    Next
+                    {isSubmitting ? "Processing..." : "Next"}
                   </Button>
                 </Box>
               </Box>
