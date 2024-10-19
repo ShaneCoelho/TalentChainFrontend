@@ -17,26 +17,25 @@ import "./login2.css";
 import Snackbar from "@mui/material/Snackbar";
 import { useNavigate } from "react-router-dom";
 import CircularProgress from "@mui/material/CircularProgress"; // Loading spinner
+import useGoogleLoginHook from './GoogleLogin/useGoogleLoginHook';
 
 const Register = () => {
   const [showPassword, setShowPassword] = useState(false);
-  const [usernameError, setUsernameError] = useState("");
   const [emailError, setEmailError] = useState("");
-  const [password1Error, setPassword1Error] = useState("");
+  const [passwordError, setPasswordError] = useState("");
   const [confirmPasswordError, setConfirmPasswordError] = useState(""); // Added error state for confirm password
   const [error, setError] = useState("");
   const [openSnackbar, setOpenSnackbar] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false); // To handle loading state
+  const [password2, setPassword2] = useState("");
 
   const handleClickShowPassword = () => setShowPassword((show) => !show);
   const handleCloseSnackbar = () => setOpenSnackbar(false);
   const handleMouseDownPassword = (event) => event.preventDefault();
 
   const [formData, setFormData] = useState({
-    username: "",
     email: "",
-    password1: "",
-    password2: "", // Confirm password field
+    password: ""
   });
 
   const navigate = useNavigate();
@@ -45,17 +44,21 @@ const Register = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  const handlePassword2 = (e) => {
+    setPassword2(e.target.value);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     // Check if passwords match and meet criteria
-    if (formData.password1.length < 8 || formData.password1.length > 15) {
-      setPassword1Error("Password must be between 8 and 15 characters");
+    if (formData.password.length < 8 || formData.password.length > 15) {
+      setPasswordError("Password must be between 8 and 15 characters");
       return;
     } else {
-      setPassword1Error("");
+      setPasswordError("");
     }
 
-    if (formData.password1 !== formData.password2) {
+    if (formData.password !== password2) {
       setConfirmPasswordError("Passwords do not match");
       return;
     } else {
@@ -66,7 +69,7 @@ const Register = () => {
 
     try {
       const response = await fetch(
-        "https://influverse-backend.onrender.com/auth/registration/",
+        "http://localhost:4000/api/auth/signup",
         {
           method: "POST",
           headers: {
@@ -78,16 +81,15 @@ const Register = () => {
 
       if (response.ok) {
         const data = await response.json();
-        localStorage.setItem("accessToken", data.access_token);
-        localStorage.setItem("refreshToken", data.refresh_token);
-        localStorage.setItem("user", JSON.stringify(data.user));
+
+        // Store the token in localStorage
+        localStorage.setItem("authToken", data.token);
         navigate("/accounttype");
       } else {
         const errorResponse = await response.json();
-        setUsernameError(errorResponse.username ? errorResponse.username[0] : "");
         setEmailError(errorResponse.email ? errorResponse.email[0] : "");
-        setPassword1Error(errorResponse.password1 ? errorResponse.password1[0] : "");
-        setError(errorResponse.password1 ? errorResponse.password1[0] : "");
+        setPasswordError(errorResponse.password ? errorResponse.password[0] : "");
+        setError(errorResponse.password ? errorResponse.password[0] : "");
         setOpenSnackbar(true);
       }
     } catch (error) {
@@ -98,6 +100,8 @@ const Register = () => {
 
     setIsSubmitting(false); // Stop loading
   };
+
+  const googleLogin = useGoogleLoginHook();
 
   return (
     <AuthWrapper1>
@@ -148,16 +152,7 @@ const Register = () => {
                   alignItems: "center",
                 }}
               >
-                <TextField
-                  placeholder="Username"
-                  variant="outlined"
-                  sx={{ width: "85%", marginY: "20px" }}
-                  name="username"
-                  value={formData.username}
-                  onChange={handleChange}
-                  error={Boolean(usernameError)}
-                  helperText={usernameError}
-                />
+              
                 <TextField
                   placeholder="Email"
                   value={formData.email}
@@ -173,9 +168,9 @@ const Register = () => {
                 <Box sx={{ width: "85%", marginY: "20px" }}>
                   <OutlinedInput
                     sx={{ width: 1 }}
-                    name="password1"
-                    error={Boolean(password1Error)}
-                    value={formData.password1}
+                    name="password"
+                    error={Boolean(passwordError)}
+                    value={formData.password}
                     onChange={handleChange}
                     type={showPassword ? "text" : "password"}
                     endAdornment={
@@ -193,7 +188,7 @@ const Register = () => {
                     placeholder="Password"
                   />
                   <Typography variant="caption" color="error">
-                    {password1Error}
+                    {passwordError}
                   </Typography>
                 </Box>
 
@@ -202,8 +197,8 @@ const Register = () => {
                     sx={{ width: 1 }}
                     name="password2"
                     error={Boolean(confirmPasswordError)}
-                    value={formData.password2}
-                    onChange={handleChange}
+                    value={password2}
+                    onChange={handlePassword2}
                     type={showPassword ? "text" : "password"}
                     endAdornment={
                       <InputAdornment position="end">
@@ -229,6 +224,7 @@ const Register = () => {
                   variant="contained"
                   sx={{ backgroundColor: "#495181", width: "85%", marginY: "10px" }}
                   size="large"
+                  onClick={googleLogin}
                 >
                   Sign Up with Google
                 </Button>

@@ -1,5 +1,5 @@
 import "./login.css";
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 import img3 from "./assets/Group3.png";
 import { motion } from "framer-motion";
 import TextField from "@mui/material/TextField";
@@ -7,11 +7,12 @@ import Button from "@mui/material/Button";
 import { Typography, CircularProgress } from "@mui/material";
 import { NavLink } from "react-router-dom";
 import Snackbar from "@mui/material/Snackbar";
+import useGoogleLoginHook from './GoogleLogin/useGoogleLoginHook';
 import { useNavigate } from "react-router-dom";
 
 function Login() {
   const [formData, setFormData] = useState({
-    username: "",
+    email: "",
     password: "",
   });
   const [error, setError] = useState("");
@@ -35,7 +36,7 @@ function Login() {
 
     try {
       const response = await fetch(
-        "https://influverse-backend.onrender.com/auth/login/",
+        "http://localhost:4000/api/auth/signin",
         {
           method: "POST",
           headers: {
@@ -47,15 +48,23 @@ function Login() {
 
       if (response.ok) {
         const data = await response.json();
-        localStorage.setItem("accessToken", data.access_token);
-        localStorage.setItem("refreshToken", data.refresh_token);
-        localStorage.setItem("user", JSON.stringify(data.user));
-        fetchUserType();
+
+        // Store the token in localStorage
+        localStorage.setItem("authToken", data.token);
+
+        if (!data.existingUser) {
+          navigate("/accounttype");
+        } else {
+          setUserType(data.role);
+          localStorage.setItem("user", data.role);
+        }
+
+        // fetchUserType();
         setLoading(false); // Stop loading animation
         console.log("Login successful");
       } else {
         // const errorResponse = await response.json();
-setError("Email or Password Invalid"); // Custom error message
+        setError("Email or Password Invalid"); // Custom error message
 
         setOpenSnackbar(true);
         setLoading(false); // Stop loading animation
@@ -67,40 +76,42 @@ setError("Email or Password Invalid"); // Custom error message
     }
   };
 
-  const fetchUserType = async () => {
-    try {
-      const accessToken = localStorage.getItem("accessToken");
-      const response = await fetch(
-        "https://influverse-backend.onrender.com/user_is",
-        {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        },
-      );
+  // const fetchUserType = async () => {
+  //   try {
+  //     const accessToken = localStorage.getItem("accessToken");
+  //     const response = await fetch(
+  //       "https://influverse-backend.onrender.com/user_is",
+  //       {
+  //         headers: {
+  //           Authorization: `Bearer ${accessToken}`,
+  //         },
+  //       },
+  //     );
 
-      if (response.ok) {
-        const data = await response.json();
-        const { is_business, is_influencer } = data;
-        setUserType(
-          is_influencer ? "influencer" : is_business ? "business" : null,
-        );
-        localStorage.setItem("user", JSON.stringify(data));
-      } else {
-        console.error("Failed to fetch user type");
-      }
-    } catch (error) {
-      console.error("Error fetching user type:", error);
-    }
-  };
+  //     if (response.ok) {
+  //       const data = await response.json();
+  //       const { is_business, is_influencer } = data;
+  //       setUserType(
+  //         is_influencer ? "influencer" : is_business ? "business" : null,
+  //       );
+  //       localStorage.setItem("user", JSON.stringify(data));
+  //     } else {
+  //       console.error("Failed to fetch user type");
+  //     }
+  //   } catch (error) {
+  //     console.error("Error fetching user type:", error);
+  //   }
+  // };
 
   useEffect(() => {
-    if (userType === "business") {
+    if (userType === "startup") {
       navigate("/business/dashboard");
-    } else if (userType === "influencer") {
+    } else if (userType === "freelancer") {
       navigate("/influencer/dashboard");
     }
   }, [userType, navigate]);
+
+  const googleLogin = useGoogleLoginHook();
 
   return (
     <div className="app">
@@ -120,10 +131,10 @@ setError("Email or Password Invalid"); // Custom error message
           <form onSubmit={handleSubmit}>
             <div className="app-title">Login</div>
             <TextField
-              name="username"
-              value={formData.username}
+              name="email"
+              value={formData.email}
               onChange={handleChange}
-              placeholder="Username"
+              placeholder="Email"
               sx={{ width: 1, marginBottom: "15px" }}
             />
             <TextField
@@ -135,11 +146,11 @@ setError("Email or Password Invalid"); // Custom error message
               sx={{ width: 1 }}
             />
 
-            <div className="forgot-password" style={{ marginTop: "10px" }}>
+            {/* <div className="forgot-password" style={{ marginTop: "10px" }}>
               <Typography component={NavLink} to="/forgot-password">
                 Forgot password?
               </Typography>
-            </div>
+            </div> */}
 
             {/* Conditionally render loading spinner */}
             {loading ? (
@@ -172,9 +183,7 @@ setError("Email or Password Invalid"); // Custom error message
                   backgroundColor: "#F5F5F5",
                 },
               }}
-              onClick={() => {
-                // Add logic to handle Google Sign-In here
-              }}
+              onClick={googleLogin}
             >
               Sign in with Google
             </Button>
