@@ -7,7 +7,7 @@ import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import "./HomeLanding.css";
-import { ReactComponent as Homesvg } from "./hom.svg";
+// import { ReactComponent as Homesvg } from "./hom.svg";
 // import SvgIcon from "@material-ui/core/SvgIcon";
 const theme = createTheme({
   palette: {
@@ -64,7 +64,7 @@ export default function Hero() {
             <Typography
               variant="body1"
               textAlign="center"
-              color="text.secondary"
+              color="white"
             >
 By connecting startups with skilled contributors, Web3 Talent Chain fosters collaboration, incentivizes quality work with cryptocurrency rewards, and drives the growth of blockchain and open-source innovation.
             </Typography>
@@ -109,7 +109,7 @@ By connecting startups with skilled contributors, Web3 Talent Chain fosters coll
           ></Box>
         </Container>
         {/* <SvgIcon> */}
-      <Homesvg />
+      {/* <Homesvg /> */}
       {/* </SvgIcon> */}
       </Box>
     </>

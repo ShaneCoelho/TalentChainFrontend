@@ -36,7 +36,7 @@ const Login = () => {
   };
 
   // Function to handle industry type selection
-  const handleIndustryTypeChange = (event, value) => {
+  const handleSkillChange = (event, value) => {
     setFormData((prevState) => ({
       ...prevState,
       industry: value,
@@ -129,7 +129,7 @@ const Login = () => {
                   Welcome to,
                 </Typography>
                 <Typography className="font-sty" sx={{ fontSize: "30px" }}>
-                  Influverse
+                  Talentify
                 </Typography>
               </Box>
               <Box
@@ -167,10 +167,10 @@ const Login = () => {
                   sx={{ width: "85%", marginY: "20px" }}
                   multiple
                   id="tags-filled"
-                  options={industryType.map((option) => option.title)}
+                  options={skills.map((option) => option.title)}
                   freeSolo
                   value={formData.industry}
-                  onChange={handleIndustryTypeChange}
+                  onChange={handleSkillChange}
                   renderTags={(value, getTagProps) =>
                     value.map((option, index) => (
                       <Chip
@@ -186,7 +186,7 @@ const Login = () => {
                       {...params}
                       variant="outlined"
                       sx={{ width: 1 }}
-                      placeholder="Industary Type"
+                      placeholder="Skills"
                     />
                   )}
                 />
@@ -238,30 +238,74 @@ const Login = () => {
 
 export default Login;
 
-const industryType = [
-  { title: "Fashion" },
-  { title: "Beauty" },
-  { title: "Electronics" },
-  { title: "Home and Furniture" },
-  { title: "Sports and Outdoor" },
-  { title: "Health and Wellness" },
-  { title: "Technology" },
-  {
-    title: "Food and Beverage",
-  },
-  { title: "Healthcare and Pharmaceuticals" },
-  { title: "Finance and Banking" },
-  {
-    title: "Travel and Hospitality",
-  },
-  {
-    title: "Entertainment and Media",
-  },
-  { title: "Automotive" },
-  { title: "Real Estate" },
-  {
-    title: "Education",
-  },
-  { title: "Non-profit and Social Causes" },
-  { title: "E-commerce" },
+const skills = [
+  { title: "AI" },
+  { title: "Android Development" },
+  { title: "Angular" },
+  { title: "Apache Kafka" },
+  { title: "Apache Spark" },
+  { title: "AWS" },
+  { title: "Babel" },
+  { title: "Big Data" },
+  { title: "Blockchain" },
+  { title: "C++" },
+  { title: "CI/CD" },
+  { title: "CircleCI" },
+  { title: "Cloud Computing" },
+  { title: "CSS" },
+  { title: "DevOps" },
+  { title: "Django" },
+  { title: "Docker" },
+  { title: "Elasticsearch" },
+  { title: "Express.js" },
+  { title: "Figma" },
+  { title: "Firebase" },
+  { title: "Flask" },
+  { title: "Flutter" },
+  { title: "Git" },
+  { title: "GitLab CI" },
+  { title: "Go" },
+  { title: "GraphQL" },
+  { title: "Hadoop" },
+  { title: "HTML" },
+  { title: "iOS Development" },
+  { title: "Java" },
+  { title: "JavaScript" },
+  { title: "Jenkins" },
+  { title: "Jest" },
+  { title: "JUnit" },
+  { title: "Kubernetes" },
+  { title: "Laravel" },
+  { title: "Machine Learning" },
+  { title: "Microservices" },
+  { title: "Mocha" },
+  { title: "MongoDB" },
+  { title: "Nginx" },
+  { title: "Next.js" },
+  { title: "Node.js" },
+  { title: "Objective-C" },
+  { title: "PostgreSQL" },
+  { title: "Python" },
+  { title: "PyTest" },
+  { title: "React" },
+  { title: "React Native" },
+  { title: "Redis" },
+  { title: "REST APIs" },
+  { title: "Ruby on Rails" },
+  { title: "Rust" },
+  { title: "SASS" },
+  { title: "Selenium" },
+  { title: "Serverless" },
+  { title: "Solidity" },
+  { title: "Spring Boot" },
+  { title: "Swift" },
+  { title: "Tailwind CSS" },
+  { title: "TDD (Test Driven Development)" },
+  { title: "TensorFlow" },
+  { title: "TypeScript" },
+  { title: "UI/UX Design" },
+  { title: "Vue.js" },
+  { title: "Web3" },
+  { title: "Webpack" }
 ];
+

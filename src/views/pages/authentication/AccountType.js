@@ -61,7 +61,7 @@ export default function AccountType() {
           onClick={() => handleOptionSelect("influencer")}
           sx={{
             width: "250px",
-            border: "0.5px solid #4f5b9b",
+            border: "0.5px solid #2e375f",
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
@@ -76,7 +76,7 @@ export default function AccountType() {
             className="font-sty"
             sx={{ color: "white", fontSize: "20px", marginTop: "60px" }}
           >
-            Influencer
+            Freelancer
           </Typography>
         </Box>
         <Box
@@ -84,7 +84,7 @@ export default function AccountType() {
           onClick={() => handleOptionSelect("marketer")}
           sx={{
             width: "250px",
-            border: "0.5px solid #4f5b9b",
+            border: "0.5px solid #2e375f",
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
@@ -99,12 +99,12 @@ export default function AccountType() {
             className="font-sty"
             sx={{ color: "white", fontSize: "20px", marginTop: "60px" }}
           >
-            Marketer
+            StartUp
           </Typography>
         </Box>
       </Box>
       <Box sx={{marginTop:"30px", width:"41%", display:"flex", alignItems:"flex-end", justifyContent:"flex-end"}}>
-        <Button sx={{backgroundColor:"#E98EAD"}} variant="contained" onClick={handleSelectionSubmit} endIcon={<SendIcon />}>
+        <Button sx={{backgroundColor:"##FFFFFF"}} variant="contained" onClick={handleSelectionSubmit} endIcon={<SendIcon />}>
           Next
         </Button>
       </Box>
