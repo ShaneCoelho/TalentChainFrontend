@@ -14,25 +14,26 @@ const MenuList = () => {
     const fetchUserType = async () => {
       try {
         // Retrieve the access token from local storage
-        const accessToken = localStorage.getItem('accessToken');
+        const accessToken = localStorage.getItem('authToken');
 
         if (!accessToken) {
           console.error('Access token not found in local storage.');
           return;
         }
 
-        const response = await fetch('https://influverse-backend.onrender.com/user_is', {
+        const response = await fetch("http://localhost:4000/api/auth/user_is", {
+          method: "POST",
           headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
+            "Authorization": `Bearer ${accessToken}`,
+          }
         });
         const data = await response.json();
 
-        // Check if user is a business or influencer
-        if (data.is_business) {
-          setUserType('business');
-        } else if (data.is_influencer) {
-          setUserType('influencer');
+        // Check if user is a startup or freelancer
+        if (data.role=='startup') {
+          setUserType('startup');
+        } else if (data.role=='freelancer') {
+          setUserType('freelancer');
         } else {
           console.error('User type not recognized.');
         }
@@ -44,7 +45,7 @@ const MenuList = () => {
     fetchUserType();
   }, []);
 
-  const navItems = userType === 'business' ? (
+  const navItems = userType === 'startup' ? (
     menuItem.items.map((item) => {
       switch (item.type) {
         case 'group':

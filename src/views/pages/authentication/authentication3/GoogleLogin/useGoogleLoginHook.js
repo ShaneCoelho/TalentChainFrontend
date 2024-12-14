@@ -10,9 +10,9 @@ const useGoogleLoginHook = () => {
 
   useEffect(() => {
     if (userType === "startup") {
-      navigate("/business/dashboard");
+      navigate("/startup/dashboard");
     } else if (userType === "freelancer") {
-      navigate("/influencer/dashboard");
+      navigate("/freelancer/dashboard");
     }
   }, [userType, navigate]);
 
@@ -23,15 +23,19 @@ const useGoogleLoginHook = () => {
         const token = result.data.token;
         const existingUser = result.data.existingUser;
         const role = result.data.role;
+        const name = result.data.name;
+        const image = result.data.image;
+
+        console.log(token)
 
         // Store the token in localStorage
-        localStorage.setItem("authToken", JSON.stringify(token));
+        localStorage.setItem("authToken", token);
 
         if (!existingUser) {
           navigate("/accounttype");
         } else {
           setUserType(role);
-          localStorage.setItem("user", role);
+          localStorage.setItem("user", JSON.stringify({role: role, image: image, name: name}));
         }
 
         console.log("Google Login Successful");

@@ -85,7 +85,7 @@ const Login = () => {
         localStorage.setItem("user", JSON.stringify(response.data));
 
         console.log("success");
-        navigate("/business/dashboard");
+        navigate("/startup/dashboard");
       } else {
         const errorResponse = await response.json();
         setError(errorResponse.message || "Something went wrong!");

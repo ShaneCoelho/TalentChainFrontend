@@ -80,12 +80,12 @@ const ProtectedRoute = ({ children }) => {
     const navigate = useNavigate();
   
     useEffect(() => {
-      if (!isLoading && (!authToken || userType !== 'business')) {
+      if (!isLoading && (!authToken || userType !== 'startup')) {
         navigate('/login'); // Redirect to login if authToken is missing or userType is not 'business' after loading
       }
     }, [authToken, userType, isLoading, navigate]);
   
-    return isLoading ? null : userType === 'business' ? children : null; // Render children if isLoading is false and userType is 'business'
+    return isLoading ? null : userType === 'startup' ? children : null; // Render children if isLoading is false and userType is 'business'
   };
   
   ProtectedRoute.propTypes = {
@@ -95,7 +95,7 @@ const ProtectedRoute = ({ children }) => {
 // ==============================|| MAIN ROUTING ||============================== //
 
 const MainRoutes = {
-  path: "/business",
+  path: "/startup",
   element: <MainLayout />,
   children: [
     {

@@ -56,7 +56,7 @@ function Login() {
           navigate("/accounttype");
         } else {
           setUserType(data.role);
-          localStorage.setItem("user", data.role);
+          localStorage.setItem("user", JSON.stringify({role: data.role, image: data.image, name: data.name}));
         }
 
         // fetchUserType();
@@ -105,9 +105,9 @@ function Login() {
 
   useEffect(() => {
     if (userType === "startup") {
-      navigate("/business/dashboard");
+      navigate("/startup/dashboard");
     } else if (userType === "freelancer") {
-      navigate("/influencer/dashboard");
+      navigate("/freelancer/dashboard");
     }
   }, [userType, navigate]);
 

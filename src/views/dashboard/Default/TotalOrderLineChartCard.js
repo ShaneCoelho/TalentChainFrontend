@@ -8,7 +8,6 @@ import LocalMallOutlinedIcon from '@mui/icons-material/LocalMallOutlined';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import ChartDataMonth from './chart-data/total-order-month-line-chart';
 import ChartDataYear from './chart-data/total-order-year-line-chart';
-import axios from 'axios';
 
 const CardWrapper = styled(MainCard)(({ theme }) => ({
   backgroundColor: theme.palette.primary.dark,
@@ -52,56 +51,44 @@ const CardWrapper = styled(MainCard)(({ theme }) => ({
   }
 }));
 
-const TotalOrderLineChartCard = ({data}) => {
+const TotalOrderLineChartCard = () => {
   const theme = useTheme();
-  const [isLoading, setIsLoading] = useState(true);
-  const [subscribersData, setSubscribersData] = useState(data);
-  const [subscribersGainedMonthly, setSubscribersGainedMonthly] = useState(data);
+  const [isLoading, setIsLoading] = useState(false);
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        // Fetch access tokens from local storage
-        const accessToken = localStorage.getItem('youtubeAccessToken');
-        const refreshToken = localStorage.getItem('youtubeRefreshToken');
+  // Dummy data
+  const dummySubscribersData = {
+    monthlyAnalytics: [
+      { month: 'Jan', subscribersGained: 100 },
+      { month: 'Feb', subscribersGained: 150 },
+      { month: 'Mar', subscribersGained: 120 },
+      { month: 'Apr', subscribersGained: 180 },
+      { month: 'May', subscribersGained: 200 },
+      { month: 'Jun', subscribersGained: 170 },
+      { month: 'Jul', subscribersGained: 220 },
+      { month: 'Aug', subscribersGained: 130 },
+      { month: 'Sep', subscribersGained: 140 },
+      { month: 'Oct', subscribersGained: 110 },
+      { month: 'Nov', subscribersGained: 160 },
+      { month: 'Dec', subscribersGained: 190 }
+    ],
+    overallChannelAnalytics: {
+      subscribersGained: 1870
+    }
+  };
 
-        const response = await axios.get('http://localhost:7000/data', {
-          headers: {
-            'auth-token': `${accessToken}`,
-            'refresh-token': refreshToken ,
-          }
-        });
-
-        const data = response.data;
-        console.log(data)
-        setSubscribersData(data);
-          // Ensure subscribersData is not null before accessing its properties
-  const subscribersGainedMonthly = subscribersData?.monthlyAnalytics.reduce((total, data) => total + data.subscribersGained, 0) ?? 0;
-  const subscribersGainedYearly = subscribersData?.overallChannelAnalytics?.subscribersGained ?? 0;
-  setSubscribersGainedMonthly(subscribersGainedMonthly)
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; // Example months array
-   // eslint-disable-next-line  
-  const chartDataMonth = ChartDataMonth(subscribersGainedMonthly, months);
-  // eslint-disable-next-line
-  const chartDataYear = ChartDataYear(subscribersGainedYearly);
-        setIsLoading(false);
-
-      } catch (error) {
-        console.error('Error fetching data:', error);
-        setIsLoading(false);
-  
-      }
-    };
-
-    fetchData(data);
-  }, [data]);
+  const [subscribersData] = useState(dummySubscribersData);
+  const [subscribersGainedMonthly, setSubscribersGainedMonthly] = useState(
+    dummySubscribersData.monthlyAnalytics.reduce((total, data) => total + data.subscribersGained, 0)
+  );
 
   const [timeValue, setTimeValue] = useState(false);
   const handleChangeTime = (event, newValue) => {
     setTimeValue(newValue);
   };
 
-
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const chartDataMonth = ChartDataMonth(subscribersGainedMonthly, months);
+  const chartDataYear = ChartDataYear(subscribersData.overallChannelAnalytics.subscribersGained);
 
   return (
     <>
@@ -155,7 +142,9 @@ const TotalOrderLineChartCard = ({data}) => {
                     <Grid container alignItems="center">
                       <Grid item>
                         <Typography sx={{ fontSize: '2.125rem', fontWeight: 500, mr: 1, mt: 1.75, mb: 0.75 }}>
-                          {timeValue ? subscribersGainedMonthly : subscribersGainedMonthly}
+                          {timeValue
+                            ? subscribersGainedMonthly
+                            : subscribersData.overallChannelAnalytics.subscribersGained}
                         </Typography>
                       </Grid>
                       <Grid item>
@@ -184,7 +173,7 @@ const TotalOrderLineChartCard = ({data}) => {
                     </Grid>
                   </Grid>
                   <Grid item xs={6}>
-                    {timeValue ? <Chart {...ChartDataMonth} /> : <Chart {...ChartDataMonth} />}
+                    {timeValue ? <Chart {...chartDataMonth} /> : <Chart {...chartDataYear} />}
                   </Grid>
                 </Grid>
               </Grid>

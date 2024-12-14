@@ -1,20 +1,16 @@
 import PropTypes from 'prop-types';
-// import { useState } from 'react';
 import React, { useState, useEffect } from 'react';
 // material-ui
 import { useTheme } from '@mui/material/styles';
 import { Avatar, Button, CardActions, CardContent, Divider, Grid, Typography } from '@mui/material';
 
 // project imports
-
 import MainCard from 'ui-component/cards/MainCard';
 import SkeletonPopularCard from 'ui-component/cards/Skeleton/PopularCard';
 import { gridSpacing } from 'store/constant';
 
 // assets
 import ChevronRightOutlinedIcon from '@mui/icons-material/ChevronRightOutlined';
-//eslint-disable-next-line
-import KeyboardArrowRightIcon from '@mui/icons-material/KeyboardArrowRight';
 import KeyboardArrowLeftIcon from '@mui/icons-material/KeyboardArrowLeft';
 
 // ==============================|| DASHBOARD DEFAULT - POPULAR CARD ||============================== //
@@ -22,29 +18,34 @@ import KeyboardArrowLeftIcon from '@mui/icons-material/KeyboardArrowLeft';
 const PopularCard = ({ isLoading }) => {
   const theme = useTheme();
   const [transactions, setTransactions] = useState([]);
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const user = JSON.parse(localStorage.getItem('user'));
-        let url;
-        if (user.business && user.business.length > 0) {
-          url = `http://127.0.0.1:8000/api/interface-business/${user.business[0].slug}/campaign-influencer/`;
-        } else if (user.influencer && user.influencer.length > 0) {
-          url = `https://influverse-backend.onrender.com/api/interface-influence/${user.influencer[0].slug}/campaign-influencer/`;
-        } else {
-          // Handle the case when user data is not present in localStorage or doesn't match expected structure
-          return;
-        }
-        const response = await fetch(url);
-        const data = await response.json();
-        setTransactions(data.filter(transaction => transaction.transaction_id !== null));
-      } catch (error) {
-        console.error('Error fetching data:', error);
-      }
-    };
 
-    fetchData();
+  useEffect(() => {
+    // Dummy data for transactions
+    const dummyTransactions = [
+      {
+        id: 1,
+        campaign: { name: 'Campaign A' },
+        cost: 0.5,
+        transaction_id: 'TX12345',
+      },
+      {
+        id: 2,
+        campaign: { name: 'Campaign B' },
+        cost: 1.2,
+        transaction_id: 'TX67890',
+      },
+      {
+        id: 3,
+        campaign: { name: 'Campaign C' },
+        cost: 0.9,
+        transaction_id: 'TX11121',
+      },
+    ];
+    
+    // Set the dummy data
+    setTransactions(dummyTransactions);
   }, []);
+
   return (
     <>
       {isLoading ? (

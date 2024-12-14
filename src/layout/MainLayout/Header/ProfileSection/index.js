@@ -49,10 +49,47 @@ const ProfileSection = () => {
   const customization = useSelector((state) => state.customization);
   const navigate = useNavigate();
   // eslint-disable-next-line
+
+
+  // const storedUser = JSON.parse(localStorage.getItem('user'));
+  // const name = storedUser?.business ? storedUser.business[0].name : storedUser?.influencer ? storedUser.influencer[0].name : 'Guest';
+  // const avatar = storedUser?.business ? storedUser.business[0].image : storedUser?.influencer ? storedUser.influencer[0].image : User1;
+  // const type =storedUser?.business ? "Business" : storedUser?.influencer ? "Influencer" : 'Guest';
+
+
+  // const storedUser = {
+  //   influencer: [
+  //     {
+  //       id: 1,
+  //       name: "John Doe",
+  //       image: "https://example.com/avatar.jpg",
+  //       email: "john@example.com",
+  //       phone: "123-456-7890",
+  //       website: "www.johndoe.com",
+  //       address: "123 Main St",
+  //       country: "USA",
+  //       description: "Tech and gaming influencer",
+  //       instagram: "https://instagram.com/johndoe",
+  //       facebook: "https://facebook.com/johndoe",
+  //       annual_revenue: 50000,
+  //       industry: "Tech",
+  //       pincode: "90210",
+  //       user: 1
+  //     }
+  //   ]
+  // };
+  
+  // Extracting values from the dummy influencer data
+  // const name = storedUser.influencer ? storedUser.influencer[0].name : 'Guest';
+  // const avatar = storedUser.influencer ? storedUser.influencer[0].image : User1;
+  // const type = "Influencer";
+
   const storedUser = JSON.parse(localStorage.getItem('user'));
-  const name = storedUser?.business ? storedUser.business[0].name : storedUser?.influencer ? storedUser.influencer[0].name : 'Guest';
-  const avatar = storedUser?.business ? storedUser.business[0].image : storedUser?.influencer ? storedUser.influencer[0].image : User1;
-  const type =storedUser?.business ? "Business" : storedUser?.influencer ? "Influencer" : 'Guest';
+
+// Extract values with default fallbacks
+  const type = storedUser?.role || 'Guest';
+  const name = storedUser?.name || 'Guest'; 
+  const avatar = storedUser?.image || User1; 
   const [selectedIndex, setSelectedIndex] = useState(-1);
   const [open, setOpen] = useState(false);
   /**
