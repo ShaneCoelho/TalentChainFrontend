@@ -1,183 +1,112 @@
-import React, { useState, useEffect } from "react";
-import { Box } from "@mui/system";
-import { Typography } from "@mui/material";
-import Button from "@mui/material/Button";
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableCell from "@mui/material/TableCell";
-import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import TablePagination from "@mui/material/TablePagination";
-import TableRow from "@mui/material/TableRow";
-import Paper from "@mui/material/Paper";
-import { NavLink } from "react-router-dom";
-import Dialog from "@mui/material/Dialog";
-import DialogContent from "@mui/material/DialogContent";
-import DialogTitle from "@mui/material/DialogTitle";
-import CampaignRequest from "./CampaignRequest";
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+import { useNavigate, NavLink } from "react-router-dom";
+import { Grid, Card, CardContent, Typography, Avatar, CircularProgress, Container, TextField, Button, Box, Chip } from "@mui/material";
+import { Search, CalendarToday } from "@mui/icons-material";
+import { SiEthereum } from "react-icons/si";
 
-export default function CampaignList() {
+
+const CampaignList = () => {
   const [campaigns, setCampaigns] = useState([]);
-  const [page, setPage] = useState(0);
-  const [rowsPerPage, setRowsPerPage] = useState(5);
-  const user = JSON.parse(localStorage.getItem("user"));
+  const [loading, setLoading] = useState(true);
+  const [searchTerm, setSearchTerm] = useState("");
+  const navigate = useNavigate();
 
   useEffect(() => {
-    const fetchData = async () => {
+    const fetchCampaigns = async () => {
       try {
-        const response = await fetch(
-          `https://influverse-backend.onrender.com/api/interface-influence/${user.influencer[0].slug}/campaign/status-info-influencer/list/`,
-        );
-        const data = await response.json();
-        setCampaigns(data);
+        const response = await axios.post("http://localhost:4000/api/freelancer/explore-campaigns");
+        setCampaigns(response.data);
       } catch (error) {
-        console.error("Error fetching data:", error);
+        console.error("Error fetching campaigns", error);
+      } finally {
+        setLoading(false);
       }
     };
+    fetchCampaigns();
+  }, []);
 
-    fetchData();
-  }, [user.business]);
+  const filteredCampaigns = campaigns.filter(campaign => 
+    campaign.campaignName.toLowerCase().includes(searchTerm.toLowerCase())
+  );
 
-  const handleChangePage = (event, newPage) => {
-    setPage(newPage);
-  };
-
-  const handleChangeRowsPerPage = (event) => {
-    setRowsPerPage(parseInt(event.target.value, 10));
-    setPage(0);
-  };
-
-  const [open, setOpen] = React.useState(false);
-
-  const handleClickOpen = () => {
-    setOpen(true);
-  };
-
-  const handleClose = () => {
-    setOpen(false);
-  };
-  const fetchData = async () => {
-    try {
-      const response = await fetch(
-        `https://influverse-backend.onrender.com/api/interface-influence/${user.influencer[0].slug}/campaign/status-info-influencer/list/`
-      );
-      const data = await response.json();
-      setCampaigns(data);
-    } catch (error) {
-      console.error("Error fetching data:", error);
-    }
+  const handleViewCampaign = (startupId, campaignId) => {
+    navigate(`/campaign/${startupId}/${campaignId}`);
   };
 
   return (
-    <React.Fragment>
-      <Box>
-        <Box
-          sx={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-          }}
-        >
-          <Typography
-            sx={{ fontSize: "20px", fontWeight: "bold", color: "#495181" }}
-          >
-            Manage your Campaign
-          </Typography>
-          <Button
-            sx={{
-              color: "white",
-              backgroundColor: "#495181",
-              borderColor: "#495181",
-              borderWidth: "2px",
-              "&:hover": {
-                backgroundColor: "white",
-                color: "#495181",
-                borderColor: "#495181",
-                borderWidth: "2px",
-              },
-            }}
-            variant="outlined"
-            onClick={handleClickOpen}
-          >
-            Campaign Requests
-          </Button>
-        </Box>
-
-        <Dialog
-          open={open}
-          onClose={handleClose}
-          PaperProps={{
-            component: "form",
-          }}
-          maxWidth="md"
-          fullWidth
-        >
-          <DialogTitle>Campaign Request</DialogTitle>
-          <DialogContent>
-          {campaigns.filter((campaign) => campaign.confirmed === false && campaign.status !="Rejected").map((campaign) => (
-              <CampaignRequest
-                key={campaign.id}
-                businessName={campaign.business.name}
-                campaignName={campaign.campaign.name}
-                campaignId={campaign.campaign.id}
-                amount = {campaign.cost}
-                slug={user.influencer[0].slug}
-                onAccept={fetchData}
-              />
-            ))}
-          </DialogContent>
-        </Dialog>
-
-        <Box sx={{ width: "100%", marginTop: "30px" }}>
-          <Paper sx={{ width: "100%", mb: 2 }}>
-            <TableContainer>
-              <Table
-                sx={{ minWidth: 750 }}
-                aria-labelledby="tableTitle"
-                size="medium"
-              >
-                <TableHead>
-                  <TableRow>
-                    <TableCell>Campaign Name</TableCell>
-                    <TableCell>Start Date</TableCell>
-                    <TableCell>End Date</TableCell>
-                    <TableCell>Budget</TableCell>
-                    <TableCell>Status</TableCell>
-                  </TableRow>
-                </TableHead>
-                <TableBody>
-                  {campaigns
-                  .filter((campaign) => campaign.confirmed === true)
-                    .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                    .map((campaign) => (
-                      <TableRow
-                        key={campaign.id}
-                        component={NavLink}
-                        to={`/influencer/campaign/${campaign.business.slug}/${campaign.campaign.id}`}
-                        sx={{ cursor: "pointer", textDecoration: "none" }}
-                      >
-                        <TableCell>{campaign.campaign.name}</TableCell>
-                        <TableCell>{campaign.campaign.start_date}</TableCell>
-                        <TableCell>{campaign.campaign.end_date}</TableCell>
-                        <TableCell>{campaign.campaign.budget}</TableCell>
-                        <TableCell>{campaign.confirmed ? "Confirmed" : "Pending"}</TableCell>
-                      </TableRow>
-                    ))}
-                </TableBody>
-              </Table>
-            </TableContainer>
-            <TablePagination
-              rowsPerPageOptions={[5, 10, 25]}
-              component="div"
-              count={campaigns.filter((campaign) => campaign.confirmed === true).length}
-              rowsPerPage={rowsPerPage}
-              page={page}
-              onPageChange={handleChangePage}
-              onRowsPerPageChange={handleChangeRowsPerPage}
-            />
-          </Paper>
-        </Box>
+    <>
+    <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+    <Typography sx={{ fontSize: "20px", fontWeight: "bold", color: "#495181" }} >Explore Campaigns</Typography>
+    <Button component={NavLink} to="/business/campaign/create-campaign" sx={{ color: "white", backgroundColor: '#495181', borderColor: "#495181", borderWidth: "2px", '&:hover': { backgroundColor: "white", color: "#495181", borderColor: "#495181", borderWidth: "2px" } }} variant="outlined">Manage Campaign</Button>
+  </Box>
+    <Container sx={{ mt: 4, backgroundColor: "#f8f9ff", borderRadius: 4, p: 4, boxShadow: 2 }}>
+      <Box display="flex" alignItems="center" mb={3}>
+        <Search sx={{ mr: 1, color: "gray" }} />
+        <TextField 
+          fullWidth 
+          placeholder="Search campaigns" 
+          variant="outlined" 
+          value={searchTerm} 
+          onChange={(e) => setSearchTerm(e.target.value)}
+        />
       </Box>
-    </React.Fragment>
+      {loading ? (
+        <Grid container justifyContent="center">
+          <CircularProgress />
+        </Grid>
+      ) : (
+        <Grid container spacing={3}>
+          {filteredCampaigns.map((campaign) => (
+            <Grid item xs={12} sm={6} md={4} key={campaign.campaignId}>
+              <Card sx={{ p: 2, borderRadius: 3, display: "flex", alignItems: "center", gap: 2, boxShadow: 3, backgroundColor: "white", height: 320 }}>
+                <Avatar 
+                  src={campaign.startupImage} 
+                  alt={campaign.startupName} 
+                  sx={{ width: 110, height: 110, border: "3px solid #ddd" }}
+                />
+                <CardContent sx={{ flexGrow: 1 }}>
+                  <Typography variant="h6" fontWeight="bold">
+                    {campaign.campaignName}
+                  </Typography>
+                  <Typography variant="body2" color="textSecondary" fontWeight="bold">
+                    {campaign.startupName}
+                  </Typography>
+                  <Box display="flex" alignItems="center" mt={1} gap={1}>
+                    <CalendarToday fontSize="small" color="primary" />
+                    <Typography variant="body2" color="textSecondary">
+                      {campaign.campaignStartDate}
+                    </Typography>
+                  </Box>
+                  <Box display="flex" alignItems="center" mt={1} gap={1}>
+                    <Chip label="Budget" variant="outlined" size="small" />
+                    <Typography variant="body2" fontWeight="bold" color="textSecondary" display="flex" alignItems="center">
+                      {campaign.campaignBudget} <SiEthereum size={14} color="#3C3C3D" />
+                    </Typography>
+                  </Box>
+                  <Box mt={2} display="flex" flexWrap="wrap" gap={1}>
+                    {campaign.skills.slice(0, 4).map((skill, index) => (
+                      <Chip key={index} label={skill} variant="outlined" sx={{ fontSize: "0.8rem", fontWeight: "bold", color: "#5a67d8", borderColor: "#c3dafe", backgroundColor: "#ebf4ff" }} />
+                    ))}
+                  </Box>
+                  <Button 
+                    variant="contained" 
+                    color="primary" 
+                    fullWidth
+                    onClick={() => handleViewCampaign(campaign.startupId, campaign.campaignId)}
+                    sx={{ mt: 2, borderRadius: 20, textTransform: "none", fontWeight: "bold" }}
+                  >
+                    View Campaign
+                  </Button>
+                </CardContent>
+              </Card>
+            </Grid>
+          ))}
+        </Grid>
+      )}
+    </Container>
+    </>
   );
-}
+};
+
+export default CampaignList;
