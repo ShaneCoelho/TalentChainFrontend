@@ -1,5 +1,5 @@
 import * as React from "react";
-import { alpha } from "@mui/material";
+{/* import { alpha } from "@mui/material";*/}
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -86,7 +86,7 @@ By connecting startups with skilled contributors, Web3 Talent Chain fosters coll
               </ThemeProvider>
             </Stack>
           </Stack>
-          <Box
+{/*         <Box
             className=""
             id="image"
             sx={(theme) => ({
@@ -106,7 +106,7 @@ By connecting startups with skilled contributors, Web3 Talent Chain fosters coll
                   ? `0 0 12px 8px ${alpha("#9CCCFC", 0.2)}`
                   : `0 0 24px 12px ${alpha("#033363", 0.2)}`,
             })}
-          ></Box>
+          ></Box>*/}
         </Container>
         {/* <SvgIcon> */}
       {/* <Homesvg /> */}
