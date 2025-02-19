@@ -13,9 +13,11 @@ import "./login2.css";
 const StartupRegistration = () => {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
-    startupName: "",
-    registrationNumber: "",
-    companyTypes: [],
+    name: "",
+    regno: "",
+    companytype: [],
+    existingUser: true,
+    role: "startup",
   });
 
   // Handle input field changes
@@ -31,7 +33,7 @@ const StartupRegistration = () => {
   const handleCompanyTypeChange = (event, value) => {
     setFormData((prevState) => ({
       ...prevState,
-      companyTypes: value,
+      companytype: value,
     }));
   };
 
@@ -42,32 +44,41 @@ const StartupRegistration = () => {
     try {
       const accessToken = localStorage.getItem("authToken");
 
+      // Check if access token exists
       if (accessToken) {
+        // Use the access token for further operations
         console.log("Access Token:", accessToken);
       } else {
-        console.log("Access token not found in local storage.");
+        console.log("Access token not found in local storage.");
       }
-
-      const response = await fetch("http://localhost:4000/api/startup/register", {
+      // Make a POST request to your server endpoint
+      const response = await fetch("http://localhost:4000/api/startup/startupregister", {
         method: "POST",
         headers: {
           "Authorization": `Bearer ${accessToken}`,
-          "Content-Type": "application/json",
+          'Content-Type': 'application/json',
         },
         body: JSON.stringify(formData),
       });
+      
 
-      if (response.status === 200) {
+      if (response.status===200) {
+
         const data = await response.json();
-        console.log(data);
+
+        console.log(data)
         localStorage.setItem("user", JSON.stringify(data));
-        console.log("Registration successful");
+     
+        console.log("success");
         navigate("/startup/dashboard");
       } else {
         const errorResponse = await response.json();
-        console.error(errorResponse.message || "Something went wrong!");
+    setError(errorResponse.message || 'Something went wrong!');
+    setOpenSnackbar(true);
       }
+        // Redirect to dashboard or other page
     } catch (error) {
+      // Handle error
       console.error("Error:", error);
     }
   };
@@ -111,19 +122,19 @@ const StartupRegistration = () => {
                 }}
               >
                 <TextField
-                  name="startupName"
+                  name="name"
                   placeholder="Startup Name"
                   variant="outlined"
-                  value={formData.startupName}
+                  value={formData.name}
                   required
                   onChange={handleFormChange}
                   sx={{ width: "85%", marginY: "20px" }}
                 />
                 <TextField
-                  name="registrationNumber"
+                  name="regno"
                   placeholder="Startup Registration Number"
                   variant="outlined"
-                  value={formData.registrationNumber}
+                  value={formData.regno}
                   required
                   onChange={handleFormChange}
                   sx={{ width: "85%", marginY: "20px" }}
@@ -132,9 +143,9 @@ const StartupRegistration = () => {
                   sx={{ width: "85%", marginY: "20px" }}
                   multiple
                   id="company-types"
-                  options={companyTypes.map((option) => option.title)}
+                  options={companytype.map((option) => option.title)}
                   freeSolo
-                  value={formData.companyTypes}
+                  value={formData.companytype}
                   onChange={handleCompanyTypeChange}
                   renderTags={(value, getTagProps) =>
                     value.map((option, index) => (
@@ -201,7 +212,7 @@ const StartupRegistration = () => {
 
 export default StartupRegistration;
 
-const companyTypes = [
+const companytype = [
   { title: "IT services and consulting company" },
   { title: "Software development company" },
   { title: "Cloud service provider company" },
