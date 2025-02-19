@@ -7,14 +7,14 @@ import { Typography } from '@mui/material';
 
 
 
-function EventRequest({ influencerName, userName, slug, event, influencerId , reloadInfluencers}) {
+function EventRequest({ freelancerName, userName, slug, event, freelancerId , reloadfreelancers}) {
 
   const [accepted, setAccepted] = useState(false);
   const [rejected, setRejected] = useState(false);
 
   const handleAccept = async () => {
     try {
-      const response = await fetch(`https://influverse-backend.onrender.com/api/interface-buisness/${slug}/events/status-info/${event}/${influencerId}/`, {
+      const response = await fetch(`https://influverse-backend.onrender.com/api/interface-buisness/${slug}/events/status-info/${event}/${freelancerId}/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -26,7 +26,7 @@ function EventRequest({ influencerName, userName, slug, event, influencerId , re
 
       if (response.ok) {
         setAccepted(true);
-        reloadInfluencers();
+        reloadfreelancers();
         // You can perform additional actions here upon successful acceptance
       } else {
         throw new Error('Failed to accept event');
@@ -38,7 +38,7 @@ function EventRequest({ influencerName, userName, slug, event, influencerId , re
   };
   const handleReject = async () => {
     try {
-      const response = await fetch(`https://influverse-backend.onrender.com/api/interface-buisness/${slug}/events/status-info/${event}/${influencerId}/`, {
+      const response = await fetch(`https://influverse-backend.onrender.com/api/interface-buisness/${slug}/events/status-info/${event}/${freelancerId}/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -50,7 +50,7 @@ function EventRequest({ influencerName, userName, slug, event, influencerId , re
 
       if (response.ok) {
         setRejected(true);
-        reloadInfluencers();
+        reloadfreelancers();
         // You can perform additional actions here upon successful acceptance
       } else {
         throw new Error('Failed to accept event');
@@ -73,7 +73,7 @@ function EventRequest({ influencerName, userName, slug, event, influencerId , re
     <Box sx={{ display: 'flex', justifyContent:"space-between" , width:1, padding:"20px" }}>
       <Box>
         <Typography sx={{fontWeight:"bold", fontSize:16}}>
-        {influencerName}
+        {freelancerName}
         </Typography>
         <Typography>
         {userName}

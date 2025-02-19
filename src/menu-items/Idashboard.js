@@ -15,7 +15,7 @@ const dashboard = {
       id: 'default',
       title: 'Dashboard',
       type: 'item',
-      url: '/influencer/dashboard',
+      url: '/freelancer/dashboard',
       icon: icons.IconDashboard,
       breadcrumbs: false
     },

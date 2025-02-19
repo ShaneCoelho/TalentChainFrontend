@@ -8,7 +8,7 @@ import { Typography } from '@mui/material';
 
 
 
-function EventRequest({influencerName,userName}) {
+function EventRequest({freelancerName,userName}) {
   return (
     <>
     <Card sx={{ display: 'flex', margin:"10px", backgroundColor:"#eef2f6" }}>
@@ -21,7 +21,7 @@ function EventRequest({influencerName,userName}) {
     <Box sx={{ display: 'flex', justifyContent:"space-between" , width:1, padding:"20px" }}>
       <Box>
         <Typography sx={{fontWeight:"bold", fontSize:16}}>
-            {influencerName}
+            {freelancerName}
         </Typography>
         <Typography>
             {userName}

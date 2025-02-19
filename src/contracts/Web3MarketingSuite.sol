@@ -3,7 +3,7 @@ pragma solidity ^0.8.0;
 
 contract Web3MarketingSuite {
     // Structs to define the user types
-    struct Influencer {
+    struct freelancer {
         string name;
         address walletAddress;
     }
@@ -12,11 +12,11 @@ contract Web3MarketingSuite {
         string name;
     }
 
-    // Mapping to store influencers by their wallet address
-    mapping(address => Influencer) public influencersByAddress;
+    // Mapping to store freelancers by their wallet address
+    mapping(address => freelancer) public freelancersByAddress;
 
-    // Mapping to store influencers by their name
-    mapping(string => address) public influencersByName;
+    // Mapping to store freelancers by their name
+    mapping(string => address) public freelancersByName;
 
     // Mapping to store businesses by their name
     mapping(string => Business) public businesses;
@@ -28,12 +28,12 @@ contract Web3MarketingSuite {
     struct Campaign {
         string businessName;
         string campaignName;
-        mapping(string => bool) influencers; // Mapping to store influencers in the campaign
-        string[] influencerNames; // Array to store influencer names
+        mapping(string => bool) freelancers; // Mapping to store freelancers in the campaign
+        string[] freelancerNames; // Array to store freelancer names
     }
 
-    // Event to emit when a new influencer is registered
-    event InfluencerRegistered(address indexed walletAddress, string name);
+    // Event to emit when a new freelancer is registered
+    event freelancerRegistered(address indexed walletAddress, string name);
 
     // Event to emit when a new business is registered
     event BusinessRegistered(string indexed name);
@@ -41,19 +41,19 @@ contract Web3MarketingSuite {
     // Event to emit when a campaign is created
     event CampaignCreated(string indexed campaignName, string businessName);
 
-    // Event to emit when a transaction is made to an influencer
-    event TransactionToInfluencer(string indexed influencerName, address indexed influencerAddress, uint256 amount);
+    // Event to emit when a transaction is made to an freelancer
+    event TransactionTofreelancer(string indexed freelancerName, address indexed freelancerAddress, uint256 amount);
 
-    // Function to register a new influencer
-    function registerInfluencer(string memory _name, address _walletAddress) public {
+    // Function to register a new freelancer
+    function registerfreelancer(string memory _name, address _walletAddress) public {
         require(_walletAddress != address(0), "Wallet address cannot be the zero address");
-        require(bytes(_name).length > 0, "Influencer name cannot be empty");
-        require(influencersByName[_name] == address(0), "Influencer with this name already exists");
+        require(bytes(_name).length > 0, "freelancer name cannot be empty");
+        require(freelancersByName[_name] == address(0), "freelancer with this name already exists");
         
-        influencersByAddress[_walletAddress] = Influencer(_name, _walletAddress);
-        influencersByName[_name] = _walletAddress;
+        freelancersByAddress[_walletAddress] = freelancer(_name, _walletAddress);
+        freelancersByName[_name] = _walletAddress;
         
-        emit InfluencerRegistered(_walletAddress, _name);
+        emit freelancerRegistered(_walletAddress, _name);
     }
 
     // Function to register a new business
@@ -76,31 +76,31 @@ contract Web3MarketingSuite {
         emit CampaignCreated(_campaignName, _businessName);
     }
 
-    // Function to add an influencer to a campaign
-    function addInfluencerToCampaign(string memory _campaignName, string memory _influencerName) public {
-        require(bytes(_influencerName).length > 0, "Influencer name cannot be empty");
-        require(influencersByName[_influencerName] != address(0), "Influencer does not exist");
+    // Function to add an freelancer to a campaign
+    function addfreelancerToCampaign(string memory _campaignName, string memory _freelancerName) public {
+        require(bytes(_freelancerName).length > 0, "freelancer name cannot be empty");
+        require(freelancersByName[_freelancerName] != address(0), "freelancer does not exist");
 
-        // Add the influencer to the campaign
-        campaignsByName[_campaignName].influencers[_influencerName] = true;
-        campaignsByName[_campaignName].influencerNames.push(_influencerName); // Add the influencer name to the array
+        // Add the freelancer to the campaign
+        campaignsByName[_campaignName].freelancers[_freelancerName] = true;
+        campaignsByName[_campaignName].freelancerNames.push(_freelancerName); // Add the freelancer name to the array
     }
 
-    // Function to make a transaction to an influencer in a campaign
-    function makeTransactionToInfluencer(string memory _campaignName, string memory _influencerName, uint256 _amount) public payable {
+    // Function to make a transaction to an freelancer in a campaign
+    function makeTransactionTofreelancer(string memory _campaignName, string memory _freelancerName, uint256 _amount) public payable {
         require(_amount > 0, "Amount must be greater than 0");
-        require(campaignsByName[_campaignName].influencers[_influencerName], "Influencer is not part of the campaign");
+        require(campaignsByName[_campaignName].freelancers[_freelancerName], "freelancer is not part of the campaign");
 
-        address influencerAddress = influencersByName[_influencerName];
-        require(influencerAddress != address(0), "Influencer with this name does not exist");
+        address freelancerAddress = freelancersByName[_freelancerName];
+        require(freelancerAddress != address(0), "freelancer with this name does not exist");
 
         // Set a maximum gas limit for the transaction
         uint256 maxGas = 100000; // Example maximum gas limit
 
-        // Transfer funds to the influencer's address with the maximum gas limit
-        (bool success, ) = payable(influencerAddress).call{value: _amount, gas: maxGas}("");
-        require(success, "Failed to send Ether to influencer");
+        // Transfer funds to the freelancer's address with the maximum gas limit
+        (bool success, ) = payable(freelancerAddress).call{value: _amount, gas: maxGas}("");
+        require(success, "Failed to send Ether to freelancer");
 
-        emit TransactionToInfluencer(_influencerName, influencerAddress, _amount);
+        emit TransactionTofreelancer(_freelancerName, freelancerAddress, _amount);
     }
 }

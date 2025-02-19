@@ -9,17 +9,17 @@ import Grid from "@mui/material/Grid";
 import Cards from "./Components/Cards";
 
 export default function Explore() {
-  const [influencers, setInfluencers] = useState([]);
+  const [freelancers, setfreelancers] = useState([]);
 
   useEffect(() => {
     // Fetch data from the API endpoint
     fetch(
-      "https://influverse-backend.onrender.com/api/interface-influence/influencer/list",
+      "https://influverse-backend.onrender.com/api/interface-influence/freelancer/list",
     )
       .then((response) => response.json())
       .then((data) => {
         // Update state with the fetched data
-        setInfluencers(data);
+        setfreelancers(data);
       })
       .catch((error) => console.error("Error fetching data:", error));
   }, []);
@@ -53,14 +53,14 @@ export default function Explore() {
         </Box>
         <Box sx={{ width: "70%" }}>
           <Grid container spacing={2}>
-          {influencers.map(influencer => (
-              <Grid item xs={6} key={influencer.id}>
+          {freelancers.map(freelancer => (
+              <Grid item xs={6} key={freelancer.id}>
                 {/* Pass relevant information as props to Cards component */}
                 <Cards
-                  name={influencer.name}
-                  industry={influencer.industry}
-                  country={influencer.country}
-                  id={influencer.id}
+                  name={freelancer.name}
+                  industry={freelancer.industry}
+                  country={freelancer.country}
+                  id={freelancer.id}
                 />
               </Grid>
             ))}

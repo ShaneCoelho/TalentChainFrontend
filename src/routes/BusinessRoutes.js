@@ -33,21 +33,21 @@ const EditEvent = Loadable(lazy(() => import("views/event/EditEvent")));
 // explore 
 const Explore = Loadable(lazy(() => import("views/explore/Explore")));
 
-// influencer gifting 
-const GiftedInfluencerList = Loadable(
-  lazy(() => import("views/influencer_gifting/GiftedInfluencerList")),
+// freelancer gifting 
+const GiftedfreelancerList = Loadable(
+  lazy(() => import("views/freelancer_gifting/GiftedFreelancerList")),
 );
-const InfluencerProductList = Loadable(
-  lazy(() => import("views/influencer_gifting/ProductList")),
+const FreelancerProductList = Loadable(
+  lazy(() => import("views/freelancer_gifting/ProductList")),
 );
 const AddProduct = Loadable(
-  lazy(() => import("views/influencer_gifting/AddProduct")),
+  lazy(() => import("views/freelancer_gifting/AddProduct")),
 );
 const SendGift = Loadable(
-  lazy(() => import("views/influencer_gifting/components/SendGift")),
+  lazy(() => import("views/freelancer_gifting/components/SendGift")),
 );
 const GiftingExplore = Loadable(
-  lazy(() => import("views/influencer_gifting/explore_gifting/Explore")),
+  lazy(() => import("views/freelancer_gifting/explore_gifting/Explore")),
 );
 
 // campaign 
@@ -152,7 +152,7 @@ const MainRoutes = {
           element: <ProtectedRoute ><SelectedCampaign /></ProtectedRoute>,
         },
         {
-          path: "draft/:influencerId/:campaignId/:amount",
+          path: "draft/:freelancerId/:campaignId/:amount",
           element: <ProtectedRoute ><CampaignDraft /></ProtectedRoute>,
         },
       ],
@@ -165,12 +165,12 @@ const MainRoutes = {
       path: "gifting",
       children: [
         {
-          path: "influencerlist",
-          element: <GiftedInfluencerList />,
+          path: "freelancerlist",
+          element: <GiftedfreelancerList />,
         },
         {
           path: "productlist",
-          element: <InfluencerProductList />,
+          element: <FreelancerProductList />, // ✅ Now it matches
         },
         {
           path: "addproduct",

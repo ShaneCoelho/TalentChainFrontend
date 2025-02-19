@@ -4,7 +4,7 @@ import React from "react";
 import SendIcon from "@mui/icons-material/Send";
 import { Typography } from "@mui/material";
 import "./authentication3/login.css";
-import influvencer from "./authentication3/assets/influencer.png";
+import influvencer from "./authentication3/assets/freelancer.png";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import marketer from "./authentication3/assets/marketer.png";
@@ -22,8 +22,8 @@ export default function AccountType() {
   const handleSelectionSubmit = () => {
     // Send selectedOption to the server via POST request
           // Redirect to another page based on the selection
-          if (selectedOption === "influencer") {
-            navigate("/connectwallet/influencer");
+          if (selectedOption === "freelancer") {
+            navigate("/connectwallet/freelancer");
           } else if (selectedOption === "marketer") {
             navigate("/connectwallet/business");
           }
@@ -57,8 +57,8 @@ export default function AccountType() {
         }}
       >
         <Box
-          className={`acc-type-inf ${selectedOption === "influencer" ? "selected" : ""}`}
-          onClick={() => handleOptionSelect("influencer")}
+          className={`acc-type-inf ${selectedOption === "freelancer" ? "selected" : ""}`}
+          onClick={() => handleOptionSelect("freelancer")}
           sx={{
             width: "250px",
             border: "0.5px solid #2e375f",

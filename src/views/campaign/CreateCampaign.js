@@ -391,7 +391,7 @@ export default function CreateCampaign() {
                 <MenuItem value={"Email Marketing"}>Email Marketing</MenuItem>
                 <MenuItem value={"Search Engine Marketing (SEM)"}>Search Engine Marketing (SEM)</MenuItem>
                 <MenuItem value={"Content Marketing"}>Content Marketing</MenuItem>
-                <MenuItem value={"Influencer Marketing"}>Influencer Marketing</MenuItem>
+                <MenuItem value={"freelancer Marketing"}>freelancer Marketing</MenuItem>
                 <MenuItem value={"Other"}>Other </MenuItem>
               </Select>
             </Grid>
@@ -732,7 +732,7 @@ export default function CreateCampaign() {
                   alignItems: "center",
                 }}
               >
-                <Typography sx={{ fontSize: 16, fontWeight: "bold" }} >Message for Influencer</Typography>
+                <Typography sx={{ fontSize: 16, fontWeight: "bold" }} >Message for freelancer</Typography>
               </Box>
             </Grid>
             <Grid item xs={12}>

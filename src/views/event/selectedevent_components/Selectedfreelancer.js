@@ -5,8 +5,8 @@ import CardMedia from "@mui/material/CardMedia";
 import Button from "@mui/material/Button";
 import { Typography } from "@mui/material";
 
-function SelectedInfluencer({ influencerName, userName }) {
-  // slug, event, influencerId , reloadInfluencers
+function Selectedfreelancer({ freelancerName, userName }) {
+  // slug, event, freelancerId , reloadfreelancers
 
   return (
     <>
@@ -29,7 +29,7 @@ function SelectedInfluencer({ influencerName, userName }) {
         >
           <Box>
             <Typography sx={{ fontWeight: "bold", fontSize: 16 }}>
-              {influencerName}
+              {freelancerName}
             </Typography>
             <Typography>{userName}</Typography>
           </Box>
@@ -61,4 +61,4 @@ function SelectedInfluencer({ influencerName, userName }) {
   );
 }
 
-export default SelectedInfluencer;
+export default Selectedfreelancer;

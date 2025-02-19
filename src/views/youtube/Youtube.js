@@ -1,4 +1,4 @@
-// http://localhost:3000/influencer/youtube?access_token=ya29.a0Ad52N3-5T7BsIqMoKH1t43tSlxSWj2JV_8DuMr3pUCce9ZhQZqCKvSFukfrr79RjvAMR3HP5GJY3C9UuBQ_vO_-yoDNJMr3GDz7hcxw6rNHk09dG-r7-LM27ehHRJGxtq52-fJ_Q4YwMBUwDVrCm1DyxZI_UalMiE-G6aCgYKAQkSARISFQHGX2MiEqdKKn2PnVfpMB-ULqVXfA0171&refresh_token=1//0gnbyGT92oK0DCgYIARAAGBASNwF-L9IrZspslW2KRLGz7zYevX1vkAAE396hQZebxZHojGgNiOKuHW7Z-dJElmSal1P70Fe3y7E
+// http://localhost:3000/freelancer/youtube?access_token=ya29.a0Ad52N3-5T7BsIqMoKH1t43tSlxSWj2JV_8DuMr3pUCce9ZhQZqCKvSFukfrr79RjvAMR3HP5GJY3C9UuBQ_vO_-yoDNJMr3GDz7hcxw6rNHk09dG-r7-LM27ehHRJGxtq52-fJ_Q4YwMBUwDVrCm1DyxZI_UalMiE-G6aCgYKAQkSARISFQHGX2MiEqdKKn2PnVfpMB-ULqVXfA0171&refresh_token=1//0gnbyGT92oK0DCgYIARAAGBASNwF-L9IrZspslW2KRLGz7zYevX1vkAAE396hQZebxZHojGgNiOKuHW7Z-dJElmSal1P70Fe3y7E
 
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -25,7 +25,7 @@ const RedirectComponent = () => {
       localStorage.setItem("youtubeAccessToken", accessTokenParam);
       localStorage.setItem("youtubeRefreshToken", refreshTokenParam);
       const storedUser = JSON.parse(localStorage.getItem('user'));
-      const type =storedUser?.business ? "business" : storedUser?.influencer ? "influencer":"" 
+      const type =storedUser?.business ? "business" : storedUser?.freelancer ? "freelancer":"" 
       // Redirect to complete profile page
       navigate(`/${type}/dashboard/`);
     }

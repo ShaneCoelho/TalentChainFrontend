@@ -9,7 +9,7 @@ import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 
 export default function SendGift() {
-  const [influencer, setInfluencer] = useState({});
+  const [freelancer, setfreelancer] = useState({});
   const [message, setMessage] = useState("");
   const [amount, setAmount] = useState("");
   const [products, setProducts] = useState([]);
@@ -19,13 +19,13 @@ export default function SendGift() {
 
   useEffect(() => {
     const nuser = JSON.parse(localStorage.getItem("user"));
-    // Fetch influencer data
-    fetch(`https://influverse-backend.onrender.com/api/interface-influence/influencer/${id}`)
+    // Fetch freelancer data
+    fetch(`https://influverse-backend.onrender.com/api/interface-influence/freelancer/${id}`)
       .then((response) => response.json())
       .then((data) => {
-        setInfluencer(data);
+        setfreelancer(data);
       })
-      .catch((error) => console.error("Error fetching influencer:", error));
+      .catch((error) => console.error("Error fetching freelancer:", error));
   
     // Fetch products data
     fetch(`https://influverse-backend.onrender.com/api/interface-buisness/${nuser.business[0].slug}/product/list`)
@@ -40,7 +40,7 @@ export default function SendGift() {
   const handleSendGift = () => {
     console.log(selectedProducts)
     const requestBody = {
-      influencer_id: Number(id),
+      freelancer_id: Number(id),
       products: selectedProducts,
       message: message,
       amount: amount
@@ -83,12 +83,12 @@ export default function SendGift() {
         }}
       >
         <Avatar
-         alt={influencer.name}
-         src={influencer.image}
+         alt={freelancer.name}
+         src={freelancer.image}
           sx={{ width: 50, height: 50, marginRight: "20px" }}
         />
         <Typography sx={{ fontSize: 24, fontWeight: "bold" }}>
-          Hi {influencer.name}
+          Hi {freelancer.name}
         </Typography>
       </Box>
       <TextField 

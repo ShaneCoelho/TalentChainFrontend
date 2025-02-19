@@ -15,14 +15,14 @@ const userTestimonials = [
     name: 'LuxeStyle Cosmetics',
     occupation: 'Marketer',
     testimonial:
-      "As a marketer, I found the platform incredibly intuitive and user-friendly. The ability to connect with influencers seamlessly has significantly boosted our campaign effectiveness. Highly recommend!",
+      "As a marketer, I found the platform incredibly intuitive and user-friendly. The ability to connect with freelancers seamlessly has significantly boosted our campaign effectiveness. Highly recommend!",
   },
   {
     avatar: <Avatar alt="Travis Howard" src="https://i.dailymail.co.uk/i/pix/2010/05/11/article-1277561-09798D10000005DC-866_634x511.jpg" />,
     name: 'Olivia Lee',
-    occupation: 'Influencer',
+    occupation: 'freelancer',
     testimonial:
-      "As an influencer, I've had a fantastic experience working with this platform. The opportunities to collaborate with brands are abundant, and the support from the team is exceptional. Couldn't ask for a better platform!",
+      "As an freelancer, I've had a fantastic experience working with this platform. The opportunities to collaborate with brands are abundant, and the support from the team is exceptional. Couldn't ask for a better platform!",
   },
   {
     avatar: <Avatar alt="Cindy Baker" src="https://s3.amazonaws.com/allprograms/wp-content/uploads/2023/08/09211509/fashion_blog_FSF-course-module-imageModule-4-min.png" />,
@@ -34,23 +34,23 @@ const userTestimonials = [
   {
     avatar: <Avatar alt="Remy Sharp" src="https://findyourinfluence.com/wp-content/uploads/2018/09/Brian-Morr-e1538152266197-750x500.jpg"/>,
     name: 'Michael Brown',
-    occupation: 'Influencer',
+    occupation: 'freelancer',
     testimonial:
-      "The platform's dashboard is easy to navigate, and I appreciate the detailed campaign briefs provided by marketers. It makes it much easier to create content that aligns with brand objectives. Highly recommended for influencers!",
+      "The platform's dashboard is easy to navigate, and I appreciate the detailed campaign briefs provided by marketers. It makes it much easier to create content that aligns with brand objectives. Highly recommended for freelancers!",
   },
   {
     avatar: <Avatar alt="Travis Howard" src="https://366e203a.rocketcdn.me/wp-content/uploads/2022/12/The-Ultimate-Top-10-Most-Expensive-Perfumes-In-The-World.jpg" />,
     name: 'ElegantEssence Perfumes',
     occupation: 'Marketer',
     testimonial:
-      "Impressed with the level of transparency and communication between marketers and influencers. The collaboration process has been smooth, and we've seen excellent results from our campaigns. A must-have for any marketer.",
+      "Impressed with the level of transparency and communication between marketers and freelancers. The collaboration process has been smooth, and we've seen excellent results from our campaigns. A must-have for any marketer.",
   },
   {
     avatar: <Avatar alt="Cindy Baker" src="https://images.squarespace-cdn.com/content/v1/593070a42994cad2710a6439/1522943988234-I9J5CZCYEB2NOXNQFKVF/EM.jpeg?format=1500w" />,
     name: 'Emma Taylor',
-    occupation: 'Influencer',
+    occupation: 'freelancer',
     testimonial:
-    "I've been using this platform for a while now, and it's been a game-changer for my influencer career. The payment process is prompt, and the ability to communicate directly with marketers ensures a smooth collaboration process. Love it!",
+    "I've been using this platform for a while now, and it's been a game-changer for my freelancer career. The payment process is prompt, and the ability to communicate directly with marketers ensures a smooth collaboration process. Love it!",
   },
 ];
 

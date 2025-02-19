@@ -12,7 +12,7 @@ import Grid from "@mui/material/Grid";
 import Cards from "./Components/Cards";
 
 export default function Explore() {
-  const [influencers, setInfluencers] = useState([]);
+  const [freelancers, setfreelancers] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [country, setCountry] = useState("");
   
@@ -27,20 +27,20 @@ export default function Explore() {
   useEffect(() => {
     // Fetch data from the API endpoint
     fetch(
-      "https://influverse-backend.onrender.com/api/interface-influence/influencer/list",
+      "https://influverse-backend.onrender.com/api/interface-influence/freelancer/list",
     )
       .then((response) => response.json())
       .then((data) => {
         // Update state with the fetched data
-        setInfluencers(data);
+        setfreelancers(data);
       })
       .catch((error) => console.error("Error fetching data:", error));
   }, []);
-  //Filter influencers based on search query and country
-  const filteredInfluencers = influencers.filter((influencer) => {
+  //Filter freelancers based on search query and country
+  const filteredfreelancers = freelancers.filter((freelancer) => {
     return (
-      influencer.name.toLowerCase().includes(searchQuery.toLowerCase()) &&
-      (country === "" || influencer.country === country)
+      freelancer.name.toLowerCase().includes(searchQuery.toLowerCase()) &&
+      (country === "" || freelancer.country === country)
     );
   });
   return (
@@ -88,14 +88,14 @@ export default function Explore() {
        
         <Box sx={{ width: 1 }}>
           <Grid container spacing={2}>
-          {filteredInfluencers.map((influencer) => (
-              <Grid item xs={4} key={influencer.id}>
+          {filteredfreelancers.map((freelancer) => (
+              <Grid item xs={4} key={freelancer.id}>
                 <Cards
-                  image={influencer.image}
-                  name={influencer.name}
-                  industry={influencer.industry}
-                  country={influencer.country}
-                  id={influencer.id}
+                  image={freelancer.image}
+                  name={freelancer.name}
+                  industry={freelancer.industry}
+                  country={freelancer.country}
+                  id={freelancer.id}
                 />
               </Grid>
             ))}

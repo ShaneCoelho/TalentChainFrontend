@@ -28,7 +28,7 @@ const utilities = {
       id: 'influvencer-gifting',
       title: 'Influvencer Gifting',
       type: 'item',
-      url: '/business/gifting/influencerlist',
+      url: '/business/gifting/freelancerlist',
       icon: icons.IconGift,
       breadcrumbs: false
     },

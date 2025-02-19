@@ -83,7 +83,7 @@ function Draft() {
       setLoading(false);
 
       const secondResponse = await axios.post(
-        `https://influverse-backend.onrender.com/api/interface-influence/${user.influencer[0].slug}/campaign-work/campaign/${id}/`,
+        `https://influverse-backend.onrender.com/api/interface-influence/${user.freelancer[0].slug}/campaign-work/campaign/${id}/`,
         {
           video: videoUrl,
           comments: comment,
@@ -120,7 +120,7 @@ function Draft() {
 
     axios
       .get(
-        `https://influverse-backend.onrender.com/api/interface-influence/influencer/${user.influencer[0].id}/influencer-campaign-work/${id}/`,
+        `https://influverse-backend.onrender.com/api/interface-influence/freelancer/${user.freelancer[0].id}/freelancer-campaign-work/${id}/`,
       )
       .then((response) => {
         setResponseData(response.data[0]);
@@ -278,20 +278,20 @@ function Draft() {
               {responseData && responseData.comments ? (
                 <CommentsCard
                   comment={responseData.comments}
-                  name={responseData.influencer.name}
-                  image={responseData.influencer.image}
+                  name={responseData.freelancer.name}
+                  image={responseData.freelancer.image}
                 />
               ) : (
                 <Typography>
-                  No comment by {responseData?.influencer?.name}
+                  No comment by {responseData?.freelancer?.name}
                 </Typography>
               )}
 
               {comment ? (
                 <CommentsCard
                   comment={comment}
-                  name={user.influencer[0].name}
-                  image={user.influencer[0].image}
+                  name={user.freelancer[0].name}
+                  image={user.freelancer[0].image}
                 />
               ) : responseData && responseData.marketer_response ? (
                 <CommentsCard

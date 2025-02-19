@@ -17,7 +17,7 @@ const tiers = [
     title: 'Free',
     price: '0',
     description: [
-      'influencers analysis',
+      'freelancers analysis',
       'fake followers detection'
     ],
     buttonText: 'Sign up for free',
@@ -28,7 +28,7 @@ const tiers = [
     subheader: 'Recommended',
     price: '15',
     description: [
-      'influencers analysis',
+      'freelancers analysis',
       'fake followers detection'
     ],
     buttonText: 'Start now',
@@ -38,7 +38,7 @@ const tiers = [
     title: 'Enterprise',
     price: '30',
     description: [
-      'influencers analysis',
+      'freelancers analysis',
       'fake followers detection'
     ],
     buttonText: 'Contact us',

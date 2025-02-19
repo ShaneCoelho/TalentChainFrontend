@@ -52,13 +52,13 @@ const ProfileSection = () => {
 
 
   // const storedUser = JSON.parse(localStorage.getItem('user'));
-  // const name = storedUser?.business ? storedUser.business[0].name : storedUser?.influencer ? storedUser.influencer[0].name : 'Guest';
-  // const avatar = storedUser?.business ? storedUser.business[0].image : storedUser?.influencer ? storedUser.influencer[0].image : User1;
-  // const type =storedUser?.business ? "Business" : storedUser?.influencer ? "Influencer" : 'Guest';
+  // const name = storedUser?.business ? storedUser.business[0].name : storedUser?.freelancer ? storedUser.freelancer[0].name : 'Guest';
+  // const avatar = storedUser?.business ? storedUser.business[0].image : storedUser?.freelancer ? storedUser.freelancer[0].image : User1;
+  // const type =storedUser?.business ? "Business" : storedUser?.freelancer ? "freelancer" : 'Guest';
 
 
   // const storedUser = {
-  //   influencer: [
+  //   freelancer: [
   //     {
   //       id: 1,
   //       name: "John Doe",
@@ -68,7 +68,7 @@ const ProfileSection = () => {
   //       website: "www.johndoe.com",
   //       address: "123 Main St",
   //       country: "USA",
-  //       description: "Tech and gaming influencer",
+  //       description: "Tech and gaming freelancer",
   //       instagram: "https://instagram.com/johndoe",
   //       facebook: "https://facebook.com/johndoe",
   //       annual_revenue: 50000,
@@ -79,10 +79,10 @@ const ProfileSection = () => {
   //   ]
   // };
   
-  // Extracting values from the dummy influencer data
-  // const name = storedUser.influencer ? storedUser.influencer[0].name : 'Guest';
-  // const avatar = storedUser.influencer ? storedUser.influencer[0].image : User1;
-  // const type = "Influencer";
+  // Extracting values from the dummy freelancer data
+  // const name = storedUser.freelancer ? storedUser.freelancer[0].name : 'Guest';
+  // const avatar = storedUser.freelancer ? storedUser.freelancer[0].image : User1;
+  // const type = "freelancer";
 
   const storedUser = JSON.parse(localStorage.getItem('user'));
 

@@ -28,7 +28,7 @@ const utilities = {
       id: 'gifts',
       title: 'Gifts',
       type: 'item',
-      url: '/influencer/gifting',
+      url: '/freelancer/gifting',
       icon: icons.IconGift,
       breadcrumbs: false
     },
@@ -37,7 +37,7 @@ const utilities = {
       title: 'Events',
       type: 'item',
       icon: icons.IconWindmill,
-      url: '/influencer/event',
+      url: '/freelancer/event',
     }
   ]
 };

@@ -427,7 +427,7 @@ const Interest = [
   { title: "Makeup" },
   { title: "Skincare" },
   { title: "Fashion Design" },
-  { title: "Beauty Influencers" },
+  { title: "Beauty freelancers" },
   { title: "Hairstyling" },
 ];
 

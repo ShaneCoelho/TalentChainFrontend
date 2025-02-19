@@ -46,7 +46,7 @@ function EventRequest({
         const accounts = await web3.eth.getAccounts();
         const defaultAccount = accounts[0];
   
-        const result = await contract.methods.addInfluencerToCampaign(campaignName, user.influencer[0].name).send({ from: defaultAccount });
+        const result = await contract.methods.addfreelancerToCampaign(campaignName, user.freelancer[0].name).send({ from: defaultAccount });
         console.log(result);
         // #######################################################
        

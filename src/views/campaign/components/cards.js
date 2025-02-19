@@ -8,17 +8,17 @@ import { NavLink } from 'react-router-dom';
 import Web3 from 'web3';
 import Web3MarketingSuiteContract from '../../../contracts/Web3MarketingSuite.json';
 
-function EventRequest({ influencerName, userName, influencerId, amount, campaignName, campaignId }) {
+function EventRequest({ freelancerName, userName, freelancerId, amount, campaignName, campaignId }) {
   const user = JSON.parse(localStorage.getItem("user"));
   console.log(campaignName)
   const handleRemoveClick = async () => {
     try {
-      // Make a request to remove the influencer from the campaign
-      await axios.delete(`https://influverse-backend.onrender.com/api/interface-buisness/${user.business[0].slug}/campaigns/influencer/${influencerId}`);
+      // Make a request to remove the freelancer from the campaign
+      await axios.delete(`https://influverse-backend.onrender.com/api/interface-buisness/${user.business[0].slug}/campaigns/freelancer/${freelancerId}`);
       
       // If successful, maybe update UI accordingly or show a success message
     } catch (error) {
-      console.error("Error removing influencer:", error);
+      console.error("Error removing freelancer:", error);
       // Handle error, maybe show a notification to the user
     }
   };
@@ -33,7 +33,7 @@ const contract = new web3.eth.Contract(
   Web3MarketingSuiteContract.abi,
   '0xa37348CA4f597A5d1CfE86a76f4c15fdD35F36d5'// Replace with your contract address
 );
-// Function to handle making a payment to the influencer
+// Function to handle making a payment to the freelancer
 const handleMakePayment = async () => {
   try {
     // Convert 0.2 ETH to wei
@@ -41,8 +41,8 @@ const handleMakePayment = async () => {
       const defaultAccount = accounts[0];
     const amountInWei = web3.utils.toWei(`${amount}`, 'ether');
 
-    // Call the makeTransactionToInfluencer function
-    const transaction = await contract.methods.makeTransactionToInfluencer(campaignName, influencerName, amountInWei).send({ from: defaultAccount, value : amountInWei,  gas: 100000 });
+    // Call the makeTransactionTofreelancer function
+    const transaction = await contract.methods.makeTransactionTofreelancer(campaignName, freelancerName, amountInWei).send({ from: defaultAccount, value : amountInWei,  gas: 100000 });
 
     // Handle transaction success
     console.log("Payment successful:", transaction);
@@ -73,14 +73,14 @@ const handleMakePayment = async () => {
         <Box sx={{display:"flex", justifyContent:"space-between", alignItems:"center", width:1}}>
           <Box>
             <Typography sx={{ fontWeight: "bold", fontSize: 18 }}>
-              {influencerName}
+              {freelancerName}
             </Typography>
             <Typography sx={{fontSize:12}}>@{userName}</Typography>
             <Typography sx={{color:"green", fontWeight:"bold",fontSize: 12}}>Amount to be Paid : {amount} ETH</Typography>
           </Box>
           <Box>
             <Button onClick={handleMakePayment} >Make Payment</Button>
-            <Button  component = {NavLink} to = {`/business/campaign/draft/${influencerId}/${campaignId}/${amount}`}>Check Draft</Button>
+            <Button  component = {NavLink} to = {`/business/campaign/draft/${freelancerId}/${campaignId}/${amount}`}>Check Draft</Button>
             <Button sx={{color:"red"}} onClick={handleRemoveClick}>Remove</Button>
           </Box>
         

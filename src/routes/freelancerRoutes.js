@@ -11,37 +11,37 @@ const DashboardDefault = Loadable(
   lazy(() => import("views/dashboard/Default")),
 );
 
-const Setting = Loadable(lazy(() => import("views/setting/influencer/Setting")));
+const Setting = Loadable(lazy(() => import("views/setting/freelancer/Setting")));
 
-const CompleteProfileInfluencer = Loadable(
-  lazy(() => import("views/completeprofile/influencers/CompleteProfile")),
+const CompleteProfilefreelancer = Loadable(
+  lazy(() => import("views/completeprofile/freelancers/CompleteProfile")),
 );
 const Campaign = Loadable(
-  lazy(() => import("views/campaign/Influencer/CampaignList")),
+  lazy(() => import("views/campaign/freelancer/CampaignList")),
 );
 const SelectedCampaign = Loadable(
-  lazy(() => import("views/campaign/Influencer/SelectedCampaign")),
+  lazy(() => import("views/campaign/freelancer/SelectedCampaign")),
 );
 const CampaignDraft = Loadable(
-  lazy(() => import("views/campaign/Influencer/Draft")),
+  lazy(() => import("views/campaign/freelancer/Draft")),
 );
 const Event = Loadable(
-  lazy(() => import("views/event/influencer_event/InfluencerEvent")),
+  lazy(() => import("views/event/freelancer_event/FreelancerEvent")),
 );
 const Gifting = Loadable(
-  lazy(() => import("views/influencer_gifting/influencer/AcceptedGift")),
+  lazy(() => import("views/freelancer_gifting/freelancer/AcceptedGift")),
 );
 const GiftingRequest = Loadable(
-  lazy(() => import("views/influencer_gifting/influencer/GiftRequest")),
+  lazy(() => import("views/freelancer_gifting/freelancer/GiftRequest")),
 );
 const SelectedEvent = Loadable(
-  lazy(() => import("views/event/influencer_event/SelectedEvent")),
+  lazy(() => import("views/event/freelancer_event/SelectedEvent")),
 );
 const ExploreEvent = Loadable(
-  lazy(() => import("views/event/influencer_event/ExploreEvent")),
+  lazy(() => import("views/event/freelancer_event/ExploreEvent")),
 );
 
-const Account = Loadable(lazy(() => import("views/accounts/influencer/account")));
+const Account = Loadable(lazy(() => import("views/accounts/freelancer/account")));
 
 const Try = Loadable(lazy(() => import("views/Try")));
 const Youtube = Loadable(lazy(() => import("views/youtube/Youtube")));
@@ -91,7 +91,7 @@ const MainRoutes = {
     },
     {
       path: "completeprofile",
-      element:<ProtectedRoute ><CompleteProfileInfluencer/></ProtectedRoute>
+      element:<ProtectedRoute ><CompleteProfilefreelancer/></ProtectedRoute>
     },
     {
       path: "campaign",

@@ -21,7 +21,7 @@ import loaderAnimation from './Components/loader.json';
 export default function ExploreCampaign() {
   // const user = JSON.parse(localStorage.getItem("user"));
   const [loading, setLoading] = useState(true); // State to track loading
-  const [influencers, setInfluencers] = useState([]);
+  const [freelancers, setfreelancers] = useState([]);
   const user = JSON.parse(localStorage.getItem("user"))
   const [searchQuery, setSearchQuery] = useState("");
 // eslint-disable-next-line
@@ -35,21 +35,21 @@ export default function ExploreCampaign() {
     setLoading(true);
     let url = '';
     if (age === 1) {
-      url = "https://influverse-backend.onrender.com/api/interface-influence/influencer/list";
+      url = "https://influverse-backend.onrender.com/api/interface-influence/freelancer/list";
     } else if (age === 2) {
       // Recommendation based on your profile
       url = `https://influverse-backend.onrender.com/data/get-recommendations/campaign/${campaignId}/`;
     } else if (age === 3 ){
       url = `https://influverse-backend.onrender.com/data/get-recommendations/${user.business[0].id}/`;
     } else {
-      url = "https://influverse-backend.onrender.com/api/interface-influence/influencer/list";
+      url = "https://influverse-backend.onrender.com/api/interface-influence/freelancer/list";
     }
   
     fetch(url)
       .then((response) => response.json())
       .then((data) => {
         // Update state with the fetched data
-        setInfluencers(data);
+        setfreelancers(data);
         setLoading(false); // Set loading to false when data is fetched
       })
       .catch((error) => console.error("Error fetching data:", error));
@@ -61,9 +61,9 @@ export default function ExploreCampaign() {
     setSearchQuery(event.target.value);
   };
 
-  // Filter influencers based on search query
-  const filteredInfluencers = influencers.filter((influencer) =>
-    influencer.name.toLowerCase().includes(searchQuery.toLowerCase())
+  // Filter freelancers based on search query
+  const filteredfreelancers = freelancers.filter((freelancer) =>
+    freelancer.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   
@@ -99,7 +99,7 @@ export default function ExploreCampaign() {
             label="Age"
             onChange={handleAgeChange}
           >
-            <MenuItem value={1}>All Influencer</MenuItem>
+            <MenuItem value={1}>All freelancer</MenuItem>
             <MenuItem value={2}>Recommendation based on Campaign</MenuItem>
             <MenuItem value={3}>Recommendation based on your profile</MenuItem>
           </Select>
@@ -124,18 +124,18 @@ export default function ExploreCampaign() {
       ) : (
         <Box sx={{ width: 1 }}>
           <Box sx={{marginBottom:"15px"}}>
-            <Typography sx={{fontSize:18, fontWeight:"bold"}}>Find Influencer for your Campaign</Typography>
+            <Typography sx={{fontSize:18, fontWeight:"bold"}}>Find freelancer for your Campaign</Typography>
           </Box>
           <Grid container spacing={2}>
-          {filteredInfluencers.map((influencer) => (
-                <Grid item xs={4} key={influencer.id}>
+          {filteredfreelancers.map((freelancer) => (
+                <Grid item xs={4} key={freelancer.id}>
                   <Cards
-                    name={influencer.name}
-                    industry={influencer.industry}
-                    country={influencer.country}
-                    id={influencer.id}
+                    name={freelancer.name}
+                    industry={freelancer.industry}
+                    country={freelancer.country}
+                    id={freelancer.id}
                     campaignId={campaignId}
-                    image={influencer.image}
+                    image={freelancer.image}
                   />
                 </Grid>
               ))}

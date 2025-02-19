@@ -19,10 +19,10 @@ function EventRequest() {
     <Box sx={{ display: 'flex', justifyContent:"space-between" , width:1, padding:"20px" }}>
       <Box>
         <Typography sx={{fontWeight:"bold", fontSize:16}}>
-            Influencer Name
+            freelancer Name
         </Typography>
         <Typography>
-            Influencer Name
+            freelancer Name
         </Typography>
       </Box>
       <Box sx={{display:"flex", justifyContent:"space-between", alignItems:"center", width:"16%"}}>

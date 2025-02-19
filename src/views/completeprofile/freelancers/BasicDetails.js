@@ -64,21 +64,21 @@ export default function BusinessDetails() {
 const users = JSON.parse(localStorage.getItem("user"));
 // const user = JSON.parse(localStorage.getItem("user"));
   const [formData, setFormData] = useState({
-    name: users.influencer[0].name,
-    email:users.influencer[0].email,
-    image:users.influencer[0].image,
-    crn: users.influencer[0].crn,
-    industry: users.influencer[0].industry,
-    address: users.influencer[0].address,
-    country: users.influencer[0].country,
-    pincode: users.influencer[0].pincode,
-    description: users.influencer[0].description,
-    phone:users.influencer[0].phone,
+    name: users.freelancer[0].name,
+    email:users.freelancer[0].email,
+    image:users.freelancer[0].image,
+    crn: users.freelancer[0].crn,
+    industry: users.freelancer[0].industry,
+    address: users.freelancer[0].address,
+    country: users.freelancer[0].country,
+    pincode: users.freelancer[0].pincode,
+    description: users.freelancer[0].description,
+    phone:users.freelancer[0].phone,
     numberOfEmployees: '',
-    annual_revenue: users.influencer[0].annual_revenue,
-    facebook: users.influencer[0].facebook,
-    instagram: users.influencer[0].instagram,
-    website: users.influencer[0].website
+    annual_revenue: users.freelancer[0].annual_revenue,
+    facebook: users.freelancer[0].facebook,
+    instagram: users.freelancer[0].instagram,
+    website: users.freelancer[0].website
   });
   
    
@@ -159,7 +159,7 @@ const users = JSON.parse(localStorage.getItem("user"));
       formData1.append('website', formData.website);
       // Append image file
       formData1.append('image', event.target['image-upload'].files[0]);
-      const response = await fetch(`https://influverse-backend.onrender.com/api/interface-influence/influencer/${user.influencer[0].id}`, {
+      const response = await fetch(`https://influverse-backend.onrender.com/api/interface-influence/freelancer/${user.freelancer[0].id}`, {
         method: 'PATCH',
         
         body: formData1

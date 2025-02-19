@@ -24,7 +24,7 @@ function Draft() {
   const [open, setOpen] = React.useState(false);
   const [comment, setComment] = useState("");
   const [campaignData, setCampaignData] = useState(null);
-  const { influencerId, campaignId, amount } = useParams();
+  const { freelancerId, campaignId, amount } = useParams();
   const [loading, setLoading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [buttonStatus, setButtonStatus] = useState("Submit");
@@ -60,8 +60,8 @@ const contract = new web3.eth.Contract(
       const defaultAccount = accounts[0];
     const amountInWei = web3.utils.toWei(`${amount}`, 'ether');
 
-    // Call the makeTransactionToInfluencer function
-    const transaction = await contract.methods.makeTransactionToInfluencer(campaignData.campaign.name, campaignData.influencer.name, amountInWei).send({ from: defaultAccount, value : amountInWei,  gas: 100000 });
+    // Call the makeTransactionTofreelancer function
+    const transaction = await contract.methods.makeTransactionTofreelancer(campaignData.campaign.name, campaignData.freelancer.name, amountInWei).send({ from: defaultAccount, value : amountInWei,  gas: 100000 });
 
     // Handle transaction success
     console.log("Payment successful:", transaction);
@@ -70,7 +70,7 @@ const contract = new web3.eth.Contract(
       setLoading(true);
 
       const secondResponse = await axios.post(
-        `https://influverse-backend.onrender.com//api/interface-buisness/influencer/work/accept/${campaignData.id}`,
+        `https://influverse-backend.onrender.com//api/interface-buisness/freelancer/work/accept/${campaignData.id}`,
         {
           confirmed : true
         },
@@ -95,7 +95,7 @@ const contract = new web3.eth.Contract(
       setLoading(true);
 
       const secondResponse = await axios.patch(
-        `https://influverse-backend.onrender.com/api/interface-buisness/influencer/work/${campaignData.id}`,
+        `https://influverse-backend.onrender.com/api/interface-buisness/freelancer/work/${campaignData.id}`,
         {
           marketer_response: comment
         },
@@ -118,7 +118,7 @@ const contract = new web3.eth.Contract(
     // Fetch event data from the API
     axios
       .get(
-        `https://influverse-backend.onrender.com/api/interface-buisness/influencer/${influencerId}/campaign-work/${campaignId}/`,
+        `https://influverse-backend.onrender.com/api/interface-buisness/freelancer/${freelancerId}/campaign-work/${campaignId}/`,
       )
       .then((response) => {
         setCampaignData(response.data[0]); // Update state with fetched data
@@ -128,7 +128,7 @@ const contract = new web3.eth.Contract(
         console.error("Error fetching event data:", error);
         setLoading(false);
       });
-  }, [influencerId, campaignId]);
+  }, [freelancerId, campaignId]);
 
   return (
     <React.Fragment>
@@ -192,7 +192,7 @@ const contract = new web3.eth.Contract(
                 }}
               >
                 <Typography sx={{ fontSize: 16, fontWeight: "bold" }}>
-                  Video Uploaded by {campaignData.influencer.name}
+                  Video Uploaded by {campaignData.freelancer.name}
                 </Typography>
                 <Divider sx={{marginY:"10px"}}/>
                 <Box
@@ -222,11 +222,11 @@ const contract = new web3.eth.Contract(
                 {campaignData.comments ? (
                   <CommentsCard
                     comment={campaignData.comments}
-                    name={campaignData.influencer.name}
-                    image={campaignData.influencer.image}
+                    name={campaignData.freelancer.name}
+                    image={campaignData.freelancer.image}
                   />
                 ) : (
-                  <Typography>No comment by {campaignData.influencer.name}</Typography>
+                  <Typography>No comment by {campaignData.freelancer.name}</Typography>
                 )}
                 {comment ? (
                   <CommentsCard

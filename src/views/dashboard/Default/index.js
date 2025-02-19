@@ -23,9 +23,9 @@ const Dashboard = () => {
 
   useEffect(() => {
     const dummyUser = {
-      is_influencer: true,
+      is_freelancer: true,
       is_business: false,
-      influencer: [
+      freelancer: [
         {
           id: 1,
           name: "John Doe",
@@ -35,7 +35,7 @@ const Dashboard = () => {
           website: "www.johndoe.com",
           address: "123 Main St",
           country: "USA",
-          description: "Tech and gaming influencer",
+          description: "Tech and gaming freelancer",
           instagram: "https://instagram.com/johndoe",
           facebook: "https://facebook.com/johndoe",
           annual_revenue: 50000,
@@ -55,9 +55,9 @@ const Dashboard = () => {
     const payload1 = dummyUser;
     let payload = payload1;
 
-    if (payload1.is_influencer === true) {
-      payload = payload.influencer[0];
-      // setUserType("influencer");
+    if (payload1.is_freelancer === true) {
+      payload = payload.freelancer[0];
+      // setUserType("freelancer");
     } else if (payload1.is_business === true) {
       payload = payload.business[0];
       // setUserType("business");
@@ -114,7 +114,7 @@ const Dashboard = () => {
   return (
     <Grid container spacing={gridSpacing}>
       {showCompleteProfileCard && (
-        <Grid item sm={12} xs={12} md={12} lg={12} component={NavLink} to="/influencer/completeprofile">
+        <Grid item sm={12} xs={12} md={12} lg={12} component={NavLink} to="/freelancer/completeprofile">
           <CompleteProfileCard isLoading={isLoading} />
         </Grid>
       )}

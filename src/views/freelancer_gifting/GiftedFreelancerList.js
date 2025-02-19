@@ -15,12 +15,12 @@ import InventoryIcon from '@mui/icons-material/Inventory';
 import CardGiftcardIcon from '@mui/icons-material/CardGiftcard';
 import { NavLink } from 'react-router-dom';
 
-export default function GiftedInfluencerList() {
+export default function GiftedfreelancerList() {
   return (
     <Box>
       <Box sx={{paddingBottom:"20px", display:"flex", justifyContent:"space-between", alignItems:"center"}}>
         <Typography sx={{fontSize:24, fontWeight:"bold"}}>
-          Influencer Gifting
+          freelancer Gifting
         </Typography>
         <Box sx={{ display:"flex", justifyContent:"center", alignItems:"center"}}>
 

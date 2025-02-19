@@ -13,7 +13,7 @@ export default function GiftRequest() {
 const user=JSON.parse(localStorage.getItem('user'))
   useEffect(() => {
     
-    fetch(`https://influverse-backend.onrender.com/api/interface-influence/${user.influencer[0].slug}/events/opt-in/list`)
+    fetch(`https://influverse-backend.onrender.com/api/interface-influence/${user.freelancer[0].slug}/events/opt-in/list`)
       .then(response => response.json())
       .then(data => setEventsData(data))
       .catch(error => console.error("Error fetching events:", error));
@@ -45,7 +45,7 @@ const user=JSON.parse(localStorage.getItem('user'))
                 description={event.event.description}
                 location={event.event.country}
                 date={event.event.start_date}
-                slug={user.influencer[0].slug}
+                slug={user.freelancer[0].slug}
                 userid={event.event.id}
               />
             </Grid>

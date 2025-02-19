@@ -8,7 +8,7 @@ import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import { NavLink } from "react-router-dom";
 import EventCard from "./selectedevent_components/EventRequest";
-import SelectedInfluencer from "./selectedevent_components/SelectedInfluencer";
+import Selectedfreelancer from "./selectedevent_components/Selectedfreelancer";
 import axios from "axios"; // Import axios for making HTTP requests
 import { useParams } from "react-router-dom";
 import DeleteIcon from "@mui/icons-material/Delete";
@@ -23,8 +23,8 @@ import DialogTitle from "@mui/material/DialogTitle";
 export default function SelectedEvent() {
   const { id } = useParams();
   const [eventData, setEventData] = useState(null); // State to store event data
-  const [confirmedInfluencers, setConfirmedInfluencers] = useState([]); // State to store confirmed influencers data
-  const [unconfirmedInfluencers, setUnconfirmedInfluencers] = useState([]);
+  const [confirmedfreelancers, setConfirmedfreelancers] = useState([]); // State to store confirmed freelancers data
+  const [unconfirmedfreelancers, setUnconfirmedfreelancers] = useState([]);
   const user = JSON.parse(localStorage.getItem("user"));
   useEffect(() => {
     // Fetch event data from the API
@@ -44,16 +44,16 @@ export default function SelectedEvent() {
         `https://influverse-backend.onrender.com/api/interface-buisness/${user.business[0].slug}/events/${id}/status-info/list/`
       )
       .then((response) => {
-          // Filter influencers based on confirmation status
-          const confirmed = response.data.filter(influencer => influencer.confirmed === true);
-        const unconfirmed = response.data.filter(influencer => influencer.confirmed === false && influencer.status !="Rejected");
-        setConfirmedInfluencers(confirmed); // Update state with confirmed influencers data
-        setUnconfirmedInfluencers(unconfirmed);
+          // Filter freelancers based on confirmation status
+          const confirmed = response.data.filter(freelancer => freelancer.confirmed === true);
+        const unconfirmed = response.data.filter(freelancer => freelancer.confirmed === false && freelancer.status !="Rejected");
+        setConfirmedfreelancers(confirmed); // Update state with confirmed freelancers data
+        setUnconfirmedfreelancers(unconfirmed);
 
         
       })
       .catch((error) => {
-        console.error("Error fetching influencers data:", error);
+        console.error("Error fetching freelancers data:", error);
       });
 
   }, [ id, user.business[0].slug]); 
@@ -69,20 +69,20 @@ export default function SelectedEvent() {
     setOpen(false);
   };
 
-  const reloadInfluencers = () => {
+  const reloadfreelancers = () => {
     axios
       .get(
         `https://influverse-backend.onrender.com/api/interface-buisness/${user.business[0].slug}/events/${id}/status-info/list/`
       )
       .then((response) => {
-        // Filter influencers based on confirmation status
-        const confirmed = response.data.filter(influencer => influencer.confirmed === true);
-        const unconfirmed = response.data.filter(influencer => influencer.confirmed === false && influencer.status !="Rejected");
-        setConfirmedInfluencers(confirmed); // Update state with confirmed influencers data
-        setUnconfirmedInfluencers(unconfirmed);
+        // Filter freelancers based on confirmation status
+        const confirmed = response.data.filter(freelancer => freelancer.confirmed === true);
+        const unconfirmed = response.data.filter(freelancer => freelancer.confirmed === false && freelancer.status !="Rejected");
+        setConfirmedfreelancers(confirmed); // Update state with confirmed freelancers data
+        setUnconfirmedfreelancers(unconfirmed);
       })
       .catch((error) => {
-        console.error("Error fetching influencers data:", error);
+        console.error("Error fetching freelancers data:", error);
       });
   };
 
@@ -183,10 +183,10 @@ export default function SelectedEvent() {
                 marginY: '15px'
               }}
             >
-              <Typography sx={{fontSize:18,}}>List Of Influencer</Typography>
+              <Typography sx={{fontSize:18,}}>List Of freelancer</Typography>
               <Box sx={{display:"flex"}}>
               <Button onClick={handleClickOpen} sx={{marginLeft:"12px"}} variant="contained" startIcon={<PendingActionsIcon />}>
-               Influencer Request
+               freelancer Request
               </Button>
               </Box>
             </Box>
@@ -199,49 +199,49 @@ export default function SelectedEvent() {
           maxWidth="md"
           fullWidth
         >
-          <DialogTitle>Influencer Requested</DialogTitle>
+          <DialogTitle>freelancer Requested</DialogTitle>
           <DialogContent>
-          {unconfirmedInfluencers.length > 0 ? (
+          {unconfirmedfreelancers.length > 0 ? (
               <Grid container spacing={2}>
-                {unconfirmedInfluencers.map((influencer) => (
+                {unconfirmedfreelancers.map((freelancer) => (
                   <Grid item xs={12} key={id}>
                     <EventCard
-                      influencerName={influencer.influencer.name}
-                      userName={influencer.influencer.user}
+                      freelancerName={freelancer.freelancer.name}
+                      userName={freelancer.freelancer.user}
                       slug={user.business[0].slug}
-                      event={influencer.event}
-                      influencerId={influencer.influencer.id}
-                      reloadInfluencers={reloadInfluencers}
+                      event={freelancer.event}
+                      freelancerId={freelancer.freelancer.id}
+                      reloadfreelancers={reloadfreelancers}
 
                     />
                   </Grid>
                 ))}
               </Grid>
             ) : (
-              <Typography variant="body1">No unconfirmed influencers added.</Typography>
+              <Typography variant="body1">No unconfirmed freelancers added.</Typography>
             )}
           </DialogContent>
         </Dialog>
            
 
             <Box sx={{ marginTop: "15px",marginX:'15px' }}>
-            {confirmedInfluencers.length > 0 ? (
+            {confirmedfreelancers.length > 0 ? (
               <Grid container spacing={2}>
-                {confirmedInfluencers.map((influencer) => (
-                  <Grid item xs={12} key={influencer.id}>
-                    <SelectedInfluencer
-                      influencerName={influencer.influencer.name}
-                      userName={influencer.influencer.user}
+                {confirmedfreelancers.map((freelancer) => (
+                  <Grid item xs={12} key={freelancer.id}>
+                    <Selectedfreelancer
+                      freelancerName={freelancer.freelancer.name}
+                      userName={freelancer.freelancer.user}
                       slug={user.business[0].slug}
-                      event={influencer.event}
-                      influencerId={influencer.influencer.id}
-                      reloadInfluencers={reloadInfluencers}
+                      event={freelancer.event}
+                      freelancerId={freelancer.freelancer.id}
+                      reloadfreelancers={reloadfreelancers}
                     />
                   </Grid>
                 ))}
               </Grid>
             ) : (
-              <Typography variant="body1">No confirmed influencers added.</Typography>
+              <Typography variant="body1">No confirmed freelancers added.</Typography>
             )}
             </Box>
         </Box>

@@ -47,7 +47,7 @@ export default function account() {
           </Box>
           <IconButton
             component={NavLink}
-            to={"/influencer/completeprofile"}
+            to={"/freelancer/completeprofile"}
             aria-label="delete"
             size="large"
             sx={{

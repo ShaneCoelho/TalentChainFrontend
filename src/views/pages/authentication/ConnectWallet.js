@@ -39,9 +39,9 @@ export default function AccountType() {
 
     // Update the state to indicate that the wallet is connected
     setIsConnected(true);
-    if(type==="influencer")
+    if(type==="freelancer")
     {
-      navigate("/register/influencer");
+      navigate("/register/freelancer");
     }
     else if(type==="business"
     )

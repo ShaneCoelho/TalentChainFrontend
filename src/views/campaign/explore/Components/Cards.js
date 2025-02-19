@@ -33,13 +33,13 @@ export default function Cards({ name, industry, country, id, campaignId,image })
   };
   const handleClick = async () => {
     try {
-      const response = await fetch(`https://influverse-backend.onrender.com/api/interface-buisness/${user.business[0].slug}/campaigns/${campaignId}/add-influencer`, {
+      const response = await fetch(`https://influverse-backend.onrender.com/api/interface-buisness/${user.business[0].slug}/campaigns/${campaignId}/add-freelancer`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({ 
-          influencer: id,
+          freelancer: id,
           cost:amount 
         }),
       });
@@ -48,10 +48,10 @@ export default function Cards({ name, industry, country, id, campaignId,image })
         // If response is ok, navigate to the campaign page
         navigate(`/business/campaign/${user.business[0].slug}/${campaignId}`);
       } else {
-        console.error('Error adding influencer:', response.statusText);
+        console.error('Error adding freelancer:', response.statusText);
       }
     } catch (error) {
-      console.error('Error adding influencer:', error);
+      console.error('Error adding freelancer:', error);
     }
   };
 
@@ -115,7 +115,7 @@ export default function Cards({ name, industry, country, id, campaignId,image })
             </Grid>
             <Grid item xs={6}>
             <Button sx={{ width: 1 }} onClick={handleClickOpen} variant="outlined">
-                Add Influencer
+                Add freelancer
               </Button>
             </Grid>
             <Dialog
@@ -125,7 +125,7 @@ export default function Cards({ name, industry, country, id, campaignId,image })
         aria-describedby="alert-dialog-description"
       >
         <DialogTitle id="alert-dialog-title">
-          How Much do you want to pay influencer ?
+          How Much do you want to pay freelancer ?
         </DialogTitle>
         <DialogContent>
         <TextField onChange={handleAmountChange}

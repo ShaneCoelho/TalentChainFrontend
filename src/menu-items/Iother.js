@@ -14,7 +14,7 @@ const other = {
       id: 'account',
       title: 'Account',
       type: 'item',
-      url: '/influencer/account',
+      url: '/freelancer/account',
       icon: icons.IconUser,
       breadcrumbs: false
     },
@@ -22,7 +22,7 @@ const other = {
       id: 'Setting',
       title: 'Setting',
       type: 'item',
-      url: '/influencer/setting',
+      url: '/freelancer/setting',
       icon: icons.IconSettings,
       external: true,
     }

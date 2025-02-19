@@ -63,7 +63,7 @@ export default function ProductList() {
           }}
         >
           <Typography sx={{ fontSize: 24, fontWeight: "bold" }}>
-            Influencer Gifting Product List
+            freelancer Gifting Product List
           </Typography>
           <Button
           component={NavLink}

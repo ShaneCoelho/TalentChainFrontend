@@ -90,9 +90,9 @@ function Login() {
 
   //     if (response.ok) {
   //       const data = await response.json();
-  //       const { is_business, is_influencer } = data;
+  //       const { is_business, is_freelancer } = data;
   //       setUserType(
-  //         is_influencer ? "influencer" : is_business ? "business" : null,
+  //         is_freelancer ? "freelancer" : is_business ? "business" : null,
   //       );
   //       localStorage.setItem("user", JSON.stringify(data));
   //     } else {

@@ -10,7 +10,7 @@ import { GoogleOAuthProvider } from "@react-oauth/google";
 const AuthLogin = Loadable(lazy(() => import('views/pages/authentication/authentication3/Login')));
 const AuthRegister = Loadable(lazy(() => import('views/pages/authentication/authentication3/Register')));
 const AuthRegisterBusiness = Loadable(lazy(() => import('views/pages/authentication/authentication3/businessRegister')));
-const AuthRegisterInfluencer = Loadable(lazy(() => import('views/pages/authentication/authentication3/influencerRegister')));
+const AuthRegisterfreelancer = Loadable(lazy(() => import('views/pages/authentication/authentication3/freelancerRegister')));
 const AccountType = Loadable(lazy(() => import('views/pages/authentication/AccountType')));
 const ConnectWallet = Loadable(lazy(() => import('views/pages/authentication/ConnectWallet')));
 
@@ -50,8 +50,8 @@ const AuthenticationRoutes = {
           element: <AuthRegisterBusiness />,
         },
         {
-          path: 'influencer',
-          element: <AuthRegisterInfluencer />,
+          path: 'freelancer',
+          element: <AuthRegisterfreelancer />,
         },
       ]
       

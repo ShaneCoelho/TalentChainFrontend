@@ -25,8 +25,8 @@ import CurrencyBitcoinIcon from "@mui/icons-material/CurrencyBitcoin";
 export default function SelectedEvent() {
   const { id } = useParams();
   const [eventData, setEventData] = useState(null); // State to store event data
-  const [confirmedInfluencers, setConfirmedInfluencers] = useState([]); // State to store confirmed influencers data
-  const [unconfirmedInfluencers, setUnconfirmedInfluencers] = useState([]);
+  const [confirmedfreelancers, setConfirmedfreelancers] = useState([]); // State to store confirmed freelancers data
+  const [unconfirmedfreelancers, setUnconfirmedfreelancers] = useState([]);
   const user = JSON.parse(localStorage.getItem("user"));
   useEffect(() => {
     // Fetch event data from the API
@@ -46,18 +46,18 @@ export default function SelectedEvent() {
         `https://influverse-backend.onrender.com/api/interface-buisness/${user.business[0].slug}/campaign/status-info-business/${id}/list/`,
       )
       .then((response) => {
-        // Filter influencers based on confirmation status
+        // Filter freelancers based on confirmation status
         const confirmed = response.data.filter(
-          (influencer) => influencer.confirmed === true,
+          (freelancer) => freelancer.confirmed === true,
         );
         const unconfirmed = response.data.filter(
-          (influencer) => influencer.confirmed === false,
+          (freelancer) => freelancer.confirmed === false,
         );
-        setConfirmedInfluencers(confirmed); // Update state with confirmed influencers data
-        setUnconfirmedInfluencers(unconfirmed);
+        setConfirmedfreelancers(confirmed); // Update state with confirmed freelancers data
+        setUnconfirmedfreelancers(unconfirmed);
       })
       .catch((error) => {
-        console.error("Error fetching influencers data:", error);
+        console.error("Error fetching freelancers data:", error);
       });
   }, [id, user.business[0].slug]); // Empty dependency array to run the effect only once on component mount
 
@@ -294,7 +294,7 @@ export default function SelectedEvent() {
                 }}
               >
                 <Typography sx={{ fontSize: 20, fontWeight:"bold" }}>
-                  List Of Influencer
+                  List Of freelancer
                 </Typography>
                 <Box sx={{ display: "flex" }}>
                   <Button
@@ -303,7 +303,7 @@ export default function SelectedEvent() {
                     to={`/business/campaign/explore/${id}`}
                     startIcon={<AddCircleIcon />}
                   >
-                    Add Influencer
+                    Add freelancer
                   </Button>
                   <Button
                     sx={{ marginLeft: "12px" }}
@@ -311,7 +311,7 @@ export default function SelectedEvent() {
                     startIcon={<PendingActionsIcon />}
                     onClick={handleClickOpen}
                   >
-                    Requested Influencer
+                    Requested freelancer
                   </Button>
                 </Box>
               </Box>
@@ -324,38 +324,38 @@ export default function SelectedEvent() {
                 maxWidth="md"
                 fullWidth
               >
-                <DialogTitle>Influencer Requested</DialogTitle>
+                <DialogTitle>freelancer Requested</DialogTitle>
                 <DialogContent>
-                  {unconfirmedInfluencers.length > 0 ? (
+                  {unconfirmedfreelancers.length > 0 ? (
                     <Grid container spacing={2}>
-                      {unconfirmedInfluencers.map((influencer) => (
-                        <Grid item xs={12} key={influencer.id}>
+                      {unconfirmedfreelancers.map((freelancer) => (
+                        <Grid item xs={12} key={freelancer.id}>
                           <RequestedCards
-                            influencerName={influencer.influencer.name}
-                            userName={influencer.influencer.user}
-                            influencerId={influencer.id}
+                            freelancerName={freelancer.freelancer.name}
+                            userName={freelancer.freelancer.user}
+                            freelancerId={freelancer.id}
                           />
                         </Grid>
                       ))}
                     </Grid>
                   ) : (
                     <Typography variant="body1">
-                      No unconfirmed influencers added.
+                      No unconfirmed freelancers added.
                     </Typography>
                   )}
                 </DialogContent>
               </Dialog>
 
               <Box sx={{ marginTop: "15px", marginX: "15px" }}>
-                {confirmedInfluencers.length > 0 ? (
+                {confirmedfreelancers.length > 0 ? (
                   <Grid container spacing={2}>
-                    {confirmedInfluencers.map((influencer) => (
-                      <Grid item xs={12} key={influencer.id}>
+                    {confirmedfreelancers.map((freelancer) => (
+                      <Grid item xs={12} key={freelancer.id}>
                         <Cards
-                          influencerName={influencer.influencer.name}
-                          userName={influencer.influencer.user}
-                          influencerId={influencer.id}
-                          amount={influencer.cost}
+                          freelancerName={freelancer.freelancer.name}
+                          userName={freelancer.freelancer.user}
+                          freelancerId={freelancer.id}
+                          amount={freelancer.cost}
                           campaignName={eventData.name}
                           campaignId={eventData.id}
                         />
@@ -364,7 +364,7 @@ export default function SelectedEvent() {
                   </Grid>
                 ) : (
                   <Typography variant="body1">
-                    No confirmed influencers added.
+                    No confirmed freelancers added.
                   </Typography>
                 )}
               </Box>
