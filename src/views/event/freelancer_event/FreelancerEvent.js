@@ -1,4 +1,4 @@
-import React,{ useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import EventCard from "./EventCard";
 import { Box } from "@mui/system";
 import { Typography } from "@mui/material";
@@ -12,22 +12,25 @@ import FormGroup from "@mui/material/FormGroup";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Checkbox from "@mui/material/Checkbox";
 import { NavLink } from "react-router-dom";
-import Grid from '@mui/material/Grid';
-
-
-
+import Grid from "@mui/material/Grid";
 
 export default function Event() {
-
   const [eventsData, setEventsData] = useState([]);
-const user=JSON.parse(localStorage.getItem('user'))
+
+  // Safely parse user from localStorage
+  const user = JSON.parse(localStorage.getItem("user")) || {};
+  const freelancerSlug = user?.freelancer?.[0]?.slug;
+
   useEffect(() => {
-    
-    fetch(`https://influverse-backend.onrender.com/api/interface-influence/${user.freelancer[0].slug}/events/opt-in/list`)
-      .then(response => response.json())
-      .then(data => setEventsData(data))
-      .catch(error => console.error("Error fetching events:", error));
-  }, []);
+    if (freelancerSlug) {
+      fetch(`https://influverse-backend.onrender.com/api/interface-influence/${freelancerSlug}/events/opt-in/list`)
+        .then((response) => response.json())
+        .then((data) => setEventsData(data))
+        .catch((error) => console.error("Error fetching events:", error));
+    } else {
+      console.error("Freelancer slug not found in user data.");
+    }
+  }, [freelancerSlug]);
 
   return (
     <Box>
@@ -38,9 +41,7 @@ const user=JSON.parse(localStorage.getItem('user'))
           alignItems: "center",
         }}
       >
-        <Typography
-          sx={{ fontSize: "20px", fontWeight: "bold", color: "#495181" }}
-        >
+        <Typography sx={{ fontSize: "20px", fontWeight: "bold", color: "#495181" }}>
           Manage your Events
         </Typography>
         <Button
@@ -63,6 +64,7 @@ const user=JSON.parse(localStorage.getItem('user'))
           Explore Event
         </Button>
       </Box>
+
       <Box
         sx={{
           display: "flex",
@@ -79,42 +81,41 @@ const user=JSON.parse(localStorage.getItem('user'))
         />
 
         <FormControl sx={{ width: "22%" }}>
-          <InputLabel id="demo-simple-select-label">Age</InputLabel>
-          <Select
-            labelId="demo-simple-select-label"
-            id="demo-simple-select"
-            // value={filter}
-            label="Age"
-            // onChange={handleChange}
-          >
+          <InputLabel id="demo-simple-select-label">Filter</InputLabel>
+          <Select labelId="demo-simple-select-label" id="demo-simple-select">
             <FormGroup>
               <MenuItem value={10}>
-                <FormControlLabel control={<Checkbox />} label="Label" />
+                <FormControlLabel control={<Checkbox />} label="Label 1" />
               </MenuItem>
               <MenuItem value={20}>
-                <FormControlLabel control={<Checkbox />} label="Required" />
+                <FormControlLabel control={<Checkbox />} label="Label 2" />
               </MenuItem>
               <MenuItem value={30}>
-                <FormControlLabel control={<Checkbox />} label="Required" />
+                <FormControlLabel control={<Checkbox />} label="Label 3" />
               </MenuItem>
             </FormGroup>
           </Select>
         </FormControl>
       </Box>
+
       <Box sx={{ width: "100%", marginTop: "30px" }}>
         <Grid container spacing={2}>
-        {eventsData.map(event => (
-            <Grid key={event.id} item xs={6}>
-              <EventCard
-                title={event.event.name}
-                description={event.event.description}
-                location={event.event.country}
-                date={event.event.start_date}
-                slug={user.freelancer[0].slug}
-                userid={event.event.id}
-              />
-            </Grid>
-          ))}
+          {eventsData.length > 0 ? (
+            eventsData.map((event) => (
+              <Grid key={event?.event?.id || Math.random()} item xs={6}>
+                <EventCard
+                  title={event?.event?.name || "No title"}
+                  description={event?.event?.description || "No description"}
+                  location={event?.event?.country || "Unknown location"}
+                  date={event?.event?.start_date || "No date"}
+                  slug={freelancerSlug}
+                  userid={event?.event?.id || ""}
+                />
+              </Grid>
+            ))
+          ) : (
+            <Typography>No events found.</Typography>
+          )}
         </Grid>
       </Box>
     </Box>

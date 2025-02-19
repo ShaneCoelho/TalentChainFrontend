@@ -1,6 +1,5 @@
 import PropTypes from 'prop-types';
-import React, { useState } from 'react';
-// import axios from 'axios'; // Import axios for making HTTP requests
+import React, { useState, useEffect } from 'react';
 
 // material-ui
 import { styled, useTheme } from '@mui/material/styles';
@@ -13,7 +12,6 @@ import SkeletonEarningCard from 'ui-component/cards/Skeleton/EarningCard';
 // assets
 import YouTubeIcon from '@mui/icons-material/YouTube';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
-
 import GetAppTwoToneIcon from '@mui/icons-material/GetAppOutlined';
 import FileCopyTwoToneIcon from '@mui/icons-material/FileCopyOutlined';
 import PictureAsPdfTwoToneIcon from '@mui/icons-material/PictureAsPdfOutlined';
@@ -57,10 +55,9 @@ const CardWrapper = styled(MainCard)(({ theme }) => ({
 
 // ===========================|| DASHBOARD DEFAULT - EARNING CARD ||=========================== //
 
-const EarningCard = ({avgView}) => { // Accept overallChannelAnalytics as a prop
+const EarningCard = ({ avgView }) => {
   const theme = useTheme();
   const [anchorEl, setAnchorEl] = useState(null);
-  const [a,seta]=useState("");
   const [isLoading, setIsLoading] = useState(true);
 
   const handleClick = (event) => {
@@ -71,32 +68,13 @@ const EarningCard = ({avgView}) => { // Accept overallChannelAnalytics as a prop
     setAnchorEl(null);
   };
 
-
-
-
-
-
-
-  React.useEffect(() => {
-    const fetchData = async () => {
-      try {
-       
-      seta(avgView)
-      console.log("hiii",a)
-      setIsLoading(false)
-      } catch (error) {
-        console.error('Error:', error);
-        
-     
-      }
-    };
-
-    fetchData();
+  // Handle loading state
+  useEffect(() => {
+    if (avgView !== undefined && avgView !== null) {
+      setIsLoading(false);
+    }
   }, [avgView]);
 
-
-
-  
   return (
     <>
       {isLoading ? (
@@ -172,12 +150,10 @@ const EarningCard = ({avgView}) => { // Accept overallChannelAnalytics as a prop
               <Grid item>
                 <Grid container alignItems="center">
                   <Grid item>
-                    {/* Pass views from overallChannelAnalytics */}
                     <Typography sx={{ fontSize: '2.125rem', fontWeight: 500, mr: 1, mt: 1.75, mb: 0.75 }}>
-                    {avgView}
+                      {avgView !== undefined && avgView !== null ? avgView : 'N/A'}
                     </Typography>
                   </Grid>
-                  
                 </Grid>
               </Grid>
               <Grid item sx={{ mb: 1.25 }}>
@@ -201,7 +177,7 @@ const EarningCard = ({avgView}) => { // Accept overallChannelAnalytics as a prop
 
 EarningCard.propTypes = {
   isLoading: PropTypes.bool,
-  overallChannelAnalytics: PropTypes.number // Define prop type for overallChannelAnalytics
+  avgView: PropTypes.number // Updated prop type
 };
 
 export default EarningCard;
