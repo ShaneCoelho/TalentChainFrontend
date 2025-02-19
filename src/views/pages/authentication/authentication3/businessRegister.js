@@ -1,31 +1,24 @@
 import * as React from "react";
 import Button from "@mui/material/Button";
 import SendIcon from "@mui/icons-material/Send";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import Chip from "@mui/material/Chip";
 import Autocomplete from "@mui/material/Autocomplete";
-import { Grid, Typography } from "@mui/material";
+import { Grid, Typography, TextField, Box } from "@mui/material";
 import AuthWrapper1 from "../AuthWrapper1";
-import { Box } from "@mui/system";
-import TextField from "@mui/material/TextField";
 import { useState } from "react";
-import axios from "axios";
-import { useNavigate } from "react-router-dom";
 import img1 from "./assets/register1.png";
 import "./login2.css";
-// Import Web3 and Contract ABI
-import Web3 from "web3";
-import Web3MarketingSuiteContract from "../../../../contracts/Web3MarketingSuite.json";
 
-const Login = () => {
-  // const navigate = useNavigate();
+const StartupRegistration = () => {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
-    name: "",
-    crn: "",
-    industry: [],
+    startupName: "",
+    registrationNumber: "",
+    companyTypes: [],
   });
 
-  // Function to handle form field changes
+  // Handle input field changes
   const handleFormChange = (e) => {
     const { name, value } = e.target;
     setFormData((prevState) => ({
@@ -34,66 +27,47 @@ const Login = () => {
     }));
   };
 
-  // Function to handle industry type selection
-  const handleIndustryTypeChange = (event, value) => {
+  // Handle company type selection
+  const handleCompanyTypeChange = (event, value) => {
     setFormData((prevState) => ({
       ...prevState,
-      industry: value,
+      companyTypes: value,
     }));
   };
-  const navigate = useNavigate();
-  // Function to handle form submission
+
+  // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     try {
-      const accessToken = localStorage.getItem("accessToken");
+      const accessToken = localStorage.getItem("authToken");
 
-      // Check if access token exists
       if (accessToken) {
-        // Use the access token for further operations
         console.log("Access Token:", accessToken);
       } else {
-        console.log("Access token not found in local storage.");
+        console.log("Access token not found in local storage.");
       }
-      // Make a POST request to your server endpoint
-      const headers = {
-        "Content-Type": "application/json",
-        Authorization: "Bearer " + accessToken,
-      };
-      const response = await axios.post(
-        "https://influverse-backend.onrender.com/api/interface-buisness/buisness/create",
-        formData,
-        { headers },
-      );
 
-      if (response.status === 201) {
-        // ##################################################
-        const web3 = new Web3(window.ethereum);
-        const contract = new web3.eth.Contract(
-          Web3MarketingSuiteContract.abi,
-          "0xa37348CA4f597A5d1CfE86a76f4c15fdD35F36d5",
-        );
-        const accounts = await web3.eth.getAccounts();
-        const defaultAccount = accounts[0];
-        const result = await contract.methods
-          .registerBusiness(formData.name)
-          .send({ from: defaultAccount });
-        console.log(result);
-        // ##################################################
+      const response = await fetch("http://localhost:4000/api/startup/register", {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${accessToken}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
 
-        localStorage.setItem("user", JSON.stringify(response.data));
-
-        console.log("success");
+      if (response.status === 200) {
+        const data = await response.json();
+        console.log(data);
+        localStorage.setItem("user", JSON.stringify(data));
+        console.log("Registration successful");
         navigate("/startup/dashboard");
       } else {
         const errorResponse = await response.json();
-        setError(errorResponse.message || "Something went wrong!");
-        setOpenSnackbar(true);
+        console.error(errorResponse.message || "Something went wrong!");
       }
-      // Redirect to dashboard or other page
     } catch (error) {
-      // Handle error
       console.error("Error:", error);
     }
   };
@@ -103,7 +77,7 @@ const Login = () => {
       <Grid container>
         <Grid xs={6}>
           <Box className="image-area" sx={{ height: "100vh", width: 1 }}>
-            <img src={img1} alt="img" />
+            <img src={img1} alt="Startup Registration" />
           </Box>
         </Grid>
         <Grid xs={6}>
@@ -123,7 +97,7 @@ const Login = () => {
                   Welcome to,
                 </Typography>
                 <Typography className="font-sty" sx={{ fontSize: "30px" }}>
-                  Influverse
+                  Talentify
                 </Typography>
               </Box>
               <Box
@@ -137,35 +111,31 @@ const Login = () => {
                 }}
               >
                 <TextField
-                  name="name"
-                  id="outlined-basic"
-                  placeholder="Company Name"
+                  name="startupName"
+                  placeholder="Startup Name"
                   variant="outlined"
-                  value={formData.name}
+                  value={formData.startupName}
                   required
                   onChange={handleFormChange}
                   sx={{ width: "85%", marginY: "20px" }}
                 />
                 <TextField
-                  name="crn"
-                  id="outlined-basic"
-                  placeholder="Company Registration Number"
-                  value={formData.crn}
-                  onChange={handleFormChange}
+                  name="registrationNumber"
+                  placeholder="Startup Registration Number"
                   variant="outlined"
-                  sx={{ width: "85%", marginY: "20px" }}
+                  value={formData.registrationNumber}
                   required
+                  onChange={handleFormChange}
+                  sx={{ width: "85%", marginY: "20px" }}
                 />
-
                 <Autocomplete
                   sx={{ width: "85%", marginY: "20px" }}
                   multiple
-                  id="tags-filled"
-                  options={industryType.map((option) => option.title)}
+                  id="company-types"
+                  options={companyTypes.map((option) => option.title)}
                   freeSolo
-                  value={formData.industry}
-          
-                  onChange={handleIndustryTypeChange}
+                  value={formData.companyTypes}
+                  onChange={handleCompanyTypeChange}
                   renderTags={(value, getTagProps) =>
                     value.map((option, index) => (
                       <Chip
@@ -178,15 +148,12 @@ const Login = () => {
                   }
                   renderInput={(params) => (
                     <TextField
-                    
                       {...params}
                       variant="outlined"
-                      sx={{ width: 1 }}
-                      placeholder="Industary Type"
+                      placeholder="Company Type"
                     />
                   )}
                 />
-
                 <Box
                   sx={{
                     display: "flex",
@@ -198,7 +165,7 @@ const Login = () => {
                   }}
                 >
                   <Typography sx={{ display: "flex" }}>
-                    Already a user?{" "}
+                    Already a user? {" "}
                     <Typography
                       sx={{
                         fontWeight: "bold",
@@ -232,32 +199,22 @@ const Login = () => {
   );
 };
 
-export default Login;
+export default StartupRegistration;
 
-const industryType = [
-  { title: "Fashion" },
-  { title: "Beauty" },
-  { title: "Electronics" },
-  { title: "Home and Furniture" },
-  { title: "Sports and Outdoor" },
-  { title: "Health and Wellness" },
-  { title: "Technology" },
-  {
-    title: "Food and Beverage",
-  },
-  { title: "Healthcare and Pharmaceuticals" },
-  { title: "Finance and Banking" },
-  {
-    title: "Travel and Hospitality",
-  },
-  {
-    title: "Entertainment and Media",
-  },
-  { title: "Automotive" },
-  { title: "Real Estate" },
-  {
-    title: "Education",
-  },
-  { title: "Non-profit and Social Causes" },
-  { title: "E-commerce" },
+const companyTypes = [
+  { title: "IT services and consulting company" },
+  { title: "Software development company" },
+  { title: "Cloud service provider company" },
+  { title: "Cybersecurity firm company" },
+  { title: "Hardware manufacturer company" },
+  { title: "Telecommunications company" },
+  { title: "Data analytics company" },
+  { title: "Artificial intelligence (AI) company" },
+  { title: "Blockchain company" },
+  { title: "E-commerce platform company" },
+  { title: "Fintech company" },
+  { title: "HealthTech company" },
+  { title: "EdTech company" },
+  { title: "Gaming company" },
+  { title: "Mobile app development firm company" },
 ];
