@@ -1,4 +1,4 @@
-import React, { useState} from "react";
+import React, { useState } from "react";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useNavigate, NavLink } from "react-router-dom";
 import { useInView } from "react-intersection-observer";
@@ -47,8 +47,25 @@ const CampaignList = () => {
     <>
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <Typography sx={{ fontSize: "20px", fontWeight: "bold", color: "#495181" }}>Explore Campaigns</Typography>
-        <Button component={NavLink} to="/business/campaign/create-campaign" sx={{ color: "white", backgroundColor: '#495181', borderColor: "#495181", borderWidth: "2px", '&:hover': { backgroundColor: "white", color: "#495181", borderColor: "#495181", borderWidth: "2px" } }} variant="outlined">Manage Campaign</Button>
+        
+{/* Updated NavLink to Create Campaign Page */}
+<Button 
+  component={NavLink} 
+  to="/freelancer/campaign/create-campaign"  // ✅ Fixed path
+  sx={{ 
+    color: "white", 
+    backgroundColor: '#495181', 
+    borderColor: "#495181", 
+    borderWidth: "2px", 
+    '&:hover': { backgroundColor: "white", color: "#495181", borderColor: "#495181", borderWidth: "2px" } 
+  }} 
+  variant="outlined"
+>
+  Create Campaign
+</Button>
+
       </Box>
+      
       <Container sx={{ mt: 4, backgroundColor: "#f8f9ff", borderRadius: 4, p: 4, boxShadow: 2 }}>
         <Box display="flex" alignItems="center" mb={3}>
           <Search sx={{ mr: 1, color: "gray" }} />
@@ -60,9 +77,10 @@ const CampaignList = () => {
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </Box>
-        {status === "loading" ? (
+        
+        {data?.pages.length === 0 ? (
           <Grid container justifyContent="center">
-            <CircularProgress />
+            <Typography>No campaigns available</Typography>
           </Grid>
         ) : (
           <Grid container spacing={3}>

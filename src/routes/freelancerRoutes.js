@@ -6,66 +6,39 @@ import PropTypes from 'prop-types';
 import MainLayout from "layout/MainLayout";
 import Loadable from "ui-component/Loadable";
 
-// dashboard routing
-const DashboardDefault = Loadable(
-  lazy(() => import("views/dashboard/Default")),
-);
-
+// Dashboard routing
+const DashboardDefault = Loadable(lazy(() => import("views/dashboard/Default")));
 const Setting = Loadable(lazy(() => import("views/setting/freelancer/Setting")));
-
-const CompleteProfilefreelancer = Loadable(
-  lazy(() => import("views/completeprofile/freelancers/CompleteProfile")),
-);
-const Campaign = Loadable(
-  lazy(() => import("views/campaign/freelancer/CampaignList")),
-);
-const SelectedCampaign = Loadable(
-  lazy(() => import("views/campaign/freelancer/SelectedCampaign")),
-);
-const CampaignDraft = Loadable(
-  lazy(() => import("views/campaign/freelancer/Draft")),
-);
-const Event = Loadable(
-  lazy(() => import("views/event/freelancer_event/FreelancerEvent")),
-);
-const Gifting = Loadable(
-  lazy(() => import("views/freelancer_gifting/freelancer/AcceptedGift")),
-);
-const GiftingRequest = Loadable(
-  lazy(() => import("views/freelancer_gifting/freelancer/GiftRequest")),
-);
-const SelectedEvent = Loadable(
-  lazy(() => import("views/event/freelancer_event/SelectedEvent")),
-);
-const ExploreEvent = Loadable(
-  lazy(() => import("views/event/freelancer_event/ExploreEvent")),
-);
-
+const CompleteProfilefreelancer = Loadable(lazy(() => import("views/completeprofile/freelancers/CompleteProfile")));
+const Campaign = Loadable(lazy(() => import("views/campaign/freelancer/CampaignList")));
+const SelectedCampaign = Loadable(lazy(() => import("views/campaign/freelancer/SelectedCampaign")));
+const CampaignDraft = Loadable(lazy(() => import("views/campaign/freelancer/Draft")));
+const CreateCampaign = Loadable(lazy(() => import("views/campaign/freelancer/CreateCampaign"))); // ✅ Added Create Campaign Page
+const Event = Loadable(lazy(() => import("views/event/freelancer_event/FreelancerEvent")));
+const Gifting = Loadable(lazy(() => import("views/freelancer_gifting/freelancer/AcceptedGift")));
+const GiftingRequest = Loadable(lazy(() => import("views/freelancer_gifting/freelancer/GiftRequest")));
+const SelectedEvent = Loadable(lazy(() => import("views/event/freelancer_event/SelectedEvent")));
+const ExploreEvent = Loadable(lazy(() => import("views/event/freelancer_event/ExploreEvent")));
 const Account = Loadable(lazy(() => import("views/accounts/freelancer/account")));
-
 const Try = Loadable(lazy(() => import("views/Try")));
 const Youtube = Loadable(lazy(() => import("views/youtube/Youtube")));
 
-
 const ProtectedRoute = ({ children }) => {
-  const { userType, authToken, isLoading } = useAuth(); // Get the user type, auth token, and loading state from the hook
+  const { userType, authToken, isLoading } = useAuth(); 
   const navigate = useNavigate();
 
   useEffect(() => {
-  
     if (!isLoading && (!authToken || userType !== 'freelancer')) {
-    
-      navigate('/login'); // Redirect to login if authToken is missing or userType is not 'business' after loading
+      navigate('/login'); 
     }
   }, [authToken, userType, isLoading, navigate]);
 
-  return isLoading ? null : userType === 'freelancer' ? children : null; // Render children if isLoading is false and userType is 'business'
+  return isLoading ? null : userType === 'freelancer' ? children : null; 
 };
 
 ProtectedRoute.propTypes = {
   children: PropTypes.node.isRequired,
 };
-
 
 // ==============================|| MAIN ROUTING ||============================== //
 
@@ -75,15 +48,15 @@ const MainRoutes = {
   children: [
     {
       path: "dashboard",
-      element:<ProtectedRoute ><DashboardDefault/></ProtectedRoute>
+      element: <ProtectedRoute><DashboardDefault /></ProtectedRoute>
     },
     {
       path: "account",
-      element: <ProtectedRoute ><Account/></ProtectedRoute>,
+      element: <ProtectedRoute><Account /></ProtectedRoute>,
     },
     {
       path: "setting",
-      element: <ProtectedRoute ><Setting/></ProtectedRoute>,
+      element: <ProtectedRoute><Setting /></ProtectedRoute>,
     },
     {
       path: "try",
@@ -91,22 +64,26 @@ const MainRoutes = {
     },
     {
       path: "completeprofile",
-      element:<ProtectedRoute ><CompleteProfilefreelancer/></ProtectedRoute>
+      element: <ProtectedRoute><CompleteProfilefreelancer /></ProtectedRoute>
     },
     {
       path: "campaign",
       children: [
         {
           path: "",
-          element: <ProtectedRoute ><Campaign /></ProtectedRoute>,
+          element: <ProtectedRoute><Campaign /></ProtectedRoute>,
+        },
+        {
+          path: "create-campaign", // ✅ Added the Create Campaign Page Route
+          element: <ProtectedRoute><CreateCampaign /></ProtectedRoute>,
         },
         {
           path: ":slug/:id",
-          element: <ProtectedRoute ><SelectedCampaign /></ProtectedRoute>,
+          element: <ProtectedRoute><SelectedCampaign /></ProtectedRoute>,
         },
         {
           path: "draft/:id/:slug",
-          element: <ProtectedRoute ><CampaignDraft /></ProtectedRoute>,
+          element: <ProtectedRoute><CampaignDraft /></ProtectedRoute>,
         }
       ],
     },
@@ -115,11 +92,11 @@ const MainRoutes = {
       children: [
         {
           path: "",
-          element: <ProtectedRoute ><Event /></ProtectedRoute>,
+          element: <ProtectedRoute><Event /></ProtectedRoute>,
         },
         {
           path: "explore",
-          element: <ProtectedRoute ><ExploreEvent /></ProtectedRoute>,
+          element: <ProtectedRoute><ExploreEvent /></ProtectedRoute>,
         },
         {
           path: ":slug/:id",
@@ -128,23 +105,22 @@ const MainRoutes = {
       ],
     },
     {
-      path:"gifting",
-      children:[
+      path: "gifting",
+      children: [
         {
-          path:"",
-          element:<ProtectedRoute><Gifting/></ProtectedRoute>
+          path: "",
+          element: <ProtectedRoute><Gifting /></ProtectedRoute>
         },
         {
-          path:"request",
-          element:<ProtectedRoute><GiftingRequest/></ProtectedRoute>
+          path: "request",
+          element: <ProtectedRoute><GiftingRequest /></ProtectedRoute>
         }
       ]
     },
     {
-      path:"youtube",
-      element:<Youtube/>
+      path: "youtube",
+      element: <Youtube />
     }
-    
   ],
 };
 

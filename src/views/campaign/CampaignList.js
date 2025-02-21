@@ -45,7 +45,7 @@ export default function CampaignList() {
   return (
     <Box>
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <Typography sx={{ fontSize: "20px", fontWeight: "bold", color: "#495181" }} >Manage your Campaign</Typography>
+        <Typography sx={{ fontSize: "20px", fontWeight: "bold", color: "#495181" }} >Manage Campaign</Typography>
         <Button component={NavLink} to="/business/campaign/create-campaign" sx={{ color: "white", backgroundColor: '#495181', borderColor: "#495181", borderWidth: "2px", '&:hover': { backgroundColor: "white", color: "#495181", borderColor: "#495181", borderWidth: "2px" } }} variant="outlined">Create New Campaign</Button>
       </Box>
       <Box sx={{ width: '100%', marginTop: "30px" }}>
