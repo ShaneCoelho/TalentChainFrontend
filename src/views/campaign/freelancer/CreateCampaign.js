@@ -43,7 +43,7 @@ const CreateCampaign = () => {
 
   return (
     <Container maxWidth="md" sx={{ mt: 4, p: 3, backgroundColor: "#f8f9ff", borderRadius: 4, boxShadow: 2 }}>
-      <Typography variant="h5" fontWeight="bold" sx={{ mb: 3, color: "#495181" }}>Create Campaign</Typography>
+      <Typography variant="h5" fontWeight="bold" sx={{ mb: 3, color: "#252526" }}>Create Campaign</Typography>
       <Box component="form" onSubmit={handleSubmit} sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
         <TextField label="Campaign Name" name="name" value={campaignData.name} onChange={handleChange} required fullWidth />
         <TextField label="Description" name="description" value={campaignData.description} onChange={handleChange} required fullWidth multiline rows={4} />
@@ -54,7 +54,7 @@ const CreateCampaign = () => {
         <TextField label="Governance Forum Link" name="governanceForum" value={campaignData.governanceForum} onChange={handleChange} fullWidth />
         <Autocomplete multiple options={skillsList} value={campaignData.skills} onChange={handleSkillChange} renderInput={(params) => <TextField {...params} label="Required Skills" fullWidth />} />
         <TextField label="Repository Link" name="repository" value={campaignData.repository} onChange={handleChange} required fullWidth />
-        <Button type="submit" variant="contained" sx={{ backgroundColor: "#495181", color: "white", borderRadius: 20, textTransform: "none", fontWeight: "bold", '&:hover': { backgroundColor: "white", color: "#495181", borderColor: "#495181", borderWidth: "2px" } }} disabled={loading}>
+        <Button type="submit" variant="contained" sx={{ backgroundColor: "#252526", color: "white", borderRadius: 20, textTransform: "none", fontWeight: "bold", '&:hover': { backgroundColor: "white", color: "#252526", borderColor: "#252526", borderWidth: "2px" } }} disabled={loading}>
           {loading ? "Creating..." : "Create Campaign"}
         </Button>
       </Box>

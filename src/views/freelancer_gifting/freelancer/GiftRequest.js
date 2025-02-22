@@ -29,7 +29,7 @@ const user=JSON.parse(localStorage.getItem('user'))
         }}
       >
         <Typography
-          sx={{ fontSize: "20px", fontWeight: "bold", color: "#495181" }}
+          sx={{ fontSize: "20px", fontWeight: "bold", color: "#252526" }}
         >
           Gifts Received
         </Typography>

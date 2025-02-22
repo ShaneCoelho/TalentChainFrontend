@@ -69,7 +69,7 @@ export default function ProductList() {
           component={NavLink}
           to = "/business/gifting/addproduct"
             variant="contained"
-            sx={{ backgroundColor: "#495181" }}
+            sx={{ backgroundColor: "#252526" }}
             startIcon={<AddIcon />}
           >
             Add Product
@@ -87,7 +87,7 @@ export default function ProductList() {
             id="outlined-basic"
             placeholder="Explore Influvencers"
             variant="outlined"
-            sx={{ width: "75%", borderColor: "#495181", borderWidth: "2px" }}
+            sx={{ width: "75%", borderColor: "#252526", borderWidth: "2px" }}
           />
           <FormControl sx={{ width: "22%" }}>
             <InputLabel id="demo-simple-select-label">Age</InputLabel>
@@ -159,7 +159,7 @@ export default function ProductList() {
                         size="large"
                         sx={{
                           "&:hover": {
-                            backgroundColor: "#495181",
+                            backgroundColor: "#252526",
                             color: "white",
                           },
                         }}

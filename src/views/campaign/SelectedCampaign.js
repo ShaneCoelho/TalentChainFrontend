@@ -156,7 +156,7 @@ export default function SelectedEvent() {
                         size="large"
                         sx={{
                           "&:hover": {
-                            backgroundColor: "#495181",
+                            backgroundColor: "#252526",
                             color: "white",
                           },
                         }}

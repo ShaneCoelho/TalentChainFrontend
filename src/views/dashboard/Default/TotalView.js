@@ -103,7 +103,7 @@ const EarningCard = ({avgView}) => { // Accept overallChannelAnalytics as a prop
         <SkeletonEarningCard />
       ) : (
         <CardWrapper border={false} content={false}>
-          <Box sx={{ p: 2.25, backgroundColor:"#495181" }}>
+          <Box sx={{ p: 2.25, backgroundColor:"#252526" }}>
             <Grid container direction="column">
               <Grid item>
                 <Grid container justifyContent="space-between">

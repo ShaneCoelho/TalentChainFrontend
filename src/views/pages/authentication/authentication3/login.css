@@ -2,7 +2,7 @@
 
 .app {
     padding-top: 100px;
-    background-color: #495181;
+    background-color: #252526;
     width: 100%;
     height: 95vh;
 }
@@ -13,7 +13,7 @@
 
 .app-title {
     padding-bottom: 20px;
-    color: #495181;
+    color: #252526;
     width: 100%;
     display: flex;
     justify-content: center;
@@ -26,7 +26,7 @@
     display: flex;
     justify-content: space-between; /* Ensures space between the image and form */
     align-items: center;
-    background-color: #495181;
+    background-color: #252526;
     padding: 0 50px; /* Adds padding to both sides */
 }
 

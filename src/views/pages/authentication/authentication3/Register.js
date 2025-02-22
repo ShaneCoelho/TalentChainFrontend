@@ -112,7 +112,7 @@ const Register = () => {
             sx={{ 
               height: "100vh", 
               width: 1, 
-              backgroundColor: "#495181", 
+              backgroundColor: "#252526", 
               display: "flex", 
               justifyContent: "center", 
               alignItems: "center" 
@@ -222,7 +222,7 @@ const Register = () => {
                 {/* Sign up with Google button */}
                 <Button
                   variant="contained"
-                  sx={{ backgroundColor: "#495181", width: "85%", marginY: "10px" }}
+                  sx={{ backgroundColor: "#252526", width: "85%", marginY: "10px" }}
                   size="large"
                   onClick={googleLogin}
                 >
@@ -260,7 +260,7 @@ const Register = () => {
                     variant="contained"
                     size="large"
                     className="font-sty"
-                    sx={{ backgroundColor: "#495181" }}
+                    sx={{ backgroundColor: "#252526" }}
                     endIcon={isSubmitting ? <CircularProgress size={20} /> : <SendIcon />} // Add loading animation
                     disabled={isSubmitting} // Disable button while submitting
                   >

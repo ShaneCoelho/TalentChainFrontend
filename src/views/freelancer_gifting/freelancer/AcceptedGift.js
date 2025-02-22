@@ -75,7 +75,7 @@ export default function Event() {
           alignItems: "center",
         }}
       >
-        <Typography sx={{ fontSize: "20px", fontWeight: "bold", color: "#495181" }}>
+        <Typography sx={{ fontSize: "20px", fontWeight: "bold", color: "#252526" }}>
           Gifts Received
         </Typography>
         <Button
@@ -83,13 +83,13 @@ export default function Event() {
           to="/freelancer/gifting/request"
           sx={{
             color: "white",
-            backgroundColor: "#495181",
-            borderColor: "#495181",
+            backgroundColor: "#252526",
+            borderColor: "#252526",
             borderWidth: "2px",
             "&:hover": {
               backgroundColor: "white",
-              color: "#495181",
-              borderColor: "#495181",
+              color: "#252526",
+              borderColor: "#252526",
               borderWidth: "2px",
             },
           }}
@@ -112,7 +112,7 @@ export default function Event() {
           id="outlined-basic"
           placeholder="Explore Influvencers"
           variant="outlined"
-          sx={{ width: 1, borderColor: "#495181", borderWidth: "2px" }}
+          sx={{ width: 1, borderColor: "#252526", borderWidth: "2px" }}
         />
       </Box>
 

@@ -32,7 +32,7 @@ function LandingPage(props) {
   };
 
   const drawer = (
-    <Box onClick={handleDrawerToggle} sx={{ textAlign: 'center' , backgroundColor : "#495181"}}>
+    <Box onClick={handleDrawerToggle} sx={{ textAlign: 'center' , backgroundColor : "#252526"}}>
 <Typography variant="h6" sx={{ my: 2 , color : "white", fontSize : 18}}>
   <img src={Logo} alt="Logo" style={{ height: '40px' }} />
 </Typography>
@@ -69,7 +69,7 @@ function LandingPage(props) {
   return (
     <Box sx={{ display: 'flex', flexDirection:'column' }}>
       <CssBaseline />
-      <AppBar component="nav" sx = {{ backgroundColor : '#495181'}}>
+      <AppBar component="nav" sx = {{ backgroundColor : '#252526'}}>
         <Toolbar>
           <IconButton
             color="inherit"
@@ -117,7 +117,7 @@ function LandingPage(props) {
           {drawer}
         </Drawer>
       </nav>
-      <Box component="main" sx={{ p: 3,  width:1, backgroundColor:"#495181"}}>
+      <Box component="main" sx={{ p: 3,  width:1, backgroundColor:"#252526"}}>
         <Toolbar />
         <Outlet/>
       </Box>

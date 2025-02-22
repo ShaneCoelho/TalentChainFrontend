@@ -159,7 +159,7 @@ export default function SelectedEvent() {
               <IconButton aria-label="delete" onClick={handleDeleteEvent} size="large" sx={{marginRight:"20px","&:hover":{backgroundColor:'red', color:"white", }}}>
                 <DeleteIcon fontSize="inherit" />
               </IconButton>
-              <IconButton component={NavLink} to={`/business/event/edit-event/${id}`} aria-label="delete" size="large" sx={{"&:hover":{backgroundColor:'#495181', color:"white"}}}>
+              <IconButton component={NavLink} to={`/business/event/edit-event/${id}`} aria-label="delete" size="large" sx={{"&:hover":{backgroundColor:'#252526', color:"white"}}}>
                 <CreateIcon fontSize="inherit" />
               </IconButton>
             </Box>

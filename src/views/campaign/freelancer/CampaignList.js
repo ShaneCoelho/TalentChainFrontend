@@ -46,7 +46,7 @@ const CampaignList = () => {
   return (
     <>
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <Typography sx={{ fontSize: "20px", fontWeight: "bold", color: "#495181" }}>Explore Campaigns</Typography>
+        <Typography sx={{ fontSize: "20px", fontWeight: "bold", color: "#252526" }}>Explore Campaigns</Typography>
         
 {/* Updated NavLink to Create Campaign Page */}
 <Button 
@@ -54,10 +54,10 @@ const CampaignList = () => {
   to="/freelancer/campaign/create-campaign"  // ✅ Fixed path
   sx={{ 
     color: "white", 
-    backgroundColor: '#495181', 
-    borderColor: "#495181", 
+    backgroundColor: '#252526', 
+    borderColor: "#252526", 
     borderWidth: "2px", 
-    '&:hover': { backgroundColor: "white", color: "#495181", borderColor: "#495181", borderWidth: "2px" } 
+    '&:hover': { backgroundColor: "white", color: "#252526", borderColor: "#252526", borderWidth: "2px" } 
   }} 
   variant="outlined"
 >

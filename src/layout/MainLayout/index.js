@@ -72,7 +72,7 @@ const MainLayout = () => {
         color="inherit"
         elevation={0}
         sx={{
-          bgcolor: '#495181',
+          bgcolor: '#252526',
           transition: leftDrawerOpened ? theme.transitions.create('width') : 'none'
         }}
       >

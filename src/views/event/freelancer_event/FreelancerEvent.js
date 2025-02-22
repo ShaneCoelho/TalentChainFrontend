@@ -41,7 +41,7 @@ export default function Event() {
           alignItems: "center",
         }}
       >
-        <Typography sx={{ fontSize: "20px", fontWeight: "bold", color: "#495181" }}>
+        <Typography sx={{ fontSize: "20px", fontWeight: "bold", color: "#252526" }}>
           Manage your Events
         </Typography>
         <Button
@@ -49,13 +49,13 @@ export default function Event() {
           to="/freelancer/event/explore"
           sx={{
             color: "white",
-            backgroundColor: "#495181",
-            borderColor: "#495181",
+            backgroundColor: "#252526",
+            borderColor: "#252526",
             borderWidth: "2px",
             "&:hover": {
               backgroundColor: "white",
-              color: "#495181",
-              borderColor: "#495181",
+              color: "#252526",
+              borderColor: "#252526",
               borderWidth: "2px",
             },
           }}
@@ -77,7 +77,7 @@ export default function Event() {
           id="outlined-basic"
           placeholder="Explore Influvencers"
           variant="outlined"
-          sx={{ width: "75%", borderColor: "#495181", borderWidth: "2px" }}
+          sx={{ width: "75%", borderColor: "#252526", borderWidth: "2px" }}
         />
 
         <FormControl sx={{ width: "22%" }}>

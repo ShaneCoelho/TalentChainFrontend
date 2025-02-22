@@ -163,7 +163,7 @@ function Login() {
                 className="font-sty"
                 variant="contained"
                 size="large"
-                sx={{ marginTop: "20px", backgroundColor: "#495181", width: 1 }}
+                sx={{ marginTop: "20px", backgroundColor: "#252526", width: 1 }}
               >
                 Login
               </Button>

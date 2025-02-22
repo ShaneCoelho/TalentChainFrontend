@@ -143,7 +143,7 @@ export default function SelectedEvent() {
                     <Typography sx={{fontSize:16, fontWeight:"bold"}}>
                       Message From {eventData.name}
                     </Typography>
-                    <Button variant="contained" sx={{backgroundColor:"#495181"}} component = {NavLink} to = {`/freelancer/campaign/draft/${id}/${slug}`}>
+                    <Button variant="contained" sx={{backgroundColor:"#252526"}} component = {NavLink} to = {`/freelancer/campaign/draft/${id}/${slug}`}>
                       Send Draft
                     </Button>
                     </Box>

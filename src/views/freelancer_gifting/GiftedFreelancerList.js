@@ -24,8 +24,8 @@ export default function GiftedfreelancerList() {
         </Typography>
         <Box sx={{ display:"flex", justifyContent:"center", alignItems:"center"}}>
 
-        <Button variant="contained" component={NavLink} to="/business/gifting/explore"  sx={{backgroundColor:"#495181", marginRight:"10px"}} endIcon={<CardGiftcardIcon />}>Send Gift</Button>
-        <Button variant="contained" component={NavLink} to="/business/gifting/productlist" sx={{backgroundColor:"#495181"}} endIcon={<InventoryIcon />}>Product List</Button>
+        <Button variant="contained" component={NavLink} to="/business/gifting/explore"  sx={{backgroundColor:"#252526", marginRight:"10px"}} endIcon={<CardGiftcardIcon />}>Send Gift</Button>
+        <Button variant="contained" component={NavLink} to="/business/gifting/productlist" sx={{backgroundColor:"#252526"}} endIcon={<InventoryIcon />}>Product List</Button>
         </Box>
         
       </Box>
@@ -34,7 +34,7 @@ export default function GiftedfreelancerList() {
           id="outlined-basic"
           placeholder="Explore Influvencers"
           variant="outlined"
-          sx={{ width: "75%", borderColor: "#495181", borderWidth: "2px" }}
+          sx={{ width: "75%", borderColor: "#252526", borderWidth: "2px" }}
         />
         <FormControl sx={{width:"22%"}}>
         <InputLabel id="demo-simple-select-label">Age</InputLabel>
