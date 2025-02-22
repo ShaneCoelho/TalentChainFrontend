@@ -16,7 +16,7 @@ import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import { Outlet } from 'react-router';
 import { NavLink } from 'react-router-dom';
-import Logo from '../../ui-component/Logo'
+import Logo from '../../assets/images/logo.png';
 
 
 
@@ -33,9 +33,9 @@ function LandingPage(props) {
 
   const drawer = (
     <Box onClick={handleDrawerToggle} sx={{ textAlign: 'center' , backgroundColor : "#495181"}}>
-      <Typography variant="h6" sx={{ my: 2 , color : "white", fontSize : 18}}>
-        <Logo/>
-      </Typography>
+<Typography variant="h6" sx={{ my: 2 , color : "white", fontSize : 18}}>
+  <img src={Logo} alt="Logo" style={{ height: '40px' }} />
+</Typography>
       <Divider />
       <List>
           <ListItem disablePadding>
@@ -80,14 +80,9 @@ function LandingPage(props) {
           >
             <MenuIcon />
           </IconButton>
-          <Box
-            
-            component={NavLink}
-            to = "/"
-            sx={{ flexGrow: 1, display: { xs: 'none', sm: 'block' }, fontSize : 24, color : "White", textDecoration : "none" }}
-          >
-            <Logo/>
-          </Box>
+          <Box component={NavLink} to="/" sx={{ flexGrow: 1, display: { xs: 'none', sm: 'block' }, fontSize : 24, color : "White", textDecoration : "none" }}>
+  <img src={Logo} alt="Logo" style={{ height: '40px' }} />
+</Box>
           <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
               <Button component = {NavLink} to = "/features"  sx={{ color: '#fff' , marginRight : 2 }}>
                 Features
