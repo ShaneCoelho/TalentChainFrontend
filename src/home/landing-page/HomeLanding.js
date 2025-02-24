@@ -79,7 +79,7 @@ By connecting startups with skilled contributors, Web3 Talent Chain fosters coll
               <Button 
                variant="contained" 
               color="secondary" 
-                sx={{ backgroundColor: 'white', color: 'black' }}
+                sx={{ backgroundColor: 'white', color: 'black', '&:hover': { backgroundColor: 'white' }}}
               >
                Explore Now
               </Button>

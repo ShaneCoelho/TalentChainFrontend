@@ -119,7 +119,7 @@ export default function Testimonials() {
                 justifyContent: 'space-between',
                 flexGrow: 1,
                 p: 1,
-                backgroundColor: "#080726"
+                backgroundColor: "#5c5b5b"
               }}
             >
               <CardContent>

@@ -97,7 +97,7 @@ export default function Pricing() {
                 background:
                   tier.title === 'Professional'
                     ? 'linear-gradient(#033363, #021F3B)'
-                    : '#080726',
+                    : '#5c5b5b',
               }}
             >
               <CardContent>
