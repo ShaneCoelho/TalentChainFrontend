@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { TextField, Button, Container, Typography, Box, Autocomplete } from "@mui/material";
-import axios from "axios";
+// import axios from "axios";
 
 const skillsList = ["React", "Node.js", "Blockchain", "Solidity", "Smart Contracts", "Ethereum", "Web3", "UI/UX Design"];
 
@@ -31,15 +31,54 @@ const CreateCampaign = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
+  
+    const accessToken = localStorage.getItem("authToken");
+  
+    if (!accessToken) {
+      console.error("Access token not found in local storage.");
+      setLoading(false);
+      return;
+    }
+  
+    // Modify field names to match backend expectations
+    const formattedData = {
+      name: campaignData.name,
+      desc: campaignData.description, // Renamed
+      prize: campaignData.prize,
+      app_link: campaignData.appLink, // Renamed
+      guide_link: campaignData.userGuide, // Renamed
+      documentation_link: campaignData.devDocs, // Renamed
+      forum_link: campaignData.governanceForum, // Renamed
+      skills: campaignData.skills,
+      repository: campaignData.repository,
+    };
+  
     try {
-      await axios.post("http://localhost:4000/api/startup/create-campaign", campaignData);
-      navigate("/freelancer/campaign/manage-campaign");
+      const response = await fetch("http://localhost:4000/api/startup/create-campaign", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${accessToken}`, // Pass Bearer Token
+        },
+        body: JSON.stringify(formattedData)
+      });
+  
+      const data = await response.json();
+  
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to create campaign");
+      }
+  
+      console.log("Campaign created successfully:", data);
+      navigate("/startup/campaign/campaign-list");
     } catch (error) {
       console.error("Error creating campaign:", error);
     } finally {
       setLoading(false);
     }
   };
+  
+  
 
   return (
     <Container maxWidth="md" sx={{ mt: 4, p: 3, backgroundColor: "#f8f9ff", borderRadius: 4, boxShadow: 2 }}>
