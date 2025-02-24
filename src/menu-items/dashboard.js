@@ -15,7 +15,7 @@ const dashboard = {
       id: 'default',
       title: 'Dashboard',
       type: 'item',
-      url: '/Business/dashboard',
+      url: '/startup/dashboard',
       icon: icons.IconDashboard,
       breadcrumbs: false
     },

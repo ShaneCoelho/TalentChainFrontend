@@ -18,7 +18,7 @@ const pages = {
       title: 'Campaign',
       type: 'item',
       icon: icons.IconSpeakerphone,
-      url: '/business/campaign/campaign-list',
+      url: '/startup/campaign/campaign-list',
     }
   ]
 };

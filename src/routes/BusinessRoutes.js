@@ -9,6 +9,8 @@ import Loadable from "ui-component/Loadable";
 
 
 
+
+
 // dashboard routing
 const DashboardDefault = Loadable(
   lazy(() => import("views/dashboard/Default")),
@@ -53,7 +55,7 @@ const GiftingExplore = Loadable(
 // campaign 
 
 const CreateCampaign = Loadable(
-  lazy(() => import("views/campaign/CreateCampaign")),
+  lazy(() => import("views/campaign/startup/CreateCampaign")),
 );
 const EditCampaign = Loadable(
   lazy(() => import("views/campaign/EditCampaign")),
@@ -67,8 +69,8 @@ const SelectedCampaign = Loadable(
 const CampaignDraft = Loadable(
   lazy(() => import("views/campaign/BusinessDraft/Draft")),
 );
-const CampaignList = Loadable(
-  lazy(() => import("views/campaign/CampaignList")),
+const CampaignList2 = Loadable(
+  lazy(() => import("views/campaign/startup/CampaignList2")),
 );
 
 // try 
@@ -145,7 +147,7 @@ const MainRoutes = {
         },
         {
           path: "campaign-list",
-          element: <ProtectedRoute ><CampaignList /></ProtectedRoute>,
+          element: <ProtectedRoute ><CampaignList2 /></ProtectedRoute>,
         },
         {
           path: ":slug/:id",
