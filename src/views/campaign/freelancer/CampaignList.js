@@ -61,7 +61,7 @@ const CampaignList = () => {
   }} 
   variant="outlined"
 >
-  Create Campaign
+  View Campaign
 </Button>
 
       </Box>
