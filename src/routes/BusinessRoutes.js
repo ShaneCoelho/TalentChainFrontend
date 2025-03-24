@@ -57,6 +57,10 @@ const GiftingExplore = Loadable(
 const CreateCampaign = Loadable(
   lazy(() => import("views/campaign/startup/CreateCampaign")),
 );
+
+const ChatBotStartup = Loadable(
+  lazy(() => import("views/campaign/startup/ChatBotStartup")),
+);
 const EditCampaign = Loadable(
   lazy(() => import("views/campaign/EditCampaign")),
 );
@@ -103,6 +107,10 @@ const MainRoutes = {
     {
       path: "dashboard",
       element:<ProtectedRoute ><DashboardDefault  /></ProtectedRoute>
+    },
+    {
+      path: "chatbot",
+      element:<ProtectedRoute ><ChatBotStartup  /></ProtectedRoute>
     },
     {
       path: "try",
