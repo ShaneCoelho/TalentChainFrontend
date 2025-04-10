@@ -22,6 +22,7 @@ const ExploreEvent = Loadable(lazy(() => import("views/event/freelancer_event/Ex
 const Account = Loadable(lazy(() => import("views/accounts/freelancer/account")));
 const Try = Loadable(lazy(() => import("views/Try")));
 const Youtube = Loadable(lazy(() => import("views/youtube/Youtube")));
+const Explore = Loadable(lazy(() => import("views/explore/Explore")));
 
 const ProtectedRoute = ({ children }) => {
   const { userType, authToken, isLoading } = useAuth(); 
@@ -120,6 +121,10 @@ const MainRoutes = {
     {
       path: "youtube",
       element: <Youtube />
+    },
+    {
+      path: "explore",  // ✅ Added Explore Page Route
+      element: <ProtectedRoute><Explore /></ProtectedRoute>,
     }
   ],
 };

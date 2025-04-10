@@ -123,10 +123,22 @@ const CampaignList = () => {
                       color="primary" 
                       fullWidth
                       onClick={() => handleViewCampaign(campaign.startupId, campaign.campaignId)}
-                      sx={{ mt: 2, borderRadius: 20, textTransform: "none", fontWeight: "bold" }}
+                      sx={{ mt: 2,backgroundColor: "#252526", borderRadius: 20, textTransform: "none", fontWeight: "bold" }}
                     >
                       View Campaign
                     </Button>
+                                    {/* <Button 
+                                      sx={{ 
+                                        marginTop: 1, 
+                                        backgroundColor: "#252526", 
+                                        color: "#fff", 
+                                        "&:hover": { backgroundColor: "#3a3a3a" } 
+                                      }} 
+                                      variant="contained" 
+                                      fullWidth
+                                    >
+                                      View Campaign
+                                    </Button> */}
                   </CardContent>
                 </Card>
               </Grid>

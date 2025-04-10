@@ -17,10 +17,11 @@ const utilities = {
   type: 'group',
   children: [
     {
-      id: 'earnings',
-      title: 'Earnings',
+      id: 'explore',
+      title: 'Explore',
       type: 'item',
-      url: '/view/explore',
+      url: '/freelancer/explore',
+      
       icon: icons.IconBrandCashapp,
       breadcrumbs: false
     },
