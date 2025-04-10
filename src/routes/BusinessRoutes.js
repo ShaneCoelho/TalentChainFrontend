@@ -76,6 +76,10 @@ const CampaignDraft = Loadable(
 const CampaignList2 = Loadable(
   lazy(() => import("views/campaign/startup/CampaignList2")),
 );
+const ViewCampaign = Loadable(
+  lazy(() => import("views/campaign/startup/ViewCampaign"))
+);
+
 
 // try 
 const Try = Loadable(lazy(() => import("views/Try")));
@@ -149,6 +153,11 @@ const MainRoutes = {
           path: "edit-campaign/:campaignId",
           element: <ProtectedRoute ><EditCampaign /> </ProtectedRoute> ,
         },
+        {
+          path: "view/:id", // this matches /startup/campaign/view/123 etc.
+          element: <ProtectedRoute><ViewCampaign /></ProtectedRoute>,
+        },
+        
         {
           path: "explore/:campaignId",
           element: <ProtectedRoute ><ExploreCampaign/> </ProtectedRoute> ,

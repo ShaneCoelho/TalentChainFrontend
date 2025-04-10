@@ -110,7 +110,7 @@ const CampaignList2 = () => {
                       <TableCell>{campaign.prize}</TableCell>
                       <TableCell>{campaign.status}</TableCell>
                       <TableCell align="right">
-                        <Button component={NavLink} to={`/business/campaign/${campaign.id}`} variant="contained" size="small">View</Button>
+                        <Button component={NavLink} to={`/startup/campaign/view/${campaign.id}`} variant="contained" size="small">View</Button>
                       </TableCell>
                     </TableRow>
                   ))}
