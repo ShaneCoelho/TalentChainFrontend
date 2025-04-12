@@ -154,7 +154,7 @@ const MainRoutes = {
           element: <ProtectedRoute ><EditCampaign /> </ProtectedRoute> ,
         },
         {
-          path: "view/:id", // this matches /startup/campaign/view/123 etc.
+          path: "view/:campaignId", // this matches /startup/campaign/view/123 etc.
           element: <ProtectedRoute><ViewCampaign /></ProtectedRoute>,
         },
         
