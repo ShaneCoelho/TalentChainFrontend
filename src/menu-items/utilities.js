@@ -17,10 +17,10 @@ const utilities = {
   type: 'group',
   children: [
     {
-      id: 'explore',
+      id: 'sexplore',
       title: 'Explore',
       type: 'item',
-      url: '/startup/explore',
+      url: '/startup/sexplore',
       icon: icons.IconWorld,
       breadcrumbs: false
     },

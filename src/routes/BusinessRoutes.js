@@ -31,9 +31,12 @@ const Event = Loadable(lazy(() => import("views/event/Event")));
 const CreateEvent = Loadable(lazy(() => import("views/event/CreateEvent")));
 const SelectedEvent = Loadable(lazy(() => import("views/event/SelectedEvent")));
 const EditEvent = Loadable(lazy(() => import("views/event/EditEvent")));
-
+//startup explore
+const SExplore = Loadable(
+  lazy(() => import("views/startup_exploree/SExplore")),
+);
 // explore 
-const Explore = Loadable(lazy(() => import("views/explore/Explore")));
+//const Explore = Loadable(lazy(() => import("views/explore/Explore")));
 //startup gifting
 const Gifting = Loadable(
   lazy(() => import("views/startup_gifting/Gifting")),
@@ -186,8 +189,8 @@ const MainRoutes = {
       ],
     },
     {
-      path: "Explore",
-      element: <Explore />,
+      path: "SExplore",
+      element: <SExplore />,
     },
     {
       path: "gifting",
