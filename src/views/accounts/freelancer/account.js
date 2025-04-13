@@ -8,77 +8,238 @@ import {
   Typography,
   Container,
 } from "@mui/material";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+
+
 
 export default function FreelancerProfile() {
   const [tabValue, setTabValue] = useState(0);
-  const [profilePic, setProfilePic] = useState(null);
+  const [photo, setPhoto] = useState(null); // actual file
+  const [preview, setPreview] = useState(""); // preview URL
 
-  const [educationList, setEducationList] = useState([
-    { institute: "", degree: "", start: "", end: "" },
+
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+
+
+  const [about, setAbout] = useState("");
+  const [skills, setSkills] = useState("");
+
+  const [education, setEducationList] = useState([
+    { inst_name: "", degree: "", start_year: "", end_year: "" },
   ]);
-
-  const [experienceList, setExperienceList] = useState([
-    { company: "", position: "", start: "", end: "" },
+  const [experience, setExperienceList] = useState([
+    { company_name: "", position: "", start_date: "", end_date: "" },
   ]);
-
-  const [projectList, setProjectList] = useState([
-    { name: "", description: "", link: "" },
+  const [projects, setProjectList] = useState([
+    { proj_name: "", desc: "", link: "" },
   ]);
 
   const handleChange = (event, newValue) => setTabValue(newValue);
 
-  const handleImageChange = (event) => {
-    const file = event.target.files[0];
-    if (file) {
-      setProfilePic(URL.createObjectURL(file));
+  const handlePhotoChange = (e) => {
+    const file = e.target.files[0];
+    setPhoto(file);
+    setPreview(URL.createObjectURL(file)); // update preview
+  };
+
+
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const response = await fetch("http://localhost:4000/api/freelancer/get-profile", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: localStorage.getItem("authToken"), // adjust if you use a token
+          },
+        });
+
+        const data = await response.json();
+        if (response.ok) {
+          setName(data.name || "");
+          setEmail(data.email || "");
+          setPhone(data.phone || "");
+          setAbout(data.about || "");
+          setSkills((data.skills || []).join(", "));
+          setPreview(data.image || "");
+          if (data.education?.length) setEducationList(data.education);
+          if (data.experience?.length) setExperienceList(data.experience);
+          if (data.projects?.length) setProjectList(data.projects);
+        } else {
+          console.error("Failed to load profile:", data.message);
+        }
+      } catch (error) {
+        console.error("Error fetching profile:", error);
+      }
+    };
+
+    fetchProfile();
+  }, []);
+
+  const handleSummarySubmit = async () => {
+    try {
+      const res = await fetch("http://localhost:4000/api/freelancer/update-about-skills", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: localStorage.getItem("authToken"),
+        },
+        body: JSON.stringify({ about, skills }),
+      });
+
+      const result = await res.json();
+      if (res.ok) {
+        alert("Professional Summary updated successfully!");
+      } else {
+        alert("Error: " + result.message);
+      }
+    } catch (err) {
+      console.error("Error updating professional summary:", err);
+      alert("An unexpected error occurred.");
     }
   };
 
-  // Handlers for Education
+
+  const handleBasicInfoSubmit = async () => {
+    const formData = new FormData();
+    formData.append("name", name);
+    formData.append("email", email);
+    formData.append("phone", phone);
+    if (photo) formData.append("photo", photo); // append only if selected
+
+    try {
+      const res = await fetch("http://localhost:4000/api/freelancer/basic-info", {
+        method: "POST",
+        headers: {
+          Authorization: localStorage.getItem("authToken"),
+        },
+        body: formData, // don't set Content-Type manually!
+      });
+
+      const result = await res.json();
+      if (res.ok) {
+        alert("Profile updated successfully!");
+      } else {
+        alert("Error: " + result.message);
+      }
+    } catch (err) {
+      console.error("Error updating profile:", err);
+      alert("An unexpected error occurred.");
+    }
+  };
+
+  const handleEducationSubmit = async () => {
+    try {
+      const response = await fetch("http://localhost:4000/api/freelancer/update-education", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: localStorage.getItem("authToken"),
+        },
+        body: JSON.stringify({ education }),
+      });
+
+      const result = await response.json();
+
+      if (response.ok) {
+        alert("Education updated successfully!");
+      } else {
+        alert("Failed to update education: " + result.message);
+      }
+    } catch (error) {
+      console.error("Error updating education:", error);
+      alert("An unexpected error occurred.");
+    }
+  };
+
+  const handleExperienceSubmit = async () => {
+    try {
+      const res = await fetch("http://localhost:4000/api/freelancer/update-experience", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: localStorage.getItem("authToken"),
+        },
+        body: JSON.stringify({ experience }),
+      });
+
+      const result = await res.json();
+      if (res.ok) {
+        alert("Work experience updated successfully!");
+      } else {
+        alert("Error: " + result.message);
+      }
+    } catch (err) {
+      console.error("Error updating experience:", err);
+      alert("An unexpected error occurred.");
+    }
+  };
+
+  const handleProjectsSubmit = async () => {
+    try {
+      const res = await fetch("http://localhost:4000/api/freelancer/update-projects", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: localStorage.getItem("authToken"),
+        },
+        body: JSON.stringify({ projects }),
+      });
+
+      const result = await res.json();
+      if (res.ok) {
+        alert("Projects updated successfully!");
+      } else {
+        alert("Error: " + result.message);
+      }
+    } catch (err) {
+      console.error("Error updating projects:", err);
+      alert("An unexpected error occurred.");
+    }
+  };
+
+
+
+  // === Education Handlers ===
   const handleEducationChange = (index, field, value) => {
-    const updated = [...educationList];
+    const updated = [...education];
     updated[index][field] = value;
     setEducationList(updated);
   };
-
   const handleAddEducation = () =>
-    setEducationList([...educationList, { institute: "", degree: "", start: "", end: "" }]);
-
+    setEducationList([...education, { inst_name: "", degree: "", start_year: "", end_year: "" }]);
   const handleRemoveEducation = (index) => {
-    const updated = [...educationList];
+    const updated = [...education];
     updated.splice(index, 1);
     setEducationList(updated);
   };
 
-  // Handlers for Work Experience
+  // === Experience Handlers ===
   const handleExperienceChange = (index, field, value) => {
-    const updated = [...experienceList];
+    const updated = [...experience];
     updated[index][field] = value;
     setExperienceList(updated);
   };
-
   const handleAddExperience = () =>
-    setExperienceList([...experienceList, { company: "", position: "", start: "", end: "" }]);
-
+    setExperienceList([...experience, { company_name: "", position: "", start_date: "", end_date: "" }]);
   const handleRemoveExperience = (index) => {
-    const updated = [...experienceList];
+    const updated = [...experience];
     updated.splice(index, 1);
     setExperienceList(updated);
   };
 
-  // Handlers for Projects
+  // === Project Handlers ===
   const handleProjectChange = (index, field, value) => {
-    const updated = [...projectList];
+    const updated = [...projects];
     updated[index][field] = value;
     setProjectList(updated);
   };
-
   const handleAddProject = () =>
-    setProjectList([...projectList, { name: "", description: "", link: "" }]);
-
+    setProjectList([...projects, { proj_name: "", desc: "", link: "" }]);
   const handleRemoveProject = (index) => {
-    const updated = [...projectList];
+    const updated = [...projects];
     updated.splice(index, 1);
     setProjectList(updated);
   };
@@ -118,7 +279,7 @@ export default function FreelancerProfile() {
         <Tab label="Projects" />
       </Tabs>
 
-      {/* Basic Details */}
+      {/* === Basic Details === */}
       {tabValue === 0 && (
         <Box sx={{ textAlign: "center", width: "100%" }}>
           <label htmlFor="upload-photo">
@@ -127,7 +288,7 @@ export default function FreelancerProfile() {
               id="upload-photo"
               accept="image/*"
               style={{ display: "none" }}
-              onChange={handleImageChange}
+              onChange={handlePhotoChange}
             />
             <Avatar
               sx={{
@@ -137,67 +298,90 @@ export default function FreelancerProfile() {
                 cursor: "pointer",
                 border: "2px solid #252526",
               }}
-              src={profilePic}
+              src={preview}
             />
-            <Typography
-              variant="caption"
-              display="block"
-              sx={{ color: "gray", mt: 1 }}
-            >
+            <Typography variant="caption" display="block" sx={{ color: "gray", mt: 1 }}>
               Click to upload profile picture
             </Typography>
           </label>
           <Box sx={{ maxWidth: "80%", margin: "auto" }}>
-            <TextField fullWidth label="Full Name" sx={{ mt: 2 }} />
-            <TextField fullWidth label="Email Address" sx={{ mt: 2 }} />
-            <TextField fullWidth label="Phone Number" sx={{ mt: 2 }} />
+            <TextField
+              fullWidth
+              label="Name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              sx={{ mb: 2 }}
+            />
+
+            <TextField
+              fullWidth
+              label="Email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              sx={{ mb: 2 }}
+            />
+
+            <TextField
+              fullWidth
+              label="Phone"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              sx={{ mb: 2 }}
+            />
+
             <Button
               variant="contained"
               fullWidth
-              sx={{
-                mt: 2,
-                backgroundColor: "#252526",
-                "&:hover": { backgroundColor: "#1e1e1e" },
-              }}
+              sx={{ mt: 2, backgroundColor: "#252526", "&:hover": { backgroundColor: "#1e1e1e" } }}
+              onClick={handleBasicInfoSubmit}
             >
               Make Changes
             </Button>
+
           </Box>
         </Box>
       )}
 
-      {/* Professional Summary */}
+      {/* === Professional Summary === */}
       {tabValue === 1 && (
         <Box sx={{ maxWidth: "80%", margin: "auto" }}>
-          <TextField fullWidth label="About" multiline rows={3} sx={{ mt: 2 }} />
-          <TextField fullWidth label="Skills" sx={{ mt: 2 }} />
+          <TextField
+            fullWidth
+            label="About"
+            multiline
+            rows={3}
+            sx={{ mt: 2 }}
+            value={about}
+            onChange={(e) => setAbout(e.target.value)}
+          />
+          <TextField
+            fullWidth
+            label="Skills"
+            sx={{ mt: 2 }}
+            value={skills}
+            onChange={(e) => setSkills(e.target.value)}
+          />
           <Button
             variant="contained"
             fullWidth
-            sx={{
-              mt: 2,
-              backgroundColor: "#252526",
-              "&:hover": { backgroundColor: "#1e1e1e" },
-            }}
+            sx={{ mt: 2, backgroundColor: "#252526" }}
+            onClick={handleSummarySubmit}
           >
             Make Changes
           </Button>
+
         </Box>
       )}
 
-      {/* Education */}
+      {/* === Education === */}
       {tabValue === 2 && (
         <Box sx={{ maxWidth: "80%", margin: "auto" }}>
-          {educationList.map((edu, index) => (
+          {education.map((edu, index) => (
             <Box key={index} sx={{ mb: 2, borderBottom: "1px solid #ccc", pb: 2 }}>
               <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <Typography variant="subtitle1">Education #{index + 1}</Typography>
-                {educationList.length > 1 && (
-                  <Button
-                    color="error"
-                    onClick={() => handleRemoveEducation(index)}
-                    sx={{ textTransform: "none" }}
-                  >
+                {education.length > 1 && (
+                  <Button color="error" onClick={() => handleRemoveEducation(index)} sx={{ textTransform: "none" }}>
                     ✖ Cancel
                   </Button>
                 )}
@@ -206,8 +390,8 @@ export default function FreelancerProfile() {
                 fullWidth
                 label="Institute Name"
                 sx={{ mt: 2 }}
-                value={edu.institute}
-                onChange={(e) => handleEducationChange(index, "institute", e.target.value)}
+                value={edu.inst_name}
+                onChange={(e) => handleEducationChange(index, "inst_name", e.target.value)}
               />
               <TextField
                 fullWidth
@@ -222,8 +406,8 @@ export default function FreelancerProfile() {
                 type="date"
                 InputLabelProps={{ shrink: true }}
                 sx={{ mt: 2 }}
-                value={edu.start}
-                onChange={(e) => handleEducationChange(index, "start", e.target.value)}
+                value={edu.start_year}
+                onChange={(e) => handleEducationChange(index, "start_year", e.target.value)}
               />
               <TextField
                 fullWidth
@@ -231,30 +415,35 @@ export default function FreelancerProfile() {
                 type="date"
                 InputLabelProps={{ shrink: true }}
                 sx={{ mt: 2 }}
-                value={edu.end}
-                onChange={(e) => handleEducationChange(index, "end", e.target.value)}
+                value={edu.end_year}
+                onChange={(e) => handleEducationChange(index, "end_year", e.target.value)}
               />
             </Box>
           ))}
           <Button onClick={handleAddEducation} variant="outlined" sx={{ mt: 1 }}>
             + Add Education
           </Button>
+          <Button
+            variant="contained"
+            fullWidth
+            sx={{ mt: 2, backgroundColor: "#252526" }}
+            onClick={handleEducationSubmit}
+          >
+            Save Changes
+          </Button>
+
         </Box>
       )}
 
-      {/* Work Experience */}
+      {/* === Work Experience === */}
       {tabValue === 3 && (
         <Box sx={{ maxWidth: "80%", margin: "auto" }}>
-          {experienceList.map((exp, index) => (
+          {experience.map((exp, index) => (
             <Box key={index} sx={{ mb: 2, borderBottom: "1px solid #ccc", pb: 2 }}>
               <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <Typography variant="subtitle1">Experience #{index + 1}</Typography>
-                {experienceList.length > 1 && (
-                  <Button
-                    color="error"
-                    onClick={() => handleRemoveExperience(index)}
-                    sx={{ textTransform: "none" }}
-                  >
+                {experience.length > 1 && (
+                  <Button color="error" onClick={() => handleRemoveExperience(index)} sx={{ textTransform: "none" }}>
                     ✖ Cancel
                   </Button>
                 )}
@@ -263,8 +452,8 @@ export default function FreelancerProfile() {
                 fullWidth
                 label="Company Name"
                 sx={{ mt: 2 }}
-                value={exp.company}
-                onChange={(e) => handleExperienceChange(index, "company", e.target.value)}
+                value={exp.company_name}
+                onChange={(e) => handleExperienceChange(index, "company_name", e.target.value)}
               />
               <TextField
                 fullWidth
@@ -279,8 +468,8 @@ export default function FreelancerProfile() {
                 type="date"
                 InputLabelProps={{ shrink: true }}
                 sx={{ mt: 2 }}
-                value={exp.start}
-                onChange={(e) => handleExperienceChange(index, "start", e.target.value)}
+                value={exp.start_date}
+                onChange={(e) => handleExperienceChange(index, "start_date", e.target.value)}
               />
               <TextField
                 fullWidth
@@ -288,30 +477,35 @@ export default function FreelancerProfile() {
                 type="date"
                 InputLabelProps={{ shrink: true }}
                 sx={{ mt: 2 }}
-                value={exp.end}
-                onChange={(e) => handleExperienceChange(index, "end", e.target.value)}
+                value={exp.end_date}
+                onChange={(e) => handleExperienceChange(index, "end_date", e.target.value)}
               />
             </Box>
           ))}
           <Button onClick={handleAddExperience} variant="outlined" sx={{ mt: 1 }}>
             + Add Experience
           </Button>
+          <Button
+            variant="contained"
+            fullWidth
+            sx={{ mt: 2, backgroundColor: "#252526" }}
+            onClick={handleExperienceSubmit}
+          >
+            Save Changes
+          </Button>
+
         </Box>
       )}
 
-      {/* Projects */}
+      {/* === Projects === */}
       {tabValue === 4 && (
         <Box sx={{ maxWidth: "80%", margin: "auto" }}>
-          {projectList.map((proj, index) => (
+          {projects.map((proj, index) => (
             <Box key={index} sx={{ mb: 2, borderBottom: "1px solid #ccc", pb: 2 }}>
               <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <Typography variant="subtitle1">Project #{index + 1}</Typography>
-                {projectList.length > 1 && (
-                  <Button
-                    color="error"
-                    onClick={() => handleRemoveProject(index)}
-                    sx={{ textTransform: "none" }}
-                  >
+                {projects.length > 1 && (
+                  <Button color="error" onClick={() => handleRemoveProject(index)} sx={{ textTransform: "none" }}>
                     ✖ Cancel
                   </Button>
                 )}
@@ -320,8 +514,8 @@ export default function FreelancerProfile() {
                 fullWidth
                 label="Project Name"
                 sx={{ mt: 2 }}
-                value={proj.name}
-                onChange={(e) => handleProjectChange(index, "name", e.target.value)}
+                value={proj.proj_name}
+                onChange={(e) => handleProjectChange(index, "proj_name", e.target.value)}
               />
               <TextField
                 fullWidth
@@ -329,8 +523,8 @@ export default function FreelancerProfile() {
                 multiline
                 rows={3}
                 sx={{ mt: 2 }}
-                value={proj.description}
-                onChange={(e) => handleProjectChange(index, "description", e.target.value)}
+                value={proj.desc}
+                onChange={(e) => handleProjectChange(index, "desc", e.target.value)}
               />
               <TextField
                 fullWidth
@@ -344,6 +538,15 @@ export default function FreelancerProfile() {
           <Button onClick={handleAddProject} variant="outlined" sx={{ mt: 1 }}>
             + Add Project
           </Button>
+          <Button
+            variant="contained"
+            fullWidth
+            sx={{ mt: 2, backgroundColor: "#252526" }}
+            onClick={handleProjectsSubmit}
+          >
+            Save Changes
+          </Button>
+
         </Box>
       )}
     </Container>
