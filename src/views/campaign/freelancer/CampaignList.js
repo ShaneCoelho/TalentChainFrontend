@@ -34,9 +34,9 @@ const CampaignList = () => {
   const filteredCampaigns = data?.pages.flatMap((page) => page.campaigns) || [];
 
   const handleViewCampaign = (startupId, campaignId) => {
-    navigate(`/campaign/${startupId}/${campaignId}`);
+    navigate(`/freelancer/campaign/view/${startupId}/${campaignId}`);
   };
-
+  
   React.useEffect(() => {
     if (inView && hasNextPage) {
       fetchNextPage();
@@ -123,6 +123,7 @@ const CampaignList = () => {
                       color="primary" 
                       fullWidth
                       onClick={() => handleViewCampaign(campaign.startupId, campaign.campaignId)}
+                      
                       sx={{ mt: 2,backgroundColor: "#252526", borderRadius: 20, textTransform: "none", fontWeight: "bold" }}
                     >
                       View Campaign

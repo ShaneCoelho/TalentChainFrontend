@@ -11,6 +11,7 @@ const DashboardDefault = Loadable(lazy(() => import("views/freelancer-dashboard/
 const Setting = Loadable(lazy(() => import("views/setting/freelancer/Setting")));
 const CompleteProfilefreelancer = Loadable(lazy(() => import("views/completeprofile/freelancers/CompleteProfile")));
 const Campaign = Loadable(lazy(() => import("views/campaign/freelancer/CampaignList")));
+const ViewCampaign = Loadable(lazy(() => import("views/campaign/freelancer/ViewCampaign"))); //view campaign one
 const SelectedCampaign = Loadable(lazy(() => import("views/campaign/freelancer/SelectedCampaign")));
 const CampaignDraft = Loadable(lazy(() => import("views/campaign/freelancer/Draft")));
 const CreateCampaign = Loadable(lazy(() => import("views/campaign/freelancer/CreateCampaign"))); // ✅ Added Create Campaign Page
@@ -74,6 +75,11 @@ const MainRoutes = {
           path: "",
           element: <ProtectedRoute><Campaign /></ProtectedRoute>,
         },
+        {
+          path: "view/:startupId/:campaignId", // Dynamic route for viewing a campaign
+          element: <ProtectedRoute><ViewCampaign /></ProtectedRoute>,
+        },
+        
         {
           path: "create-campaign", // ✅ Added the Create Campaign Page Route
           element: <ProtectedRoute><CreateCampaign /></ProtectedRoute>,
