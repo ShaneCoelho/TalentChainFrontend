@@ -31,9 +31,16 @@ const Event = Loadable(lazy(() => import("views/event/Event")));
 const CreateEvent = Loadable(lazy(() => import("views/event/CreateEvent")));
 const SelectedEvent = Loadable(lazy(() => import("views/event/SelectedEvent")));
 const EditEvent = Loadable(lazy(() => import("views/event/EditEvent")));
-
+//startup explore
+const SExplore = Loadable(
+  lazy(() => import("views/startup_exploree/SExplore")),
+);
 // explore 
-const Explore = Loadable(lazy(() => import("views/explore/Explore")));
+//const Explore = Loadable(lazy(() => import("views/explore/Explore")));
+//startup gifting
+const Gifting = Loadable(
+  lazy(() => import("views/startup_gifting/Gifting")),
+);
 
 // freelancer gifting 
 const GiftedfreelancerList = Loadable(
@@ -143,6 +150,11 @@ const MainRoutes = {
       ],
     },
     {
+      path: "gifting-campaigns", // or just "gifting" if it's your main gifting view
+      element: <ProtectedRoute><Gifting /></ProtectedRoute>,
+    },
+    
+    {
       path: "campaign",
       children: [
         {
@@ -177,8 +189,8 @@ const MainRoutes = {
       ],
     },
     {
-      path: "Explore",
-      element: <Explore />,
+      path: "SExplore",
+      element: <SExplore />,
     },
     {
       path: "gifting",
