@@ -20,15 +20,15 @@ const utilities = {
       id: 'explore',
       title: 'Explore',
       type: 'item',
-      url: '/business/explore',
+      url: '/startup/explore',
       icon: icons.IconWorld,
       breadcrumbs: false
     },
     {
       id: 'influvencer-gifting',
-      title: 'Influvencer Gifting',
+      title: 'Gifting',
       type: 'item',
-      url: '/business/gifting/freelancerlist',
+      url: '/startup/gifting-campaigns',
       icon: icons.IconGift,
       breadcrumbs: false
     },

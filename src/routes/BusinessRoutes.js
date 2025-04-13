@@ -34,6 +34,10 @@ const EditEvent = Loadable(lazy(() => import("views/event/EditEvent")));
 
 // explore 
 const Explore = Loadable(lazy(() => import("views/explore/Explore")));
+//startup gifting
+const Gifting = Loadable(
+  lazy(() => import("views/startup_gifting/Gifting")),
+);
 
 // freelancer gifting 
 const GiftedfreelancerList = Loadable(
@@ -142,6 +146,11 @@ const MainRoutes = {
         },
       ],
     },
+    {
+      path: "gifting-campaigns", // or just "gifting" if it's your main gifting view
+      element: <ProtectedRoute><Gifting /></ProtectedRoute>,
+    },
+    
     {
       path: "campaign",
       children: [

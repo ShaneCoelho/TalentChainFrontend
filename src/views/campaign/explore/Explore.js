@@ -1,148 +1,67 @@
-import { Box } from "@mui/system";
-import React, { useState, useEffect } from "react";
-import TextField from "@mui/material/TextField";
-import SearchIcon from "@mui/icons-material/Search";
-import InputAdornment from "@mui/material/InputAdornment";
-import { useParams } from "react-router-dom";
-import Grid from "@mui/material/Grid";
-import Cards from "./Components/Cards";
-import { Typography } from "@mui/material";
-import Lottie from 'lottie-react';
-import MenuItem from "@mui/material/MenuItem";
-import FormControl from "@mui/material/FormControl";
-import InputLabel from "@mui/material/InputLabel";
-import Select from "@mui/material/Select";
+import React, { useEffect, useState } from 'react';
+import {
+  Box, Typography, Avatar, Button, Chip, Grid, Paper
+} from '@mui/material';
 
-// Import your loader animation JSON file
-import loaderAnimation from './Components/loader.json';
+const Explore = () => {
+  const [freelancers, setFreelancers] = useState([]);
 
-
-
-export default function ExploreCampaign() {
-  // const user = JSON.parse(localStorage.getItem("user"));
-  const [loading, setLoading] = useState(true); // State to track loading
-  const [freelancers, setfreelancers] = useState([]);
-  const user = JSON.parse(localStorage.getItem("user"))
-  const [searchQuery, setSearchQuery] = useState("");
-// eslint-disable-next-line
-  const { campaignId } = useParams();
-  const [age, setAge] = React.useState("");
-
-  const handleAgeChange = (event) => {
-    setAge(event.target.value);
-  };
   useEffect(() => {
-    setLoading(true);
-    let url = '';
-    if (age === 1) {
-      url = "https://influverse-backend.onrender.com/api/interface-influence/freelancer/list";
-    } else if (age === 2) {
-      // Recommendation based on your profile
-      url = `https://influverse-backend.onrender.com/data/get-recommendations/campaign/${campaignId}/`;
-    } else if (age === 3 ){
-      url = `https://influverse-backend.onrender.com/data/get-recommendations/${user.business[0].id}/`;
-    } else {
-      url = "https://influverse-backend.onrender.com/api/interface-influence/freelancer/list";
-    }
-  
-    fetch(url)
-      .then((response) => response.json())
-      .then((data) => {
-        // Update state with the fetched data
-        setfreelancers(data);
-        setLoading(false); // Set loading to false when data is fetched
-      })
-      .catch((error) => console.error("Error fetching data:", error));
-  }, [age, campaignId]);
-  
+    // Replace this with actual API call
+    const dummyData = [
+      {
+        _id: '1',
+        name: 'Aanya Mehra',
+        image: 'https://randomuser.me/api/portraits/women/44.jpg',
+        skills: ['React', 'Node.js', 'MongoDB']
+      },
+      {
+        _id: '2',
+        name: 'Rohan Verma',
+        image: 'https://randomuser.me/api/portraits/men/32.jpg',
+        skills: ['UI/UX', 'Figma', 'Adobe XD']
+      },
+      {
+        _id: '3',
+        name: 'Sana Kapoor',
+        image: 'https://randomuser.me/api/portraits/women/65.jpg',
+        skills: ['Python', 'Machine Learning', 'TensorFlow']
+      }
+    ];
+    setFreelancers(dummyData);
+  }, []);
 
-  // Function to handle search query change
-  const handleSearchQueryChange = (event) => {
-    setSearchQuery(event.target.value);
-  };
-
-  // Filter freelancers based on search query
-  const filteredfreelancers = freelancers.filter((freelancer) =>
-    freelancer.name.toLowerCase().includes(searchQuery.toLowerCase())
-  );
-
-  
   return (
-    <Box sx={{width:1}}>
-      <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-      <TextField
-          sx={{ width: "75%" }}
-          placeholder="Explore"
-          id="outlined-search"
-          variant="outlined"
-          value={searchQuery}
-          onChange={handleSearchQueryChange}
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <SearchIcon />
-              </InputAdornment>
-            ),
-          }}
-        />
-        <Box
-        sx={{
-          width:"23%"
-        }}
-      >
-        <FormControl fullWidth>
-          <InputLabel id="demo-simple-select-label">Filter</InputLabel>
-          <Select
-            labelId="demo-simple-select-label"
-            id="demo-simple-select"
-            value={age}
-            label="Age"
-            onChange={handleAgeChange}
-          >
-            <MenuItem value={1}>All freelancer</MenuItem>
-            <MenuItem value={2}>Recommendation based on Campaign</MenuItem>
-            <MenuItem value={3}>Recommendation based on your profile</MenuItem>
-          </Select>
-        </FormControl>
-      </Box>
-      </Box>
-    
-      
-
-      
-      <Box
-        sx={{
-          display: "flex",
-          paddingTop: "20px",
-          justifyContent: "space-between",
-        }}
-      >
-        {loading ? ( // Display loader when loading is true
-        <Box sx={{ display: "flex", justifyContent: "center", paddingTop: "5%",width:1  }}>
-          <Lottie animationData={loaderAnimation} style={{ width: "60%", height: "60%" }} />
-        </Box>
-      ) : (
-        <Box sx={{ width: 1 }}>
-          <Box sx={{marginBottom:"15px"}}>
-            <Typography sx={{fontSize:18, fontWeight:"bold"}}>Find freelancer for your Campaign</Typography>
-          </Box>
-          <Grid container spacing={2}>
-          {filteredfreelancers.map((freelancer) => (
-                <Grid item xs={4} key={freelancer.id}>
-                  <Cards
-                    name={freelancer.name}
-                    industry={freelancer.industry}
-                    country={freelancer.country}
-                    id={freelancer.id}
-                    campaignId={campaignId}
-                    image={freelancer.image}
-                  />
-                </Grid>
-              ))}
+    <Box sx={{ p: 4 }}>
+      <Typography variant="h4" gutterBottom>Explore Freelancers</Typography>
+      <Grid container spacing={3}>
+        {freelancers.map(freelancer => (
+          <Grid item xs={12} md={6} lg={4} key={freelancer._id}>
+            <Paper elevation={3} sx={{ p: 3, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+              <Avatar
+                src={freelancer.image}
+                alt={freelancer.name}
+                sx={{ width: 80, height: 80, mb: 2 }}
+              />
+              <Typography variant="h6" gutterBottom>{freelancer.name}</Typography>
+              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 2 }}>
+                {freelancer.skills.map((skill, index) => (
+                  <Chip label={skill} key={index} color="primary" />
+                ))}
+              </Box>
+              <Button
+                variant="contained"
+                color="secondary"
+                onClick={() => alert(`Viewing profile of ${freelancer.name}`)}
+              >
+                View Profile
+              </Button>
+            </Paper>
           </Grid>
-        </Box>
-    )}
-      </Box>
+        ))}
+      </Grid>
     </Box>
   );
-}
+};
+
+export default Explore;
