@@ -13,7 +13,7 @@ import Loadable from "ui-component/Loadable";
 
 // dashboard routing
 const DashboardDefault = Loadable(
-  lazy(() => import("views/dashboard/Default")),
+  lazy(() => import("views/startup-dashboard/Default")),
 );
 
 //Complete Profile (Business)

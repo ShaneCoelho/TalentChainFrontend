@@ -7,7 +7,7 @@ import MainLayout from "layout/MainLayout";
 import Loadable from "ui-component/Loadable";
 
 // Dashboard routing
-const DashboardDefault = Loadable(lazy(() => import("views/dashboard/Default")));
+const DashboardDefault = Loadable(lazy(() => import("views/freelancer-dashboard/Default")));
 const Setting = Loadable(lazy(() => import("views/setting/freelancer/Setting")));
 const CompleteProfilefreelancer = Loadable(lazy(() => import("views/completeprofile/freelancers/CompleteProfile")));
 const Campaign = Loadable(lazy(() => import("views/campaign/freelancer/CampaignList")));
