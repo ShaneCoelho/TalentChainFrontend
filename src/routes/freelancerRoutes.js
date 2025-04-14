@@ -14,7 +14,7 @@ const Campaign = Loadable(lazy(() => import("views/campaign/freelancer/CampaignL
 const ViewCampaign = Loadable(lazy(() => import("views/campaign/freelancer/ViewCampaign"))); //view campaign one
 const SelectedCampaign = Loadable(lazy(() => import("views/campaign/freelancer/SelectedCampaign")));
 const CampaignDraft = Loadable(lazy(() => import("views/campaign/freelancer/Draft")));
-const CreateCampaign = Loadable(lazy(() => import("views/campaign/freelancer/CreateCampaign"))); // ✅ Added Create Campaign Page
+const AppliedCampaign = Loadable(lazy(() => import("views/campaign/freelancer/AppliedCampaign"))); // ✅ Added Create Campaign Page
 const Event = Loadable(lazy(() => import("views/event/freelancer_event/FreelancerEvent")));
 const Gifting = Loadable(lazy(() => import("views/freelancer_gifting/freelancer/AcceptedGift")));
 const GiftingRequest = Loadable(lazy(() => import("views/freelancer_gifting/freelancer/GiftRequest")));
@@ -23,7 +23,9 @@ const ExploreEvent = Loadable(lazy(() => import("views/event/freelancer_event/Ex
 const Account = Loadable(lazy(() => import("views/accounts/freelancer/account")));
 const Try = Loadable(lazy(() => import("views/Try")));
 const Youtube = Loadable(lazy(() => import("views/youtube/Youtube")));
-const Explore = Loadable(lazy(() => import("views/explore/Explore")));
+const ViewTasks = Loadable(lazy(() => import("views/tasks/ViewTasks")));
+const Tasks = Loadable(lazy(() => import("views/tasks/Tasks")));
+const AppliedCampaignDetails = Loadable(lazy(() => import("views/campaign/freelancer/AppliedCampaignDetails")));
 
 const ProtectedRoute = ({ children }) => {
   const { userType, authToken, isLoading } = useAuth(); 
@@ -43,7 +45,6 @@ ProtectedRoute.propTypes = {
 };
 
 // ==============================|| MAIN ROUTING ||============================== //
-
 const MainRoutes = {
   path: "/freelancer",
   element: <MainLayout />,
@@ -79,10 +80,13 @@ const MainRoutes = {
           path: "view/:startupId/:campaignId", // Dynamic route for viewing a campaign
           element: <ProtectedRoute><ViewCampaign /></ProtectedRoute>,
         },
-        
         {
-          path: "create-campaign", // ✅ Added the Create Campaign Page Route
-          element: <ProtectedRoute><CreateCampaign /></ProtectedRoute>,
+          path: "applied-campaign", // Applied Campaign Page Route
+          element: <ProtectedRoute><AppliedCampaign /></ProtectedRoute>,
+        },
+        {
+          path: "applied-campaign-details/:campaignName",
+          element: <ProtectedRoute><AppliedCampaignDetails /></ProtectedRoute>, // Add this route
         },
         {
           path: ":slug/:id",
@@ -129,10 +133,15 @@ const MainRoutes = {
       element: <Youtube />
     },
     {
-      path: "explore",  // ✅ Added Explore Page Route
-      element: <ProtectedRoute><Explore /></ProtectedRoute>,
+      path: "tasks",  // Explore Page Route
+      element: <ProtectedRoute><Tasks /></ProtectedRoute>,
+    },
+    {
+      path: "view-tasks/:taskId",
+      element: <ProtectedRoute><ViewTasks /></ProtectedRoute>,
     }
   ],
 };
 
 export default MainRoutes;
+

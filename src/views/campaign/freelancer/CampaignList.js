@@ -51,7 +51,7 @@ const CampaignList = () => {
 {/* Updated NavLink to Create Campaign Page */}
 <Button 
   component={NavLink} 
-  to="/freelancer/campaign/create-campaign"  // ✅ Fixed path
+  to="/freelancer/campaign/applied-campaign"  // ✅ Fixed path
   sx={{ 
     color: "white", 
     backgroundColor: '#252526', 
@@ -61,7 +61,7 @@ const CampaignList = () => {
   }} 
   variant="outlined"
 >
-  View Campaign
+  Applied Campaigns
 </Button>
 
       </Box>

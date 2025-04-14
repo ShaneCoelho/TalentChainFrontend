@@ -18,9 +18,9 @@ const utilities = {
   children: [
     {
       id: 'explore',
-      title: 'Explore',
+      title: 'Tasks',
       type: 'item',
-      url: '/freelancer/explore',
+      url: '/freelancer/tasks',
       
       icon: icons.IconBrandCashapp,
       breadcrumbs: false
