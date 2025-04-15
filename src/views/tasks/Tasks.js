@@ -17,92 +17,49 @@ import MonetizationOnIcon from "@mui/icons-material/MonetizationOn";
 import AssignmentTurnedInIcon from "@mui/icons-material/AssignmentTurnedIn";
 import NotInterestedIcon from "@mui/icons-material/NotInterested";
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
-
-// ✅ Dummy Data for Tasks
-const dummyTasks = [
-  {
-    id: 1,
-    name: "Tech Revolution",
-    startDate: "2024-05-10",
-    prize: 5000,
-    assigned: true
-  },
-  {
-    id: 2,
-    name: "Green Energy Drive",
-    startDate: "2024-06-15",
-    prize: 3000,
-    assigned: false
-  },
-  {
-    id: 3,
-    name: "AI for Healthcare",
-    startDate: "2024-04-20",
-    prize: 7000,
-    assigned: true
-  },
-  {
-    id: 4,
-    name: "E-Commerce Booster",
-    startDate: "2024-07-01",
-    prize: 4000,
-    assigned: false
-  },
-  {
-    id: 5,
-    name: "Open Finance API",
-    startDate: "2024-08-05",
-    prize: 6000,
-    assigned: true
-  },
-  {
-    id: 6,
-    name: "Smart Farming System",
-    startDate: "2024-09-10",
-    prize: 3500,
-    assigned: false
-  },
-  {
-    id: 7,
-    name: "Cybersecurity Challenge",
-    startDate: "2024-06-01",
-    prize: 5500,
-    assigned: true
-  },
-  {
-    id: 8,
-    name: "Remote Work Tools",
-    startDate: "2024-07-15",
-    prize: 4500,
-    assigned: false
-  },
-  {
-    id: 9,
-    name: "EduTech Sprint",
-    startDate: "2024-05-25",
-    prize: 3800,
-    assigned: true
-  },
-  {
-    id: 10,
-    name: "Decentralized Identity",
-    startDate: "2024-06-20",
-    prize: 5000,
-    assigned: true
-  }
-];
-
+import { useNavigate } from "react-router-dom";
 
 export default function Tasks() {
-  const [tasks, setTasks] = useState(dummyTasks);
+  const [tasks, setTasks] = useState([]);
   const [taskSearch, setTaskSearch] = useState("");
+  const navigate = useNavigate();
 
   useEffect(() => {
-    setTasks(dummyTasks);
+    const token = localStorage.getItem("authToken");
+    const fetchTasks = async () => {
+      try {
+        const response = await fetch("http://localhost:4000/api/freelancer/assigned-campaigns", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`
+          }
+        });
+
+        const data = await response.json();
+        const formattedTasks = data.map((task) => ({
+          id: task.campaignId,
+          startupId: task.startupId,
+          name: task.name,
+          startDate: task.start_date,
+          prize: task.prize,
+          assigned: task.status === "Assigned"
+        }));
+        setTasks(formattedTasks);
+      } catch (error) {
+        console.error("Error fetching assigned campaigns:", error);
+      }
+    };
+
+    fetchTasks();
   }, []);
 
   const handleTaskSearchChange = (event) => {
     setTaskSearch(event.target.value);
+  };
+
+  const handleViewTask = (task) => {
+    navigate(`/freelancer/view-tasks/${task.startupId}/${task.id}`);
   };
 
   const filteredTasks = tasks.filter((task) =>
@@ -111,7 +68,6 @@ export default function Tasks() {
 
   return (
     <Box sx={{ padding: 4, maxWidth: 900, margin: "auto" }}>
-      {/* 🔍 Search */}
       <Typography variant="h5" sx={{ fontWeight: "bold", mb: 2 }}>
         Browse Campaign Tasks
       </Typography>
@@ -130,7 +86,6 @@ export default function Tasks() {
         }}
       />
 
-      {/* 📋 Task List */}
       <Paper elevation={2} sx={{ borderRadius: 2 }}>
         <List disablePadding>
           {filteredTasks.map((task, index) => (
@@ -156,7 +111,7 @@ export default function Tasks() {
                   <ListItemIcon>
                     <MonetizationOnIcon fontSize="small" />
                   </ListItemIcon>
-                  <Typography variant="body2">Prize: ${task.prize}</Typography>
+                  <Typography variant="body2">Prize: {task.prize} ETH</Typography>
 
                   <ListItemIcon>
                     {task.assigned ? (
@@ -185,13 +140,12 @@ export default function Tasks() {
                       backgroundColor: "#3a3a3a"
                     }
                   }}
-                  href={`/freelancer/view-tasks/${task.id}`}
+                  onClick={() => handleViewTask(task)}
                 >
                   View Task
                 </Button>
               </ListItem>
 
-              {/* Divider between tasks */}
               {index < filteredTasks.length - 1 && <Divider />}
             </React.Fragment>
           ))}

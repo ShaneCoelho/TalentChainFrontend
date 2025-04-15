@@ -85,7 +85,7 @@ const MainRoutes = {
           element: <ProtectedRoute><AppliedCampaign /></ProtectedRoute>,
         },
         {
-          path: "applied-campaign-details/:campaignName",
+          path: "applied-campaign-details/:startupId/:campaignId",
           element: <ProtectedRoute><AppliedCampaignDetails /></ProtectedRoute>, // Add this route
         },
         {
@@ -137,7 +137,7 @@ const MainRoutes = {
       element: <ProtectedRoute><Tasks /></ProtectedRoute>,
     },
     {
-      path: "view-tasks/:taskId",
+      path: "view-tasks/:startupId/:campaignId",
       element: <ProtectedRoute><ViewTasks /></ProtectedRoute>,
     }
   ],

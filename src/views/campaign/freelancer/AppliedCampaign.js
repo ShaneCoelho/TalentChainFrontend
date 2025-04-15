@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   Container,
   Typography,
@@ -10,28 +10,62 @@ import {
   TableBody,
   Button,
   Chip,
+  CircularProgress,
+  Snackbar,
+  Alert
 } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 
-const dummyCampaigns = [
-  { name: "Web3 Builder Bounty", startDate: "2025-03-10", prize: "3 ETH", status: "Active" },
-  { name: "DeFi Design Sprint", startDate: "2025-02-21", prize: "2 ETH", status: "Not Active" },
-  { name: "Smart Contract Challenge", startDate: "2025-01-15", prize: "5 ETH", status: "Active" },
-  { name: "DAO Governance Hack", startDate: "2025-03-01", prize: "1.5 ETH", status: "Active" },
-  { name: "NFT UX Campaign", startDate: "2025-02-10", prize: "2.2 ETH", status: "Not Active" },
-  { name: "DApp Developer Contest", startDate: "2025-01-25", prize: "3.7 ETH", status: "Active" },
-  { name: "Zero-Knowledge Proofs Jam", startDate: "2025-03-12", prize: "4.5 ETH", status: "Not Active" },
-  { name: "Solidity Optimization Week", startDate: "2025-02-28", prize: "3.3 ETH", status: "Active" },
-  { name: "Layer 2 Scaling Solutions", startDate: "2025-03-05", prize: "2.8 ETH", status: "Not Active" },
-  { name: "Crypto Wallet UI Challenge", startDate: "2025-01-18", prize: "1 ETH", status: "Active" },
-];
-
 const AppliedCampaign = () => {
+  const [campaigns, setCampaigns] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
   const navigate = useNavigate();
 
-  const handleView = (campaignName) => {
-    // Navigate to the AppliedCampaignDetails page with the campaign name as a URL parameter
-    navigate(`/freelancer/campaign/applied-campaign-details/${encodeURIComponent(campaignName)}`);
+  useEffect(() => {
+    const fetchCampaigns = async () => {
+      try {
+        const token = localStorage.getItem("authToken");
+
+        const res = await fetch("http://localhost:4000/api/freelancer/applied-campaigns", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`
+          }
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.error || "Failed to fetch applied campaigns");
+        }
+
+        setCampaigns(data);
+        setLoading(false);
+      } catch (err) {
+        console.error("Error fetching campaigns:", err);
+        setError(err.message);
+        setLoading(false);
+      }
+    };
+
+    fetchCampaigns();
+  }, []);
+
+  const handleView = (startupId, campaignId) => {
+    navigate(`/freelancer/campaign/applied-campaign-details/${startupId}/${campaignId}`);
+  };
+
+  const getStatusColor = (status) => {
+    switch (status) {
+      case "Assigned":
+        return "success";
+      case "Completed":
+        return "info";
+      default:
+        return "default";
+    }
   };
 
   return (
@@ -42,55 +76,66 @@ const AppliedCampaign = () => {
       <Typography variant="h5" fontWeight="bold" sx={{ mb: 3, color: "#252526" }}>
         Campaign List
       </Typography>
-      <Box sx={{ overflowX: "auto" }}>
-        <Table>
-          <TableHead>
-            <TableRow>
-              <TableCell><strong>Campaign Name</strong></TableCell>
-              <TableCell><strong>Start Date</strong></TableCell>
-              <TableCell><strong>Prize</strong></TableCell>
-              <TableCell><strong>Status</strong></TableCell>
-              <TableCell><strong>Action</strong></TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {dummyCampaigns.map((campaign, index) => (
-              <TableRow key={index}>
-                <TableCell>{campaign.name}</TableCell>
-                <TableCell>{campaign.startDate}</TableCell>
-                <TableCell>{campaign.prize}</TableCell>
-                <TableCell>
-                  <Chip
-                    label={campaign.status}
-                    color={campaign.status === "Active" ? "success" : "default"}
-                    variant="outlined"
-                  />
-                </TableCell>
-                <TableCell>
-                  <Button
-                    variant="outlined"
-                    onClick={() => handleView(campaign.name)} // Clicking "View" navigates to campaign details
-                    sx={{
-                      mt: 2,
-                      backgroundColor: "#252526",
-                      borderRadius: 20,
-                      textTransform: "none",
-                      fontWeight: "bold",
-                      color: "white", // Text color is white
-                      "&:hover": {
-                        backgroundColor: "#1a1a1a", // Darker shade on hover
-                        borderColor: "#333333", // Darker border color on hover
-                      },
-                    }}
-                  >
-                    View
-                  </Button>
-                </TableCell>
+
+      {loading ? (
+        <Box display="flex" justifyContent="center" alignItems="center" mt={5}>
+          <CircularProgress />
+        </Box>
+      ) : (
+        <Box sx={{ overflowX: "auto" }}>
+          <Table>
+            <TableHead>
+              <TableRow>
+                <TableCell><strong>Campaign Name</strong></TableCell>
+                <TableCell><strong>Start Date</strong></TableCell>
+                <TableCell><strong>Prize</strong></TableCell>
+                <TableCell><strong>Status</strong></TableCell>
+                <TableCell><strong>Action</strong></TableCell>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </Box>
+            </TableHead>
+            <TableBody>
+              {campaigns.map((campaign, index) => (
+                <TableRow key={index}>
+                  <TableCell>{campaign.name}</TableCell>
+                  <TableCell>{new Date(campaign.start_date).toLocaleDateString()}</TableCell>
+                  <TableCell>{campaign.prize}</TableCell>
+                  <TableCell>
+                    <Chip
+                      label={campaign.status}
+                      color={getStatusColor(campaign.status)}
+                      variant="outlined"
+                    />
+                  </TableCell>
+                  <TableCell>
+                    <Button
+                      variant="outlined"
+                      onClick={() => handleView(campaign.startupId, campaign.campaignId)}
+                      sx={{
+                        mt: 2,
+                        backgroundColor: "#252526",
+                        borderRadius: 20,
+                        textTransform: "none",
+                        fontWeight: "bold",
+                        color: "white",
+                        "&:hover": {
+                          backgroundColor: "#1a1a1a",
+                          borderColor: "#333333",
+                        },
+                      }}
+                    >
+                      View
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </Box>
+      )}
+
+      <Snackbar open={!!error} autoHideDuration={4000} onClose={() => setError("")}>
+        <Alert severity="error" variant="filled">{error}</Alert>
+      </Snackbar>
     </Container>
   );
 };

@@ -10,139 +10,97 @@ import {
   CardContent,
   Grid,
   Divider,
-  Link
+  Link,
+  Snackbar,
+  Alert
 } from "@mui/material";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
-const dummyTasks = [
-    {
-      id: 1,
-      name: "Tech Revolution",
-      description: "A campaign to revolutionize technology.",
-      applink: "https://example.com/app",
-      guideLink: "https://example.com/guide",
-      documentationLink: "https://example.com/docs",
-      forumLink: "https://example.com/forum",
-      skillsRequired: "React, Node.js",
-      repositoryLink: "https://github.com/tech-rev"
-    },
-    {
-      id: 2,
-      name: "Green Energy Drive",
-      description: "Campaign focused on green energy solutions.",
-      applink: "https://example.com/app",
-      guideLink: "https://example.com/guide",
-      documentationLink: "https://example.com/docs",
-      forumLink: "https://example.com/forum",
-      skillsRequired: "Environmental Science, Management",
-      repositoryLink: "https://github.com/green-energy"
-    },
-    {
-      id: 3,
-      name: "AI for Healthcare",
-      description: "Using AI to improve patient diagnostics and care.",
-      applink: "https://example.com/aihealth",
-      guideLink: "https://example.com/aihealth-guide",
-      documentationLink: "https://example.com/aihealth-docs",
-      forumLink: "https://example.com/aihealth-forum",
-      skillsRequired: "Python, Machine Learning",
-      repositoryLink: "https://github.com/ai-health"
-    },
-    {
-      id: 4,
-      name: "E-Commerce Booster",
-      description: "Enhancing online sales for small businesses.",
-      applink: "https://example.com/ecommerce",
-      guideLink: "https://example.com/ecommerce-guide",
-      documentationLink: "https://example.com/ecommerce-docs",
-      forumLink: "https://example.com/ecommerce-forum",
-      skillsRequired: "JavaScript, SEO, UX Design",
-      repositoryLink: "https://github.com/ecom-booster"
-    },
-    {
-      id: 5,
-      name: "Open Finance API",
-      description: "Open source APIs to power future fintech products.",
-      applink: "https://example.com/finapi",
-      guideLink: "https://example.com/finapi-guide",
-      documentationLink: "https://example.com/finapi-docs",
-      forumLink: "https://example.com/finapi-forum",
-      skillsRequired: "Go, REST API, Docker",
-      repositoryLink: "https://github.com/open-finance"
-    },
-    {
-      id: 6,
-      name: "Smart Farming System",
-      description: "Automating irrigation and crop management.",
-      applink: "https://example.com/farming",
-      guideLink: "https://example.com/farming-guide",
-      documentationLink: "https://example.com/farming-docs",
-      forumLink: "https://example.com/farming-forum",
-      skillsRequired: "IoT, C++, Embedded Systems",
-      repositoryLink: "https://github.com/smart-farming"
-    },
-    {
-      id: 7,
-      name: "Cybersecurity Challenge",
-      description: "Track and fix vulnerabilities in real-world scenarios.",
-      applink: "https://example.com/cyber",
-      guideLink: "https://example.com/cyber-guide",
-      documentationLink: "https://example.com/cyber-docs",
-      forumLink: "https://example.com/cyber-forum",
-      skillsRequired: "Cybersecurity, Networking, Python",
-      repositoryLink: "https://github.com/cyber-challenge"
-    },
-    {
-      id: 8,
-      name: "Remote Work Tools",
-      description: "Develop tools to enhance remote collaboration.",
-      applink: "https://example.com/remote",
-      guideLink: "https://example.com/remote-guide",
-      documentationLink: "https://example.com/remote-docs",
-      forumLink: "https://example.com/remote-forum",
-      skillsRequired: "React, WebRTC, Firebase",
-      repositoryLink: "https://github.com/remote-tools"
-    },
-    {
-      id: 9,
-      name: "EduTech Sprint",
-      description: "Innovating the way online learning is delivered.",
-      applink: "https://example.com/edutech",
-      guideLink: "https://example.com/edutech-guide",
-      documentationLink: "https://example.com/edutech-docs",
-      forumLink: "https://example.com/edutech-forum",
-      skillsRequired: "Vue.js, PHP, LMS",
-      repositoryLink: "https://github.com/edutech-sprint"
-    },
-    {
-      id: 10,
-      name: "Decentralized Identity",
-      description: "Empower users to control their own digital identity.",
-      applink: "https://example.com/did",
-      guideLink: "https://example.com/did-guide",
-      documentationLink: "https://example.com/did-docs",
-      forumLink: "https://example.com/did-forum",
-      skillsRequired: "Blockchain, Smart Contracts, Solidity",
-      repositoryLink: "https://github.com/decentral-id"
-    }
-  ];
-  
-
 export default function ViewTasks() {
-  const { taskId } = useParams();
+  const { startupId, campaignId } = useParams();
   const [task, setTask] = useState(null);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
 
   useEffect(() => {
-    const selectedTask = dummyTasks.find((t) => t.id === parseInt(taskId));
-    setTask(selectedTask);
-  }, [taskId]);
+    const fetchTaskDetails = async () => {
+      try {
+
+        const res = await fetch("http://localhost:4000/api/freelancer/assigned-campaign-details", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ startupId, campaignId })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.error || "Failed to fetch task");
+        }
+
+        const formatted = {
+          name: data.name,
+          description: data.desc,
+          applink: data.app_link,
+          guideLink: data.guide_link,
+          documentationLink: data.documentation_link,
+          forumLink: data.forum_link,
+          skillsRequired: data.skills?.join(", ") || "N/A",
+          repositoryLink: data.repository
+        };
+
+        setTask(formatted);
+      } catch (err) {
+        console.error("Error fetching task details:", err);
+        setError(err.message);
+      }
+    };
+
+    fetchTaskDetails();
+  }, [startupId, campaignId]);
+
+  const handleSendForApproval = async () => {
+    try {
+      const token = localStorage.getItem("authToken");
+
+      const res = await fetch("http://localhost:4000/api/freelancer/send-for-approval", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({ startupId, campaignId })
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to send for approval");
+      }
+
+      setSuccess("Approval request sent successfully!");
+    } catch (err) {
+      console.error("Error sending approval request:", err);
+      setError(err.message);
+    }
+  };
+
+  if (error) {
+    return (
+      <Box sx={{ padding: 4 }}>
+        <Typography variant="h6" color="error">
+          {error}
+        </Typography>
+      </Box>
+    );
+  }
 
   if (!task) {
     return (
       <Box sx={{ padding: 4 }}>
-        <Typography variant="h6" color="error">
-          Task not found.
-        </Typography>
+        <Typography variant="h6">Loading task...</Typography>
       </Box>
     );
   }
@@ -207,6 +165,7 @@ export default function ViewTasks() {
             <Button
               variant="contained"
               size="large"
+              onClick={handleSendForApproval}
               sx={{
                 backgroundColor: "#252526",
                 color: "#fff",
@@ -223,6 +182,13 @@ export default function ViewTasks() {
           </Box>
         </CardContent>
       </Card>
+
+      <Snackbar open={!!success} autoHideDuration={4000} onClose={() => setSuccess("")}>
+        <Alert severity="success" variant="filled">{success}</Alert>
+      </Snackbar>
+      <Snackbar open={!!error} autoHideDuration={4000} onClose={() => setError("")}>
+        <Alert severity="error" variant="filled">{error}</Alert>
+      </Snackbar>
     </Box>
   );
 }
