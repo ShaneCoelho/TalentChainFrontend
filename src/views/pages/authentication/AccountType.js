@@ -4,10 +4,10 @@ import React from "react";
 import SendIcon from "@mui/icons-material/Send";
 import { Typography } from "@mui/material";
 import "./authentication3/login.css";
-import influvencer from "./authentication3/assets/freelancer.png";
+import freelancerImage from "./authentication3/assets/freelancer.png";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import marketer from "./authentication3/assets/marketer.png";
+import startupImage from "./authentication3/assets/startup.png";
 
 
 
@@ -71,7 +71,7 @@ export default function AccountType() {
             borderRadius: "10px",
           }}
         >
-          <img alt="influ" src={influvencer} />
+          <img alt="Freelancer" src={freelancerImage} />
           <Typography
             className="font-sty"
             sx={{ color: "white", fontSize: "20px", marginTop: "60px" }}
@@ -94,7 +94,7 @@ export default function AccountType() {
             borderRadius: "10px",
           }}
         >
-          <img alt="influ" src={marketer} />
+          <img alt="Startup" src={startupImage} />
           <Typography
             className="font-sty"
             sx={{ color: "white", fontSize: "20px", marginTop: "60px" }}
