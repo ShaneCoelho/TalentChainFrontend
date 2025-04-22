@@ -18,7 +18,7 @@ const tiers = [
     price: '0',
     description: [
       'freelancers analysis',
-      'fake followers detection'
+      'decentralized reputation and skill verification mechanisms'
     ],
     buttonText: 'Sign up for free',
     buttonVariant: 'outlined',
@@ -26,20 +26,20 @@ const tiers = [
   {
     title: 'Professional',
     subheader: 'Recommended',
-    price: '15',
+    price: '1500',
     description: [
       'freelancers analysis',
-      'fake followers detection'
+      'decentralized reputation and skill verification mechanisms'
     ],
     buttonText: 'Start now',
     buttonVariant: 'contained',
   },
   {
     title: 'Enterprise',
-    price: '30',
+    price: '3000',
     description: [
       'freelancers analysis',
-      'fake followers detection'
+      'decentralized reputation and skill verification mechanisms'
     ],
     buttonText: 'Contact us',
     buttonVariant: 'outlined',
@@ -140,7 +140,7 @@ export default function Pricing() {
                   }}
                 >
                   <Typography component="h3" sx={{color:"white"}} variant="h2">
-                    ${tier.price}
+                    ₹{tier.price}
                   </Typography>
                   <Typography component="h3" sx={{color:"white"}}  variant="h6">
                     &nbsp; per month
