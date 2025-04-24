@@ -14,41 +14,60 @@ export default function AccountType() {
   const [isConnected, setIsConnected] = useState(false);
   const connectToMetaMask = async () => {
     // Check if MetaMask is installed
-    if (typeof window.ethereum !== 'undefined') {
-      console.log('MetaMask is installed!');
-    } else {
+    if (typeof window.ethereum === 'undefined') {
       console.log('MetaMask is not installed.');
       return;
     }
+  
+    try {
+      const web3 = new Web3(window.ethereum);
 
-    // Create a web3 instance
-    const web3 = new Web3(window.ethereum);
-
-    // Request account access
-    await window.ethereum.enable();
-
-    // Get accounts
-    const accounts = await web3.eth.getAccounts();
-    console.log(accounts); // You can use these accounts for further interactions
-
-    // Here, you would also set up your contract instance
-    // const contractABI = [...]; // Your contract's ABI
-    // const contractAddress = '0x...'; // Your contract's deployed address
-    // const contract = new web3.eth.Contract(contractABI, contractAddress);
-    // You can now use the contract instance for further interactions
-
-    // Update the state to indicate that the wallet is connected
-    setIsConnected(true);
-    if(type==="freelancer")
-    {
-      navigate("/register/freelancer");
+      console.log('Web3 instance created:', web3);
+  
+      // Prompt user to connect wallet & select account
+      const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+  
+      if (accounts.length === 0) {
+        console.log('No account selected.');
+        return;
+      }
+  
+      const selectedAccount = accounts[0];
+      console.log('User selected account:', selectedAccount);
+  
+      const token = localStorage.getItem('authToken');
+  
+      // Send selected account to backend
+      const response = await fetch('http://localhost:4000/api/auth/updatewallet', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`,
+        },
+        body: JSON.stringify({ walletaddress: selectedAccount }),
+      });
+  
+      const data = await response.json();
+      if (response.ok) {
+        console.log('Wallet address saved successfully:', data);
+        setIsConnected(true);
+  
+        // Redirect to the appropriate register page
+        if (type === "freelancer") {
+          navigate("/register/freelancer");
+        } else if (type === "business") {
+          navigate("/register/business");
+        }
+  
+      } else {
+        console.error('Backend error:', data.message);
+      }
+  
+    } catch (error) {
+      console.error('MetaMask connection or backend error:', error);
     }
-    else if(type==="business"
-    )
-    {
-       navigate("/register/business");
-    }
- };
+  };
+  
 
   return (
     <Box

@@ -13,8 +13,6 @@ import {
   Stack
 } from '@mui/material';
 
-const recipientAddress = '0x3B1267760006ab1f29C8968736B38D317165fDC9';
-
 const Gifting = () => {
   const [campaigns, setCampaigns] = useState([]);
 
@@ -38,11 +36,13 @@ const Gifting = () => {
             id: campaign.campaignId,
             name: campaign.name,
             startDate: campaign.start_date,
-            prize: parseFloat(campaign.prize), // store as number
+            prize: parseFloat(campaign.prize),
             status: campaign.status,
             completedBy: campaign.freelancers.map(f => ({
               name: f.name,
-              avatar: f.image
+              avatar: f.image,
+              walletAddress: f.walletaddress,
+              id: f.freelancerId
             }))
           }));
 
@@ -58,7 +58,7 @@ const Gifting = () => {
     fetchCompletedCampaigns();
   }, []);
 
-  const handleSendPrize = async (prizeAmount) => {
+  const handleSendPrize = async (prizeAmount, recipientAddress, campaignId, freelancerId) => {
     try {
       if (!window.ethereum) {
         console.error('MetaMask not detected');
@@ -88,6 +88,35 @@ const Gifting = () => {
       });
 
       alert(`Successfully sent ${prizeAmount} ETH to the freelancer!`);
+
+      // Call backend route to log reward
+      const token = localStorage.getItem('authToken');
+
+      const res = await fetch('http://localhost:4000/api/startup/rewards', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          freelancerId,
+          campaignId
+        })
+      });
+
+      const rewardResponse = await res.json();
+
+      if (res.ok) {
+        alert('Reward recorded successfully and campaign status updated!');
+        // Optionally refresh campaign list
+        setCampaigns(prev =>
+          prev.map(c => c.id === campaignId ? { ...c, status: 'Reward Sent' } : c)
+        );
+      } else {
+        console.error('Failed to record reward:', rewardResponse);
+        alert('Reward sent but failed to log reward in database.');
+      }
+
     } catch (err) {
       console.error('Transaction failed:', err);
       alert(`Transaction failed: ${err.message || 'Unknown error'}`);
@@ -120,7 +149,10 @@ const Gifting = () => {
                     <strong>Status:</strong>{' '}
                     <Chip
                       label={campaign.status}
-                      color={campaign.status === 'Completed' ? 'success' : 'default'}
+                      color={
+                        campaign.status === 'Completed' ? 'success' :
+                        campaign.status === 'Reward Sent' ? 'warning' : 'default'
+                      }
                       size="small"
                     />
                   </Typography>
@@ -129,24 +161,33 @@ const Gifting = () => {
                     <Typography variant="body2" sx={{ mr: 1 }}>
                       <strong>Completed by:</strong>
                     </Typography>
-                    {campaign.completedBy.map((freelancer, index) => (
-                      <Stack key={index} direction="row" spacing={1} alignItems="center" mr={1}>
-                        <Avatar src={freelancer.avatar} sx={{ width: 24, height: 24 }} />
-                        <Typography variant="body2">{freelancer.name}</Typography>
+                    {campaign.completedBy.length > 0 && (
+                      <Stack direction="row" spacing={1} alignItems="center">
+                        <Avatar src={campaign.completedBy[0].avatar} sx={{ width: 24, height: 24 }} />
+                        <Typography variant="body2">{campaign.completedBy[0].name}</Typography>
                       </Stack>
-                    ))}
+                    )}
                   </Stack>
                 </Stack>
               </CardContent>
 
               <CardActions sx={{ justifyContent: 'flex-end', pr: 2, pb: 2 }}>
-                <Button
-                  variant="contained"
-                  color="primary"
-                  onClick={() => handleSendPrize(campaign.prize)}
-                >
-                  Send Prize
-                </Button>
+                {campaign.completedBy.length > 0 && campaign.status === 'Completed' && (
+                  <Button
+                    variant="contained"
+                    color="primary"
+                    onClick={() =>
+                      handleSendPrize(
+                        campaign.prize,
+                        campaign.completedBy[0].walletAddress,
+                        campaign.id,
+                        campaign.completedBy[0].id
+                      )
+                    }
+                  >
+                    Send Prize
+                  </Button>
+                )}
               </CardActions>
             </Card>
           </Grid>
