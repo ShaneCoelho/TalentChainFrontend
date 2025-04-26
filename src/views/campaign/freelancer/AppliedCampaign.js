@@ -97,7 +97,7 @@ const AppliedCampaign = () => {
               {campaigns.map((campaign, index) => (
                 <TableRow key={index}>
                   <TableCell>{campaign.name}</TableCell>
-                  <TableCell>{new Date(campaign.start_date).toLocaleDateString()}</TableCell>
+                  <TableCell>{campaign.start_date}</TableCell>
                   <TableCell>{campaign.prize}</TableCell>
                   <TableCell>
                     <Chip

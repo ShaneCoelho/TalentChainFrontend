@@ -68,9 +68,9 @@ export default function Tasks() {
 
   return (
     <Box sx={{ padding: 4, maxWidth: 900, margin: "auto" }}>
-      <Typography variant="h5" sx={{ fontWeight: "bold", mb: 2 }}>
+      {/* <Typography variant="h5" sx={{ fontWeight: "bold", mb: 2 }}>
         Browse Campaign Tasks
-      </Typography>
+      </Typography> */}
       <TextField
         fullWidth
         placeholder="Search task by name..."

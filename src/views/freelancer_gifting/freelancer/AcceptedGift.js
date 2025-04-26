@@ -1,60 +1,6 @@
 import React, { useState, useEffect } from "react";
-import { Box, Typography, Button, TextField, Grid, Card, CardContent, Avatar, Chip, CircularProgress } from "@mui/material";
-import { NavLink } from "react-router-dom";
+import { Box, Typography, TextField, Grid, Card, CardContent, Avatar, Chip, CircularProgress } from "@mui/material";
 import { FaEthereum } from "react-icons/fa";
-
-const dummyEvents = [
-  {
-    startup: { name: "TechNova", profile: "https://via.placeholder.com/50" },
-    event: { name: "Nova Giveaway", prize: 3, start_date: "2025-05-10" },
-    status: "Accepted"
-  },
-  {
-    startup: { name: "HealthPlus", profile: "https://via.placeholder.com/50" },
-    event: { name: "Wellness Fest", prize: 2, start_date: "2025-05-15" },
-    status: "Pending"
-  },
-  {
-    startup: { name: "EduNext", profile: "https://via.placeholder.com/50" },
-    event: { name: "Learn & Win", prize: 5, start_date: "2025-06-01" },
-    status: "Accepted"
-  },
-  {
-    startup: { name: "FashionFi", profile: "https://via.placeholder.com/50" },
-    event: { name: "Style Rewards", prize: 4, start_date: "2025-05-22" },
-    status: "Pending"
-  },
-  {
-    startup: { name: "Foodiez", profile: "https://via.placeholder.com/50" },
-    event: { name: "Food Fiesta", prize: 3, start_date: "2025-06-05" },
-    status: "Accepted"
-  },
-  {
-    startup: { name: "GreenLife", profile: "https://via.placeholder.com/50" },
-    event: { name: "Eco Win", prize: 1, start_date: "2025-05-18" },
-    status: "Pending"
-  },
-  {
-    startup: { name: "AutoGen", profile: "https://via.placeholder.com/50" },
-    event: { name: "Ride & Win", prize: 5, start_date: "2025-06-10" },
-    status: "Accepted"
-  },
-  {
-    startup: { name: "FinSmart", profile: "https://via.placeholder.com/50" },
-    event: { name: "Money Moves", prize: 2, start_date: "2025-06-15" },
-    status: "Pending"
-  },
-  {
-    startup: { name: "HomeHaven", profile: "https://via.placeholder.com/50" },
-    event: { name: "Dream Home Rewards", prize: 4, start_date: "2025-05-30" },
-    status: "Accepted"
-  },
-  {
-    startup: { name: "Travelista", profile: "https://via.placeholder.com/50" },
-    event: { name: "Travel Treasures", prize: 3, start_date: "2025-06-20" },
-    status: "Pending"
-  }
-];
 
 export default function Event() {
   const [eventsData, setEventsData] = useState([]);
@@ -62,10 +8,46 @@ export default function Event() {
   const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
-    setTimeout(() => {
-      setEventsData(dummyEvents);
-      setLoading(false);
-    }, 1000);
+    const fetchEvents = async () => {
+      try {
+        const token = localStorage.getItem("authToken");
+        const response = await fetch("http://localhost:4000/api/freelancer/rewards-received", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch events");
+        }
+
+        const data = await response.json();
+
+        // Transform backend response to frontend format
+        const formattedEvents = data.map(event => ({
+          startup: {
+            name: event.startupName || "Unknown Startup",
+            profile: event.startupImage || "https://via.placeholder.com/50",
+          },
+          event: {
+            name: event.campaignName || "Unknown Campaign",
+            prize: event.prize || 0,
+            start_date: event.date || "N/A",
+          },
+          status: event.status || "Pending",
+        }));
+
+        setEventsData(formattedEvents);
+      } catch (error) {
+        console.error("Error fetching events:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchEvents();
   }, []);
 
   const filteredEvents = eventsData.filter((event) =>
@@ -82,30 +64,6 @@ export default function Event() {
 
   return (
     <Box sx={{ p: 4, background: "linear-gradient(135deg, #f5f7fa, #c3cfe2)", minHeight: "100vh" }}>
-      {/* Header */}
-      <Box display="flex" justifyContent="space-between" alignItems="center" mb={4}>
-        <Typography variant="h4" fontWeight="bold" color="#1f2937">
-           Gifts Received
-        </Typography>
-        <Button
-          component={NavLink}
-          to="/freelancer/gifting/request"
-          variant="contained"
-          sx={{
-            background: "linear-gradient(90deg, #6366f1 0%,rgb(0, 0, 0) 100%)",
-            borderRadius: "30px",
-            textTransform: "none",
-            fontWeight: "bold",
-            px: 3,
-            py: 1,
-            "&:hover": {
-              background: "linear-gradient(90deg, #8b5cf6 0%,rgb(0, 0, 0) 100%)",
-            },
-          }}
-        >
-          Gift Requests
-        </Button>
-      </Box>
 
       {/* Search */}
       <Box mb={4}>
@@ -182,13 +140,13 @@ export default function Event() {
 
                     <Chip
                       label={status}
-                      color={status === "Accepted" ? "success" : "warning"}
+                      color={status === "Accepted" || status === "Reward Received" ? "success" : "warning"}
                       variant="outlined"
                       sx={{
                         fontWeight: "bold",
                         mt: 1,
-                        borderColor: status === "Accepted" ? "green" : "orange",
-                        color: status === "Accepted" ? "green" : "orange",
+                        borderColor: status === "Accepted" || status === "Reward Received" ? "green" : "orange",
+                        color: status === "Accepted" || status === "Reward Received" ? "green" : "orange",
                       }}
                     />
                   </CardContent>

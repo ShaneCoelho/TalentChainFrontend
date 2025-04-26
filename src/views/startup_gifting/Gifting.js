@@ -84,9 +84,11 @@ const Gifting = () => {
       await web3.eth.sendTransaction({
         from: sender,
         to: recipientAddress,
-        value: valueInWei
+        value: valueInWei,
+        gas: 21000, // typical gas for a normal ETH transfer
+        gasPrice: await web3.eth.getGasPrice() // or set manually if you want
       });
-
+      
       alert(`Successfully sent ${prizeAmount} ETH to the freelancer!`);
 
       // Call backend route to log reward
@@ -151,7 +153,7 @@ const Gifting = () => {
                       label={campaign.status}
                       color={
                         campaign.status === 'Completed' ? 'success' :
-                        campaign.status === 'Reward Sent' ? 'warning' : 'default'
+                          campaign.status === 'Reward Sent' ? 'warning' : 'default'
                       }
                       size="small"
                     />
