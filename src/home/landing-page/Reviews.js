@@ -44,6 +44,13 @@ const userTestimonials = [
     testimonial:
       "Analyzing startup growth trends has been an exciting challenge. This platform ensures smooth collaboration and real-time insights, making my job seamless.",
   },
+  {
+    avatar: <Avatar alt="Fernando Alonso" src="https://randomuser.me/api/portraits/men/46.jpg" />,
+    name: 'Fernando Alonso',
+    occupation: 'Freelance UX/UI Designer',
+    testimonial:
+      "Analyzing startup growth trends has been an exciting challenge. This platform ensures smooth collaboration and real-time insights, making my job seamless.",
+  },
 
   //   name: 'Max Verstappen',
   //   occupation: 'Freelance Buisness Analyst',

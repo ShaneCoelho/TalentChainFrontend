@@ -1,14 +1,18 @@
 import * as React from 'react';
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import Card from '@mui/material/Card';
-import Chip from '@mui/material/Chip';
-import CardActions from '@mui/material/CardActions';
-import CardContent from '@mui/material/CardContent';
-import Container from '@mui/material/Container';
-import Divider from '@mui/material/Divider';
-import Grid from '@mui/material/Grid';
-import Typography from '@mui/material/Typography';
+import { Link } from 'react-router-dom';
+
+import {
+  Box,
+  Button,
+  Card,
+  CardActions,
+  CardContent,
+  Chip,
+  Container,
+  Divider,
+  Grid,
+  Typography,
+} from '@mui/material';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
 
@@ -17,8 +21,8 @@ const tiers = [
     title: 'Free',
     price: '0',
     description: [
-      'freelancers analysis',
-      'decentralized reputation and skill verification mechanisms'
+      'Basic freelancer analytics',
+      'Skill verification (limited)',
     ],
     buttonText: 'Sign up for free',
     buttonVariant: 'outlined',
@@ -28,8 +32,9 @@ const tiers = [
     subheader: 'Recommended',
     price: '1500',
     description: [
-      'freelancers analysis',
-      'decentralized reputation and skill verification mechanisms'
+      'Advanced freelancer insights',
+      'Verified skill credentials',
+      'Priority access & support',
     ],
     buttonText: 'Start now',
     buttonVariant: 'contained',
@@ -38,8 +43,9 @@ const tiers = [
     title: 'Enterprise',
     price: '3000',
     description: [
-      'freelancers analysis',
-      'decentralized reputation and skill verification mechanisms'
+      'Dedicated onboarding',
+      'Full-stack analysis suite',
+      'Enterprise-level integrations',
     ],
     buttonText: 'Contact us',
     buttonVariant: 'outlined',
@@ -63,20 +69,31 @@ export default function Pricing() {
       <Box
         sx={{
           width: { sm: '100%', md: '60%' },
-          textAlign: { sm: 'left', md: 'center' },
+          textAlign: 'center',
         }}
       >
-        <Typography component="h2" variant="h4" color="white" className='text-style' sx={{fontSize:24, paddingBottom:'12px'}}>
-          Pricing
-        </Typography>
-        <Typography variant="body1" color="text.secondary">
-          Quickly build an effective pricing table for your potential customers with
-          this layout. <br />
-          It&apos;s built with default Material UI components with little
-          customization.
+<Typography
+  component="h2"
+  variant="h3"
+  sx={{
+    color: 'white',
+    fontWeight: 'bold',
+    fontSize: { xs: 28, sm: 36 },
+    pb: 2,
+  }}
+>
+  Choose the plan that&apos;s right for you
+</Typography>
+        <Typography
+          variant="subtitle1"
+          color="text.secondary"
+          sx={{ maxWidth: '70%', mx: 'auto' }}
+        >
+          Scalable pricing built to support freelancers, professionals, and enterprises.
         </Typography>
       </Box>
-      <Grid container spacing={3} alignItems="center" justifyContent="center">
+
+      <Grid container spacing={4} alignItems="center" justifyContent="center">
         {tiers.map((tier) => (
           <Grid
             item
@@ -87,17 +104,23 @@ export default function Pricing() {
           >
             <Card
               sx={{
-                p: 2,
+                p: 3,
                 display: 'flex',
                 flexDirection: 'column',
-                gap: 4,
-                border: tier.title === 'Professional' ? '1px solid' : undefined,
-                borderColor:
-                  tier.title === 'Professional' ? 'primary.main' : undefined,
+                gap: 3,
+                borderRadius: 4,
+                transition: 'transform 0.3s ease, box-shadow 0.3s ease',
+                boxShadow: 4,
+                '&:hover': {
+                  transform: 'translateY(-4px)',
+                  boxShadow: 6,
+                },
+                border: tier.title === 'Professional' ? '2px solid' : '1px solid',
+                borderColor: tier.title === 'Professional' ? 'primary.main' : 'grey.700',
                 background:
                   tier.title === 'Professional'
-                    ? 'linear-gradient(#033363, #021F3B)'
-                    : '#5c5b5b',
+                    ? 'linear-gradient(to bottom right, #0d47a1, #1976d2)'
+                    : '#2c2c2c',
               }}
             >
               <CardContent>
@@ -110,18 +133,16 @@ export default function Pricing() {
                     color: tier.title === 'Professional' ? 'grey.100' : '',
                   }}
                 >
-                  <Typography component="h3" sx={{color:"white"}} variant="h6">
+                  <Typography component="h3" sx={{ color: 'white' }} variant="h6">
                     {tier.title}
                   </Typography>
-                  {tier.title === 'Professional' && (
+                  {tier.subheader && (
                     <Chip
                       icon={<AutoAwesomeIcon />}
                       label={tier.subheader}
                       size="small"
                       sx={{
-                        background: (theme) =>
-                          theme.palette.mode === 'light' ? '' : 'none',
-                        backgroundColor: 'primary.contrastText',
+                        backgroundColor: 'white',
                         '& .MuiChip-label': {
                           color: 'primary.dark',
                         },
@@ -132,6 +153,7 @@ export default function Pricing() {
                     />
                   )}
                 </Box>
+
                 <Box
                   sx={{
                     display: 'flex',
@@ -139,13 +161,14 @@ export default function Pricing() {
                     color: tier.title === 'Professional' ? 'grey.50' : undefined,
                   }}
                 >
-                  <Typography component="h3" sx={{color:"white"}} variant="h2">
+                  <Typography component="h3" sx={{ color: 'white' }} variant="h2">
                     ₹{tier.price}
                   </Typography>
-                  <Typography component="h3" sx={{color:"white"}}  variant="h6">
+                  <Typography component="h3" sx={{ color: 'white' }} variant="h6">
                     &nbsp; per month
                   </Typography>
                 </Box>
+
                 <Divider
                   sx={{
                     my: 2,
@@ -153,6 +176,7 @@ export default function Pricing() {
                     borderColor: 'grey.500',
                   }}
                 />
+
                 {tier.description.map((line) => (
                   <Box
                     key={line}
@@ -173,11 +197,9 @@ export default function Pricing() {
                       }}
                     />
                     <Typography
-                      component="text"
                       variant="subtitle2"
                       sx={{
-                        color:
-                          tier.title === 'Professional' ? 'grey.200' : undefined,
+                        color: tier.title === 'Professional' ? 'grey.200' : 'white',
                       }}
                     >
                       {line}
@@ -185,16 +207,29 @@ export default function Pricing() {
                   </Box>
                 ))}
               </CardContent>
+
               <CardActions>
-                <Button
-                  fullWidth
-                  variant={tier.buttonVariant}
-                  component="a"
-                  href="/material-ui/getting-started/templates/checkout/"
-                  target="_blank"
-                >
-                  {tier.buttonText}
-                </Button>
+              {tier.title === 'Free' ? (
+  <Button
+    fullWidth
+    variant={tier.buttonVariant}
+    component={Link}
+    to="/Register"
+  >
+    {tier.buttonText}
+  </Button>
+) : (
+  <Button
+    fullWidth
+    variant={tier.buttonVariant}
+    component="a"
+    href="/material-ui/getting-started/templates/checkout/"
+    target="_blank"
+  >
+    {tier.buttonText}
+  </Button>
+)}
+
               </CardActions>
             </Card>
           </Grid>

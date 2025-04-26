@@ -112,8 +112,8 @@ const TotalGrowthBarChart = ({ isLoading ,overallChannelAnalytics,monthlyAnalyti
           },
           series: [
             { name: 'Views', data: viewsData },
-            { name: 'Likes', data: likesData },
-            { name: 'Subscribers Gained', data: subscribersGainedData }
+            { name: 'Campaigns', data: likesData },
+            { name: 'Freelancers Gained', data: subscribersGainedData }
           ]
         });
       } catch (error) {
@@ -145,7 +145,7 @@ const TotalGrowthBarChart = ({ isLoading ,overallChannelAnalytics,monthlyAnalyti
                   </Grid>
                   <Grid container direction="column" spacing={1}>
                     <Grid item>
-                      <Typography variant="subtitle2">Subscribers Gained</Typography>
+                      <Typography variant="subtitle2">Freelancers Gained</Typography>
                     </Grid>
                     <Grid item>
                       <Typography variant="h3">{overallChannelAnalytics.subscribersGained}</Typography>
@@ -153,7 +153,7 @@ const TotalGrowthBarChart = ({ isLoading ,overallChannelAnalytics,monthlyAnalyti
                   </Grid>
                   <Grid container direction="column" spacing={1}>
                     <Grid item>
-                      <Typography variant="subtitle2">Comments</Typography>
+                      <Typography variant="subtitle2">Campaigns</Typography>
                     </Grid>
                     <Grid item>
                       <Typography variant="h3">{overallChannelAnalytics.comments}</Typography>
@@ -161,7 +161,7 @@ const TotalGrowthBarChart = ({ isLoading ,overallChannelAnalytics,monthlyAnalyti
                   </Grid>
                   <Grid container direction="column" spacing={1}>
                     <Grid item>
-                      <Typography variant="subtitle2">Likes</Typography>
+                      <Typography variant="subtitle2">Commits</Typography>
                     </Grid>
                     <Grid item>
                       <Typography variant="h3">{overallChannelAnalytics.likes}</Typography>

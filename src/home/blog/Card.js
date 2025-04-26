@@ -6,7 +6,7 @@ import Typography from '@mui/material/Typography';
 import { CardActionArea, Button } from '@mui/material';
 import './blog.css';
 
-export default function BlogCard() {
+export default function BlogCard({ title, date, description, image, buttonText, linkedInProfile }) {
   return (
     <Card 
       sx={{ 
@@ -24,26 +24,26 @@ export default function BlogCard() {
         <CardMedia
           component="img"
           height="200"
-          image="https://images.unsplash.com/photo-1547032175-7fc8c7bd15b3?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-          alt="web3 profile"
+          image={image}
+          alt={`${title} profile`}
         />
         <CardContent sx={{ backgroundColor: "#252526", paddingBottom: 2 }}>
           <Typography 
             className="our-font"
             sx={{ color: "white", fontSize: "20px", paddingTop: "16px" }}
           >
-            Web3 Talent Chain
+            {title}
           </Typography>
           <Typography 
             sx={{ color: "#6976be", fontSize: "12px", marginBottom: 1 }}
           >
-            May 30, 2025
+            {date}
           </Typography>
           <Typography 
             variant="body2" 
             sx={{ color: "#cccccc", fontSize: "13px", marginBottom: 2 }}
           >
-            A decentralized ecosystem empowering open-source contributors and startups through provable reputation.
+            {description}
           </Typography>
           <Button 
             variant="outlined" 
@@ -58,8 +58,12 @@ export default function BlogCard() {
                 color: "white"
               }
             }}
+            component="a"
+            href={linkedInProfile}
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            View Reputation
+            {buttonText}
           </Button>
         </CardContent>
       </CardActionArea>
