@@ -13,7 +13,6 @@ const icons = {
 
 const utilities = {
   id: 'utilities',
-  // title: 'Utilities',
   type: 'group',
   children: [
     {
@@ -21,7 +20,6 @@ const utilities = {
       title: 'Tasks',
       type: 'item',
       url: '/freelancer/tasks',
-      
       icon: icons.IconBrandCashapp,
       breadcrumbs: false
     },
@@ -30,7 +28,7 @@ const utilities = {
       title: 'Gifts',
       type: 'item',
       url: '/freelancer/gifting',
-      icon: icons.IconGift,
+      icon: icons.IconGift,   // use 'icons.IconGift' not 'IconGift'
       breadcrumbs: false
     },
     {

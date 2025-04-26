@@ -1,138 +1,209 @@
 import React, { useState, useEffect } from "react";
-import EventCard from "./AcceptedGiftCard";
-import { Box } from "@mui/system";
-import { Typography } from "@mui/material";
-import Button from "@mui/material/Button";
-import TextField from "@mui/material/TextField";
+import { Box, Typography, Button, TextField, Grid, Card, CardContent, Avatar, Chip, CircularProgress } from "@mui/material";
 import { NavLink } from "react-router-dom";
-import Grid from "@mui/material/Grid";
+import { FaEthereum } from "react-icons/fa";
+
+const dummyEvents = [
+  {
+    startup: { name: "TechNova", profile: "https://via.placeholder.com/50" },
+    event: { name: "Nova Giveaway", prize: 3, start_date: "2025-05-10" },
+    status: "Accepted"
+  },
+  {
+    startup: { name: "HealthPlus", profile: "https://via.placeholder.com/50" },
+    event: { name: "Wellness Fest", prize: 2, start_date: "2025-05-15" },
+    status: "Pending"
+  },
+  {
+    startup: { name: "EduNext", profile: "https://via.placeholder.com/50" },
+    event: { name: "Learn & Win", prize: 5, start_date: "2025-06-01" },
+    status: "Accepted"
+  },
+  {
+    startup: { name: "FashionFi", profile: "https://via.placeholder.com/50" },
+    event: { name: "Style Rewards", prize: 4, start_date: "2025-05-22" },
+    status: "Pending"
+  },
+  {
+    startup: { name: "Foodiez", profile: "https://via.placeholder.com/50" },
+    event: { name: "Food Fiesta", prize: 3, start_date: "2025-06-05" },
+    status: "Accepted"
+  },
+  {
+    startup: { name: "GreenLife", profile: "https://via.placeholder.com/50" },
+    event: { name: "Eco Win", prize: 1, start_date: "2025-05-18" },
+    status: "Pending"
+  },
+  {
+    startup: { name: "AutoGen", profile: "https://via.placeholder.com/50" },
+    event: { name: "Ride & Win", prize: 5, start_date: "2025-06-10" },
+    status: "Accepted"
+  },
+  {
+    startup: { name: "FinSmart", profile: "https://via.placeholder.com/50" },
+    event: { name: "Money Moves", prize: 2, start_date: "2025-06-15" },
+    status: "Pending"
+  },
+  {
+    startup: { name: "HomeHaven", profile: "https://via.placeholder.com/50" },
+    event: { name: "Dream Home Rewards", prize: 4, start_date: "2025-05-30" },
+    status: "Accepted"
+  },
+  {
+    startup: { name: "Travelista", profile: "https://via.placeholder.com/50" },
+    event: { name: "Travel Treasures", prize: 3, start_date: "2025-06-20" },
+    status: "Pending"
+  }
+];
 
 export default function Event() {
-  // State hooks
   const [eventsData, setEventsData] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  // Retrieve user data safely
-  let user = null;
-  try {
-    user = JSON.parse(localStorage.getItem("user"));
-  } catch (e) {
-    console.error("Error parsing user data from localStorage:", e);
-  }
+  const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
-    // Check if user and freelancer data exist
-    if (user && user.freelancer && user.freelancer.length > 0) {
-      const slug = user.freelancer[0].slug;
-
-      fetch(
-        `https://influverse-backend.onrender.com/api/interface-influence/${slug}/events/opt-in/list`
-      )
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error(`HTTP error! Status: ${response.status}`);
-          }
-          return response.json();
-        })
-        .then((data) => {
-          setEventsData(data);
-          setLoading(false);
-        })
-        .catch((error) => {
-          console.error("Error fetching events:", error);
-          setError(error.message);
-          setLoading(false);
-        });
-    } else {
-      console.warn("User or freelancer data is missing.");
+    setTimeout(() => {
+      setEventsData(dummyEvents);
       setLoading(false);
-    }
-  }, [user]);
+    }, 1000);
+  }, []);
 
-  // Handle loading state
+  const filteredEvents = eventsData.filter((event) =>
+    event.event?.name?.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
   if (loading) {
-    return <Typography>Loading gifts...</Typography>;
-  }
-
-  // Handle error state
-  if (error) {
-    return <Typography color="error">Error: {error}</Typography>;
-  }
-
-  // Handle no data state
-  if (eventsData.length === 0) {
-    return <Typography>No gifts received yet.</Typography>;
+    return (
+      <Box display="flex" justifyContent="center" alignItems="center" minHeight="80vh">
+        <CircularProgress />
+      </Box>
+    );
   }
 
   return (
-    <Box>
-      {/* Header section */}
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-        }}
-      >
-        <Typography sx={{ fontSize: "20px", fontWeight: "bold", color: "#252526" }}>
-          Gifts Received
+    <Box sx={{ p: 4, background: "linear-gradient(135deg, #f5f7fa, #c3cfe2)", minHeight: "100vh" }}>
+      {/* Header */}
+      <Box display="flex" justifyContent="space-between" alignItems="center" mb={4}>
+        <Typography variant="h4" fontWeight="bold" color="#1f2937">
+           Gifts Received
         </Typography>
         <Button
           component={NavLink}
           to="/freelancer/gifting/request"
+          variant="contained"
           sx={{
-            color: "white",
-            backgroundColor: "#252526",
-            borderColor: "#252526",
-            borderWidth: "2px",
+            background: "linear-gradient(90deg, #6366f1 0%,rgb(0, 0, 0) 100%)",
+            borderRadius: "30px",
+            textTransform: "none",
+            fontWeight: "bold",
+            px: 3,
+            py: 1,
             "&:hover": {
-              backgroundColor: "white",
-              color: "#252526",
-              borderColor: "#252526",
-              borderWidth: "2px",
+              background: "linear-gradient(90deg, #8b5cf6 0%,rgb(0, 0, 0) 100%)",
             },
           }}
-          variant="outlined"
         >
           Gift Requests
         </Button>
       </Box>
 
-      {/* Search bar */}
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginTop: "20px",
-        }}
-      >
+      {/* Search */}
+      <Box mb={4}>
         <TextField
-          id="outlined-basic"
-          placeholder="Explore Influvencers"
           variant="outlined"
-          sx={{ width: 1, borderColor: "#252526", borderWidth: "2px" }}
+          placeholder="Search Gifts..."
+          fullWidth
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          sx={{
+            backgroundColor: "white",
+            borderRadius: 2,
+            boxShadow: "0 2px 8px rgba(0,0,0,0.05)",
+            "& .MuiOutlinedInput-root": {
+              "& fieldset": {
+                borderColor: "#cbd5e1",
+              },
+              "&:hover fieldset": {
+                borderColor: "#8b5cf6",
+              },
+              "&.Mui-focused fieldset": {
+                borderColor: "#6366f1",
+              },
+            },
+          }}
         />
       </Box>
 
-      {/* Events list */}
-      <Box sx={{ width: "100%", marginTop: "30px" }}>
-        <Grid container spacing={2}>
-          {eventsData.map((event) => (
-            <Grid key={event.id} item xs={6}>
-              <EventCard
-                title={event.event?.name || "No Title"}
-                description={event.event?.description || "No Description"}
-                location={event.event?.country || "No Location"}
-                date={event.event?.start_date || "No Date"}
-                slug={user?.freelancer?.[0]?.slug || ""}
-                userid={event.event?.id || ""}
-              />
-            </Grid>
-          ))}
-        </Grid>
-      </Box>
+      {/* List */}
+      <Grid container spacing={3}>
+        {filteredEvents.length > 0 ? (
+          filteredEvents.map((event, idx) => {
+            const startupName = event.startup?.name || "Unknown Startup";
+            const startupImage = event.startup?.profile || "https://via.placeholder.com/40";
+            const campaignName = event.event?.name || "Unknown Campaign";
+            const prize = event.event?.prize ? (event.event.prize > 5 ? 5 : event.event.prize) : 0;
+            const startDate = event.event?.start_date || "N/A";
+            const status = event.status || "Pending";
+
+            return (
+              <Grid item xs={12} sm={6} md={4} key={idx}>
+                <Card
+                  elevation={4}
+                  sx={{
+                    borderRadius: 4,
+                    transition: "transform 0.3s",
+                    "&:hover": {
+                      transform: "translateY(-5px)",
+                    },
+                  }}
+                >
+                  <CardContent>
+                    <Box display="flex" alignItems="center" mb={2}>
+                      <Avatar src={startupImage} alt="Startup" sx={{ width: 50, height: 50, mr: 2 }} />
+                      <Typography variant="h6" fontWeight="bold" color="#374151">
+                        {startupName}
+                      </Typography>
+                    </Box>
+
+                    <Typography variant="subtitle1" fontWeight="medium" color="#6b7280" mb={1}>
+                      {campaignName}
+                    </Typography>
+
+                    <Box display="flex" alignItems="center" mb={1}>
+                      <FaEthereum color="#8b5cf6" />
+                      <Typography variant="h6" ml={1}>
+                        {prize} ETH
+                      </Typography>
+                    </Box>
+
+                    <Typography variant="body2" color="#6b7280" mb={1}>
+                      📅 {startDate}
+                    </Typography>
+
+                    <Chip
+                      label={status}
+                      color={status === "Accepted" ? "success" : "warning"}
+                      variant="outlined"
+                      sx={{
+                        fontWeight: "bold",
+                        mt: 1,
+                        borderColor: status === "Accepted" ? "green" : "orange",
+                        color: status === "Accepted" ? "green" : "orange",
+                      }}
+                    />
+                  </CardContent>
+                </Card>
+              </Grid>
+            );
+          })
+        ) : (
+          <Grid item xs={12}>
+            <Typography align="center" color="text.secondary" mt={5}>
+              No matching campaigns found.
+            </Typography>
+          </Grid>
+        )}
+      </Grid>
     </Box>
   );
 }
