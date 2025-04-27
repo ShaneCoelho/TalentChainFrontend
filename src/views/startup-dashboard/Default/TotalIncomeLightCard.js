@@ -79,7 +79,7 @@ const TotalIncomeLightCard = ({ isLoading }) => {
                         mt: 0.5
                       }}
                     >
-                      Ongoing Events
+                      Worldwide Ranking
                     </Typography>
                   }
                 />

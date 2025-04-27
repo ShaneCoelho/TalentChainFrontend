@@ -68,8 +68,8 @@ const Dashboard = () => {
     const fetchData = () => {
       const dummyData = {
         overallChannelAnalytics: {
-          views: "18000",
-          averageViewDuration: "6m 30s"
+          views: "100",
+          averageViewDuration: "50"
         }
       };
 

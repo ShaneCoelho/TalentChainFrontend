@@ -24,19 +24,19 @@ const PopularCard = ({ isLoading }) => {
     const dummyTransactions = [
       {
         id: 1,
-        campaign: { name: 'Campaign A' },
+        campaign: { name: 'Web3 Expo' },
         cost: 0.5,
         transaction_id: 'TX12345',
       },
       {
         id: 2,
-        campaign: { name: 'Campaign B' },
+        campaign: { name: 'Firewall 10X' },
         cost: 1.2,
         transaction_id: 'TX67890',
       },
       {
         id: 3,
-        campaign: { name: 'Campaign C' },
+        campaign: { name: 'UI Express' },
         cost: 0.9,
         transaction_id: 'TX11121',
       },
