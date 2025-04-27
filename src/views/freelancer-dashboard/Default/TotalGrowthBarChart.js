@@ -61,7 +61,7 @@ const TotalGrowthBarChart = ({ isLoading, leaderboardData = dummyLeaderboardData
                   <TableHead>
                     <TableRow>
                       <TableCell align="center" sx={{ color: '#fff', fontWeight: 'bold' }}>Rank</TableCell>
-                      <TableCell align="center" sx={{ color: '#fff', fontWeight: 'bold' }}>Username</TableCell>
+                      <TableCell align="left" sx={{ color: '#fff', fontWeight: 'bold' }}>Username</TableCell>
                       <TableCell align="center" sx={{ color: '#fff', fontWeight: 'bold' }}>Campaigns Done</TableCell>
                       <TableCell align="center" sx={{ color: '#fff', fontWeight: 'bold' }}>Ongoing Campaigns</TableCell>
                       <TableCell align="center" sx={{ color: '#fff', fontWeight: 'bold' }}>Rewards</TableCell>
@@ -71,10 +71,10 @@ const TotalGrowthBarChart = ({ isLoading, leaderboardData = dummyLeaderboardData
                     {(leaderboardData || []).map((user, index) => (
                       <TableRow key={index} hover sx={{ '&:hover': { backgroundColor: '#3b3b50' } }}>
                         <TableCell align="center" sx={{ color: '#fff' }}>{index + 1}</TableCell>
-                        <TableCell align="center">
-                          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <TableCell align="left">
+                          <Box sx={{ display: 'flex', alignItems: 'center' }}>
                             <Avatar src={user.profileImage} alt={user.name} sx={{ width: 36, height: 36, mr: 1 }} />
-                            <Typography variant="subtitle2" sx={{ color: '#fff' }}>
+                            <Typography variant="subtitle2" sx={{ color: '#fff', textAlign: 'left' }}>
                               {user.name}
                             </Typography>
                           </Box>
