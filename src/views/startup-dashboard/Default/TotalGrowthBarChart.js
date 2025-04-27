@@ -1,194 +1,103 @@
 import PropTypes from 'prop-types';
 import { useState, useEffect } from 'react';
-import { useSelector } from 'react-redux';
-// import axios from 'axios'; // Import axios for making HTTP requests
-
-// material-ui
-import { useTheme } from '@mui/material/styles';
-import { Grid,  Typography, Box} from '@mui/material';
-
-// third-party
-// eslint-disable-next-line
-import ApexCharts from 'apexcharts';
-import Chart from 'react-apexcharts';
-
-// project imports
-import SkeletonTotalGrowthBarChart from 'ui-component/cards/Skeleton/TotalGrowthBarChart';
+import { Grid, Typography, Avatar, Box, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper } from '@mui/material';
 import MainCard from 'ui-component/cards/MainCard';
 import { gridSpacing } from 'store/constant';
 
-const TotalGrowthBarChart = ({ isLoading ,overallChannelAnalytics,monthlyAnalytics}) => {
-  // const [overallChannelAnalytics, setOverallChannelAnalytics] = useState()
-  const [chartData, setChartData] = useState(null); // State to hold chart data
-  // eslint-disable-next-line
-  const theme = useTheme();
-  // eslint-disable-next-line
-  const customization = useSelector((state) => state.customization);
+const TotalGrowthBarChart = ({ isLoading }) => {
+  const [leaderboardData, setLeaderboardData] = useState([]);
+  const [loading, setLoading] = useState(isLoading);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
-    const fetchChartData = async () => {
+    const fetchLeaderboardData = async () => {
+      setLoading(true);
+      setError(false);
       try {
-        // // Fetch access token and refresh token from local storage
-        // const accessToken = localStorage.getItem('youtubeAccessToken');
-        // const refreshToken = localStorage.getItem('youtubeRefreshToken');
-
-        // // Make request to fetch data with access token in the headers
-        // const response = await axios.get('http://localhost:7000/data', {
-        //   headers: {
-        //     'auth-token': `${accessToken}`,
-        //     'refresh-token': refreshToken ,
-        //   }
-        // }); 
-        // setOverallChannelAnalytics(response.data.overallChannelAnalytics.averageViewPercentage)
-        // const monthlyAnalytics = response.data.monthlyAnalytics;
-          const a = monthlyAnalytics;
-          const viewsData = a.map(data => data.views);
-          const likesData = a.map(data => data.likes);
-          const subscribersGainedData = a.map(data => data.subscribersGained);
-        setChartData({
-          height: 480,
-          type: 'bar',
-          options: {
-            chart: {
-              id: 'bar-chart',
-              stacked: true,
-              toolbar: {
-                show: true
-              },
-              zoom: {
-                enabled: true
-              }
-            },
-            responsive: [
-              {
-                breakpoint: 480,
-                options: {
-                  legend: {
-                    position: 'bottom',
-                    offsetX: -10,
-                    offsetY: 0
-                  }
-                }
-              }
-            ],
-            plotOptions: {
-              bar: {
-                horizontal: false,
-                columnWidth: '50%'
-              }
-            },
-            xaxis: {
-              type: 'category',
-              categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-            },
-            legend: {
-              show: true,
-              fontSize: '14px',
-              fontFamily: `'Roboto', sans-serif`,
-              position: 'bottom',
-              offsetX: 20,
-              labels: {
-                useSeriesColors: false
-              },
-              markers: {
-                width: 16,
-                height: 16,
-                radius: 5
-              },
-              itemMargin: {
-                horizontal: 15,
-                vertical: 8
-              }
-            },
-            fill: {
-              type: 'solid'
-            },
-            dataLabels: {
-              enabled: false
-            },
-            grid: {
-              show: true
-            }
+        const response = await fetch('http://localhost:4000/api/leaderboard/leaderboard', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
           },
-          series: [
-            { name: 'Views', data: viewsData },
-            { name: 'Campaign', data: likesData },
-            { name: 'Startups Gained', data: subscribersGainedData }
-          ]
         });
+
+        if (!response.ok) {
+          throw new Error('Network response was not ok');
+        }
+
+        const data = await response.json();
+        setLeaderboardData(data);
       } catch (error) {
-        console.error('Error fetching data:', error);
+        console.error('Error fetching leaderboard data:', error);
+        setError(true);
+      } finally {
+        setLoading(false);
       }
     };
 
-    fetchChartData();
-  }, [monthlyAnalytics]);
+    fetchLeaderboardData();
+  }, []);
+
+  if (loading) {
+    return <Typography sx={{ color: '#fff', textAlign: 'center', mt: 5 }}>Loading...</Typography>;
+  }
+
+  if (error) {
+    return <Typography sx={{ color: 'red', textAlign: 'center', mt: 5 }}>Failed to load leaderboard data.</Typography>;
+  }
 
   return (
-    <>
-      {isLoading ? (
-        <SkeletonTotalGrowthBarChart />
-      ) : (
-        <MainCard>
-          <Grid container spacing={gridSpacing}>
-            <Grid item xs={12}>
-              <Grid container alignItems="center" justifyContent="space-between">
-         
-                  <Box sx={{display:'flex', width:1}}>
-                  <Grid container direction="column" spacing={1}>
-                    <Grid item>
-                      <Typography variant="subtitle2">Average View Percentage</Typography>
-                    </Grid>
-                    <Grid item>
-                      <Typography variant="h3">{overallChannelAnalytics.averageViewPercentage}%</Typography>
-                    </Grid>
-                  </Grid>
-                  <Grid container direction="column" spacing={1}>
-                    <Grid item>
-                      <Typography variant="subtitle2">Frelancers Gained</Typography>
-                    </Grid>
-                    <Grid item>
-                      <Typography variant="h3">{overallChannelAnalytics.subscribersGained}</Typography>
-                    </Grid>
-                  </Grid>
-                  <Grid container direction="column" spacing={1}>
-                    <Grid item>
-                      <Typography variant="subtitle2">Campaigns</Typography>
-                    </Grid>
-                    <Grid item>
-                      <Typography variant="h3">{overallChannelAnalytics.comments}</Typography>
-                    </Grid>
-                  </Grid>
-                  <Grid container direction="column" spacing={1}>
-                    <Grid item>
-                      <Typography variant="subtitle2">Commit</Typography>
-                    </Grid>
-                    <Grid item>
-                      <Typography variant="h3">{overallChannelAnalytics.likes}</Typography>
-                    </Grid>
-                  </Grid>
-                  </Box>
-                  
-           
-                
-              </Grid>
-            </Grid>
-            <Grid item xs={12}>
-              {chartData && <Chart {...chartData} />}
-            </Grid>
-          </Grid>
-        </MainCard>
-      )}
-    </>
+    <MainCard sx={{ backgroundColor: '#1e1e2f', color: '#fff', p: 2, borderRadius: '15px', boxShadow: '0 8px 15px rgba(0, 0, 0, 0.3)' }}>
+      <Grid container spacing={gridSpacing} justifyContent="center">
+        <Grid item xs={15}>
+          <Typography variant="h4" gutterBottom sx={{ textAlign: 'center', color: '#fff', fontWeight: 700 }}>
+            LeaderBoard
+          </Typography>
+        </Grid>
+        <Grid item xs={12}>
+          <TableContainer component={Paper} sx={{ backgroundColor: '#2c2c3e', boxShadow: 'none', borderRadius: '10px' }}>
+            <Table>
+              <TableHead>
+                <TableRow>
+                  <TableCell align="center" sx={{ color: '#fff', fontWeight: 'bold' }}>Rank</TableCell>
+                  <TableCell align="left" sx={{ color: '#fff', fontWeight: 'bold' }}>Username</TableCell>
+                  <TableCell align="center" sx={{ color: '#fff', fontWeight: 'bold' }}>Campaigns Done</TableCell>
+                  <TableCell align="center" sx={{ color: '#fff', fontWeight: 'bold' }}>Ongoing Campaigns</TableCell>
+                  <TableCell align="center" sx={{ color: '#fff', fontWeight: 'bold' }}>Rewards</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {(leaderboardData || []).map((user, index) => (
+                  <TableRow key={index} hover sx={{ '&:hover': { backgroundColor: '#3b3b50' }, transition: 'all 0.3s ease' }}>
+                    <TableCell align="center" sx={{ color: '#fff' }}>{index + 1}</TableCell>
+                    <TableCell align="left">
+                      <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                        <Avatar src={user.profileImage} alt={user.name} sx={{ width: 32, height: 32, mr: 2 }} />
+                        <Typography variant="subtitle2" sx={{ color: '#fff', textAlign: 'left', fontWeight: 500 }}>
+                          {user.name}
+                        </Typography>
+                      </Box>
+                    </TableCell>
+                    <TableCell align="center" sx={{ color: '#fff' }}>{user.campaignsDone}</TableCell>
+                    <TableCell align="center" sx={{ color: '#fff' }}>{user.ongoingCampaigns}</TableCell>
+                    <TableCell align="center" sx={{ color: '#fff' }}>{user.rewards.toLocaleString()} ETH</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
+        </Grid>
+      </Grid>
+    </MainCard>
   );
 };
 
 TotalGrowthBarChart.propTypes = {
   isLoading: PropTypes.bool,
-  overallChannelAnalytics: PropTypes.number, // Assuming overallChannelAnalytics is a number
-  monthlyAnalytics: PropTypes.arrayOf(PropTypes.object) // Assuming monthlyAnalytics is an array of objects
+};
 
-
+TotalGrowthBarChart.defaultProps = {
+  isLoading: false,
 };
 
 export default TotalGrowthBarChart;
