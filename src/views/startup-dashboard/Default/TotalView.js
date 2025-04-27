@@ -57,7 +57,7 @@ const CardWrapper = styled(MainCard)(({ theme }) => ({
 
 // ===========================|| DASHBOARD DEFAULT - EARNING CARD ||=========================== //
 
-const EarningCard = ({ avgView }) => { // Accept overallChannelAnalytics as a prop
+const EarningCard = ({ completedCampaigns }) => { // Accept overallChannelAnalytics as a prop
   const theme = useTheme();
   const [anchorEl, setAnchorEl] = useState(null);
   const [a, seta] = useState("");
@@ -74,7 +74,7 @@ const EarningCard = ({ avgView }) => { // Accept overallChannelAnalytics as a pr
   React.useEffect(() => {
     const fetchData = async () => {
       try {
-        seta(avgView);
+        seta(completedCampaigns);
         console.log("hiii", a);
         setIsLoading(false);
       } catch (error) {
@@ -83,7 +83,7 @@ const EarningCard = ({ avgView }) => { // Accept overallChannelAnalytics as a pr
     };
 
     fetchData();
-  }, [avgView]);
+  }, [completedCampaigns]);
 
   return (
     <>
@@ -161,7 +161,7 @@ const EarningCard = ({ avgView }) => { // Accept overallChannelAnalytics as a pr
                 <Grid container alignItems="center">
                   <Grid item>
                     <Typography sx={{ fontSize: '2.125rem', fontWeight: 500, mr: 1, mt: 1.75, mb: 0.75 }}>
-                      {avgView}
+                      {completedCampaigns}
                     </Typography>
                   </Grid>
                 </Grid>
@@ -174,7 +174,7 @@ const EarningCard = ({ avgView }) => { // Accept overallChannelAnalytics as a pr
                     color: theme.palette.secondary[200]
                   }}
                 >
-                  Rewards Received
+                  Campaigns Completed
                 </Typography>
               </Grid>
             </Grid>

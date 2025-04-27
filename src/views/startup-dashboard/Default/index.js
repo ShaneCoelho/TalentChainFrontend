@@ -17,9 +17,43 @@ const Dashboard = () => {
   const [showCompleteProfileCard, setShowCompleteProfileCard] = useState(false);
   // const [userType, setUserType] = useState(null);
   const [overallChannelAnalytics, setOverallChannelAnalytics] = useState({});
-  const [avgView, setAvgView] = useState("");
-  const [views, setViews] = useState("");
+  // const [avgView, setAvgView] = useState("");
+  // const [views, setViews] = useState("");
   const [monthlyAnalytics, setMonthlyAnalytics] = useState([]);
+  const [stats, setStats] = useState(null);
+  const [error, setError] = useState('');
+
+  console.log(error)
+
+  useEffect(() => {
+    const fetchStartupStats = async () => {
+      try {
+        const token = localStorage.getItem('authToken');
+
+        const response = await fetch('http://localhost:4000/api/startup/campaign-stats', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({}) // Empty body because backend expects POST
+        });
+
+        if (!response.ok) {
+          const errorData = await response.json();
+          throw new Error(errorData.error || 'Failed to fetch stats');
+        }
+
+        const data = await response.json();
+        setStats(data);
+      } catch (err) {
+        console.error('Error fetching freelancer stats:', err.message);
+        setError(err.message);
+      }
+    };
+
+    fetchStartupStats();
+  }, []);
 
   useEffect(() => {
     const dummyUser = {
@@ -65,13 +99,14 @@ const Dashboard = () => {
 
     const hasNullValues = payload && Object.values(payload).some(value => value === null);
 
+
     const fetchData = () => {
-      const dummyData = {
-        overallChannelAnalytics: {
-          views: "100",
-          averageViewDuration: "50"
-        }
-      };
+      // const dummyData = {
+      //   overallChannelAnalytics: {
+      //     views: "100",
+      //     averageViewDuration: "20"
+      //   }
+      // };
 
       const dummyOverallChannelAnalytics = {
         averageViewPercentage: 72.5,
@@ -99,8 +134,8 @@ const Dashboard = () => {
 
       setMonthlyAnalytics(dummyMonthlyAnalytics);
       setOverallChannelAnalytics(dummyOverallChannelAnalytics);
-      setAvgView(dummyData.overallChannelAnalytics.averageViewDuration);
-      setViews(dummyData.overallChannelAnalytics.views);
+      // setAvgView(dummyData.overallChannelAnalytics.averageViewDuration);
+      // setViews(dummyData.overallChannelAnalytics.views);
       setLoading(false);
     };
 
@@ -140,18 +175,18 @@ const Dashboard = () => {
           <Grid item xs={12}>
             <Grid container spacing={gridSpacing}>
               <Grid item lg={4} md={6} sm={6} xs={12}>
-                <EarningCard isLoading={isLoading} avgView={avgView} />
+              <EarningCard isLoading={isLoading} totalCampaigns={stats?.totalCampaigns} />
               </Grid>
               <Grid item lg={4} md={6} sm={6} xs={12}>
-                <TotalView isLoading={isLoading} avgView={views} />
+              <TotalView isLoading={isLoading} completedCampaigns={stats?.completedCampaigns} />
               </Grid>
               <Grid item lg={4} md={12} sm={12} xs={12}>
                 <Grid container spacing={gridSpacing}>
                   <Grid item sm={6} xs={12} md={6} lg={12}>
-                    <TotalIncomeDarkCard isLoading={isLoading} />
+                  <TotalIncomeDarkCard isLoading={isLoading} assignedCampaignsCount={stats?.assignedCampaigns} />
                   </Grid>
                   <Grid item sm={6} xs={12} md={6} lg={12}>
-                    <TotalIncomeLightCard isLoading={isLoading} />
+                    <TotalIncomeLightCard isLoading={isLoading} ongoingCampaigns={stats?.ongoingCampaigns}/>
                   </Grid>
                 </Grid>
               </Grid>
