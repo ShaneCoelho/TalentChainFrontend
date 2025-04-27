@@ -55,7 +55,7 @@ const CardWrapper = styled(MainCard)(({ theme }) => ({
 
 // ===========================|| DASHBOARD DEFAULT - EARNING CARD ||=========================== //
 
-const EarningCard = ({ avgView }) => {
+const EarningCard = ({ completedCampaigns }) => {
   const theme = useTheme();
   const [anchorEl, setAnchorEl] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -70,10 +70,10 @@ const EarningCard = ({ avgView }) => {
 
   // Handle loading state
   useEffect(() => {
-    if (avgView !== undefined && avgView !== null) {
+    if (completedCampaigns !== undefined && completedCampaigns !== null) {
       setIsLoading(false);
     }
-  }, [avgView]);
+  }, [completedCampaigns]);
 
   return (
     <>
@@ -151,7 +151,7 @@ const EarningCard = ({ avgView }) => {
                 <Grid container alignItems="center">
                   <Grid item>
                     <Typography sx={{ fontSize: '2.125rem', fontWeight: 500, mr: 1, mt: 1.75, mb: 0.75 }}>
-                      {avgView !== undefined && avgView !== null ? avgView : 'N/A'}
+                      {completedCampaigns !== undefined && completedCampaigns !== null ? completedCampaigns : 'N/A'}
                     </Typography>
                   </Grid>
                 </Grid>
@@ -177,7 +177,7 @@ const EarningCard = ({ avgView }) => {
 
 EarningCard.propTypes = {
   isLoading: PropTypes.bool,
-  avgView: PropTypes.number // Updated prop type
+  completedCampaigns: PropTypes.number // Updated prop type
 };
 
 export default EarningCard;

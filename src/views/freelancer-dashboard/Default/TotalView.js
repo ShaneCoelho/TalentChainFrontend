@@ -11,7 +11,8 @@ import MainCard from 'ui-component/cards/MainCard';
 import SkeletonEarningCard from 'ui-component/cards/Skeleton/EarningCard';
 
 // assets
-import GitHubIcon from '@mui/icons-material/GitHub'; // CHANGED: imported GitHubIcon
+import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
+ // CHANGED: imported GitHubIcon
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import GetAppTwoToneIcon from '@mui/icons-material/GetAppOutlined';
 import FileCopyTwoToneIcon from '@mui/icons-material/FileCopyOutlined';
@@ -56,7 +57,7 @@ const CardWrapper = styled(MainCard)(({ theme }) => ({
 
 // ===========================|| DASHBOARD DEFAULT - EARNING CARD ||=========================== //
 
-const EarningCard = ({ avgView }) => {
+const EarningCard = ({ totalRewards }) => {
   const theme = useTheme();
   const [anchorEl, setAnchorEl] = useState(null);
   const [a, seta] = useState("");
@@ -73,7 +74,7 @@ const EarningCard = ({ avgView }) => {
   React.useEffect(() => {
     const fetchData = async () => {
       try {
-        seta(avgView);
+        seta(totalRewards);
         console.log("hiii", a);
         setIsLoading(false);
       } catch (error) {
@@ -82,7 +83,7 @@ const EarningCard = ({ avgView }) => {
     };
 
     fetchData();
-  }, [avgView]);
+  }, [totalRewards]);
 
   return (
     <>
@@ -105,7 +106,7 @@ const EarningCard = ({ avgView }) => {
                         mt: 1
                       }}
                     >
-                      <GitHubIcon fontSize="inherit" /> {/* CHANGED: GitHub Icon */}
+                      <AttachMoneyIcon fontSize="inherit" /> {/* CHANGED: GitHub Icon */}
                     </Avatar>
                   </Grid>
                   <Grid item>
@@ -160,7 +161,7 @@ const EarningCard = ({ avgView }) => {
                 <Grid container alignItems="center">
                   <Grid item>
                     <Typography sx={{ fontSize: '2.125rem', fontWeight: 500, mr: 1, mt: 1.75, mb: 0.75 }}>
-                      {avgView}
+                      {totalRewards} ETH
                     </Typography>
                   </Grid>
                 </Grid>
@@ -186,7 +187,7 @@ const EarningCard = ({ avgView }) => {
 
 EarningCard.propTypes = {
   isLoading: PropTypes.bool,
-  avgView: PropTypes.number // corrected to avgView
+  totalRewards: PropTypes.number // corrected to avgView
 };
 
 export default EarningCard;
