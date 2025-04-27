@@ -1,5 +1,3 @@
-// src/views/tasks/ViewTasks.js
-
 import React, { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import {
@@ -12,7 +10,8 @@ import {
   Divider,
   Link,
   Snackbar,
-  Alert
+  Alert,
+  CircularProgress
 } from "@mui/material";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
@@ -21,11 +20,11 @@ export default function ViewTasks() {
   const [task, setTask] = useState(null);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     const fetchTaskDetails = async () => {
       try {
-
         const res = await fetch("http://localhost:4000/api/freelancer/assigned-campaign-details", {
           method: "POST",
           headers: {
@@ -62,6 +61,8 @@ export default function ViewTasks() {
   }, [startupId, campaignId]);
 
   const handleSendForApproval = async () => {
+    setLoading(true);
+
     try {
       const token = localStorage.getItem("authToken");
 
@@ -84,6 +85,8 @@ export default function ViewTasks() {
     } catch (err) {
       console.error("Error sending approval request:", err);
       setError(err.message);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -106,10 +109,10 @@ export default function ViewTasks() {
   }
 
   return (
-    <Box sx={{ padding: 4 }}>
-      <Card elevation={3} sx={{ borderRadius: 3 }}>
+    <Box sx={{ padding: 4, backgroundColor: "#fafafa" }}>
+      <Card elevation={4} sx={{ borderRadius: 5, padding: 4, backgroundColor: "#ffffff" }}>
         <CardContent>
-          <Typography variant="h4" sx={{ fontWeight: "bold", marginBottom: 2 }}>
+          <Typography variant="h4" sx={{ fontWeight: "bold", marginBottom: 2, color: "#00796b" }}>
             {task.name}
           </Typography>
 
@@ -117,11 +120,11 @@ export default function ViewTasks() {
             {task.description}
           </Typography>
 
-          <Divider sx={{ marginBottom: 2 }} />
+          <Divider sx={{ marginBottom: 3 }} />
 
-          <Grid container spacing={2}>
+          <Grid container spacing={3}>
             <Grid item xs={12} sm={6}>
-              <Typography variant="subtitle1" sx={{ fontWeight: "bold" }}>
+              <Typography variant="subtitle1" sx={{ fontWeight: "bold", color: "#00796b" }}>
                 Useful Links
               </Typography>
               <Typography variant="body2" sx={{ marginTop: 1 }}>
@@ -147,7 +150,7 @@ export default function ViewTasks() {
             </Grid>
 
             <Grid item xs={12} sm={6}>
-              <Typography variant="subtitle1" sx={{ fontWeight: "bold" }}>
+              <Typography variant="subtitle1" sx={{ fontWeight: "bold", color: "#00796b" }}>
                 Details
               </Typography>
               <Typography variant="body2" sx={{ marginTop: 1 }}>
@@ -162,23 +165,26 @@ export default function ViewTasks() {
           </Grid>
 
           <Box sx={{ textAlign: "center", marginTop: 4 }}>
-            <Button
-              variant="contained"
-              size="large"
-              onClick={handleSendForApproval}
-              sx={{
-                backgroundColor: "#252526",
-                color: "#fff",
-                borderRadius: 2,
-                paddingX: 4,
-                paddingY: 1,
-                "&:hover": {
-                  backgroundColor: "#3a3a3a"
-                }
-              }}
-            >
-              🚀 Send for Approval
-            </Button>
+          <Button
+  variant="contained"
+  size="large"
+  onClick={handleSendForApproval}
+  sx={{
+    backgroundColor: "#000000",  // Black background
+    color: "#fff",               // White text
+    borderRadius: 3,
+    paddingX: 4,
+    paddingY: 1.5,
+    "&:hover": {
+      backgroundColor: "#333333",  // Slightly lighter black on hover
+    },
+    transition: "all 0.3s ease-in-out"
+  }}
+  disabled={loading}
+>
+  {loading ? <CircularProgress size={26} color="inherit" /> : "🚀 Send for Approval"}
+</Button>
+
           </Box>
         </CardContent>
       </Card>

@@ -21,7 +21,7 @@ const AppliedCampaignDetails = Loadable(lazy(() => import("views/campaign/freela
 const Event = Loadable(lazy(() => import("views/event/freelancer_event/FreelancerEvent")));
 const ExploreEvent = Loadable(lazy(() => import("views/event/freelancer_event/ExploreEvent")));
 const SelectedEvent = Loadable(lazy(() => import("views/event/freelancer_event/SelectedEvent")));
-
+const ChatBotFreelancer = Loadable(lazy(() => import("views/campaign/freelancer/ChatBotFreelancer"))); // Added ChatBotFreelancer
 const Gifting = Loadable(lazy(() => import("views/freelancer_gifting/freelancer/AcceptedGift")));
 
 const Account = Loadable(lazy(() => import("views/accounts/freelancer/account")));
@@ -60,6 +60,7 @@ const MainRoutes = {
     { path: "setting", element: <ProtectedRoute><Setting /></ProtectedRoute> },
     { path: "try", element: <Try /> },
     { path: "completeprofile", element: <ProtectedRoute><CompleteProfilefreelancer /></ProtectedRoute> },
+    { path: "chatbot", element: <ProtectedRoute><ChatBotFreelancer /></ProtectedRoute> },
 
     {
       path: "campaign",
@@ -70,6 +71,7 @@ const MainRoutes = {
         { path: "applied-campaign-details/:startupId/:campaignId", element: <ProtectedRoute><AppliedCampaignDetails /></ProtectedRoute> },
         { path: ":slug/:id", element: <ProtectedRoute><SelectedCampaign /></ProtectedRoute> },
         { path: "draft/:id/:slug", element: <ProtectedRoute><CampaignDraft /></ProtectedRoute> },
+         // Added ChatBotFreelancer route
       ]
     },
 

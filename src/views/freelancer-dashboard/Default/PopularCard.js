@@ -40,6 +40,19 @@ const PopularCard = ({ isLoading }) => {
         cost: 0.9,
         transaction_id: 'TX11121',
       },
+      {
+        id: 4,
+        campaign: { name: 'Automated Phone' },
+        cost: 1.2,
+        transaction_id: 'TX11222',
+      },
+      {
+        id: 5,
+        campaign: { name: 'FintechAI' },
+        cost: 1.9,
+        transaction_id: 'TX11124',
+      },
+
     ];
     
     // Set the dummy data

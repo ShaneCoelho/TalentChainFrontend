@@ -9,7 +9,7 @@ import MainCard from 'ui-component/cards/MainCard';
 import TotalIncomeCard from 'ui-component/cards/Skeleton/TotalIncomeCard';
 
 // assets
-import GitHubIcon from '@mui/icons-material/GitHub'; // CHANGED: import GitHubIcon
+import BitcoinIcon from '@mui/icons-material/AccountBalanceWallet'; // Example Bitcoin icon (use other if desired)
 
 // styles
 const CardWrapper = styled(MainCard)(({ theme }) => ({
@@ -61,7 +61,7 @@ const TotalIncomeLightCard = ({ isLoading }) => {
                       color: theme.palette.warning.dark
                     }}
                   >
-                    <GitHubIcon fontSize="inherit" /> {/* CHANGED: GitHub Icon */}
+                    <BitcoinIcon fontSize="inherit" /> {/* Changed to Bitcoin Icon */}
                   </Avatar>
                 </ListItemAvatar>
                 <ListItemText

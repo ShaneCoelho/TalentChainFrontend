@@ -32,11 +32,11 @@ const utilities = {
       breadcrumbs: false
     },
     {
-      id: 'events',
-      title: 'Events',
+      id: 'freelancerupaskhelp',
+      title: 'Ask Help',
       type: 'item',
       icon: icons.IconWindmill,
-      url: '/freelancer/event',
+      url: '/freelancer/chatbot', // Updated to match the ChatBot route
     }
   ]
 };

@@ -231,7 +231,7 @@ const ViewCampaign = () => {
                 },
               }}
               onClick={handleInterest}
-              disabled={buttonLoading}
+              disabled={buttonLoading} // Disable the button while loading
             >
               {buttonLoading ? <CircularProgress size={26} color="inherit" /> : "I am Interested 🚀"}
             </Button>
