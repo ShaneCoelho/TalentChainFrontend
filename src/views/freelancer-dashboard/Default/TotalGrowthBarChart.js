@@ -46,42 +46,42 @@ const TotalGrowthBarChart = ({ isLoading, leaderboardData = dummyLeaderboardData
   return (
     <>
       {isLoading ? (
-        <Typography sx={{ color: '#fff' }}>Loading...</Typography>
+        <Typography sx={{ color: '#fff', textAlign: 'center', mt: 5 }}>Loading...</Typography>
       ) : (
-        <MainCard sx={{ backgroundColor: '#1e1e2f', color: '#fff' }}>
-          <Grid container spacing={gridSpacing}>
+        <MainCard sx={{ backgroundColor: '#1e1e2f', color: '#fff', p: 3 }}>
+          <Grid container spacing={gridSpacing} justifyContent="center">
             <Grid item xs={12}>
-              <Typography variant="h4" gutterBottom sx={{ color: '#fff' }}>
+              <Typography variant="h4" gutterBottom sx={{ textAlign: 'center', color: '#fff' }}>
                 Top Contributors
               </Typography>
             </Grid>
             <Grid item xs={12}>
-              <TableContainer component={Paper} sx={{ backgroundColor: '#2c2c3e' }}>
+              <TableContainer component={Paper} sx={{ backgroundColor: '#2c2c3e', boxShadow: 'none' }}>
                 <Table>
                   <TableHead>
                     <TableRow>
-                      <TableCell sx={{ color: '#fff', fontWeight: 'bold' }}>Rank</TableCell>
-                      <TableCell sx={{ color: '#fff', fontWeight: 'bold' }}>Username</TableCell>
-                      <TableCell sx={{ color: '#fff', fontWeight: 'bold' }}>Campaigns Done</TableCell>
-                      <TableCell sx={{ color: '#fff', fontWeight: 'bold' }}>Ongoing Campaigns</TableCell>
-                      <TableCell sx={{ color: '#fff', fontWeight: 'bold' }}>Rewards</TableCell>
+                      <TableCell align="center" sx={{ color: '#fff', fontWeight: 'bold' }}>Rank</TableCell>
+                      <TableCell align="center" sx={{ color: '#fff', fontWeight: 'bold' }}>Username</TableCell>
+                      <TableCell align="center" sx={{ color: '#fff', fontWeight: 'bold' }}>Campaigns Done</TableCell>
+                      <TableCell align="center" sx={{ color: '#fff', fontWeight: 'bold' }}>Ongoing Campaigns</TableCell>
+                      <TableCell align="center" sx={{ color: '#fff', fontWeight: 'bold' }}>Rewards</TableCell>
                     </TableRow>
                   </TableHead>
                   <TableBody>
                     {(leaderboardData || []).map((user, index) => (
                       <TableRow key={index} hover sx={{ '&:hover': { backgroundColor: '#3b3b50' } }}>
-                        <TableCell sx={{ color: '#fff' }}>{index + 1}</TableCell>
-                        <TableCell>
-                          <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                            <Avatar src={user.profileImage} alt={user.name} sx={{ width: 30, height: 30, mr: 1 }} />
+                        <TableCell align="center" sx={{ color: '#fff' }}>{index + 1}</TableCell>
+                        <TableCell align="center">
+                          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                            <Avatar src={user.profileImage} alt={user.name} sx={{ width: 36, height: 36, mr: 1 }} />
                             <Typography variant="subtitle2" sx={{ color: '#fff' }}>
                               {user.name}
                             </Typography>
                           </Box>
                         </TableCell>
-                        <TableCell sx={{ color: '#fff' }}>{user.campaignsDone}</TableCell>
-                        <TableCell sx={{ color: '#fff' }}>{user.ongoingCampaigns}</TableCell>
-                        <TableCell sx={{ color: '#fff' }}>${user.rewards.toLocaleString()}</TableCell>
+                        <TableCell align="center" sx={{ color: '#fff' }}>{user.campaignsDone}</TableCell>
+                        <TableCell align="center" sx={{ color: '#fff' }}>{user.ongoingCampaigns}</TableCell>
+                        <TableCell align="center" sx={{ color: '#fff' }}>${user.rewards.toLocaleString()}</TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
