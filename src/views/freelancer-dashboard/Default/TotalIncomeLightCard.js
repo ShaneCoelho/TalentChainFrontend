@@ -9,7 +9,7 @@ import MainCard from 'ui-component/cards/MainCard';
 import TotalIncomeCard from 'ui-component/cards/Skeleton/TotalIncomeCard';
 
 // assets
-import EventIcon from '@mui/icons-material/Event';
+import GitHubIcon from '@mui/icons-material/GitHub'; // CHANGED: import GitHubIcon
 
 // styles
 const CardWrapper = styled(MainCard)(({ theme }) => ({
@@ -61,7 +61,7 @@ const TotalIncomeLightCard = ({ isLoading }) => {
                       color: theme.palette.warning.dark
                     }}
                   >
-                    <EventIcon fontSize="inherit" />
+                    <GitHubIcon fontSize="inherit" /> {/* CHANGED: GitHub Icon */}
                   </Avatar>
                 </ListItemAvatar>
                 <ListItemText
@@ -79,7 +79,7 @@ const TotalIncomeLightCard = ({ isLoading }) => {
                         mt: 0.5
                       }}
                     >
-                      Ongoing Events
+                      Worldwide Ranking
                     </Typography>
                   }
                 />

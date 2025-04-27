@@ -10,7 +10,7 @@ import MainCard from 'ui-component/cards/MainCard';
 import SkeletonEarningCard from 'ui-component/cards/Skeleton/EarningCard';
 
 // assets
-import YouTubeIcon from '@mui/icons-material/YouTube';
+import GitHubIcon from '@mui/icons-material/GitHub'; // CHANGED: import GitHub instead of YouTube
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import GetAppTwoToneIcon from '@mui/icons-material/GetAppOutlined';
 import FileCopyTwoToneIcon from '@mui/icons-material/FileCopyOutlined';
@@ -96,7 +96,7 @@ const EarningCard = ({ avgView }) => {
                         mt: 1
                       }}
                     >
-                      <YouTubeIcon fontSize="inherit" />
+                      <GitHubIcon fontSize="inherit" /> {/* CHANGED: GitHub Icon */}
                     </Avatar>
                   </Grid>
                   <Grid item>
@@ -164,7 +164,7 @@ const EarningCard = ({ avgView }) => {
                     color: theme.palette.secondary[200]
                   }}
                 >
-                  Average View Duration
+                  Campaigns Completed
                 </Typography>
               </Grid>
             </Grid>
