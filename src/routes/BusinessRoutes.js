@@ -86,6 +86,9 @@ const CampaignList2 = Loadable(
 const ViewCampaign = Loadable(
   lazy(() => import("views/campaign/startup/ViewCampaign"))
 );
+const ViewFreelancer = Loadable(
+  lazy(() => import("views/campaign/startup/ViewFreelancer"))
+);
 
 
 // try 
@@ -186,6 +189,10 @@ const MainRoutes = {
           path: "draft/:freelancerId/:campaignId/:amount",
           element: <ProtectedRoute ><CampaignDraft /></ProtectedRoute>,
         },
+        {
+          path: "view-freelancer/:freelancerId",  // The path will include freelancerId as a dynamic parameter
+           element: <ProtectedRoute><ViewFreelancer /></ProtectedRoute>,
+        }
       ],
     },
     {

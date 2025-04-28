@@ -1,167 +1,172 @@
-import React from "react";
-import { Box } from "@mui/system";
-import Grid from "@mui/material/Grid";
-import Card from "@mui/material/Card";
-import CardMedia from "@mui/material/CardMedia";
-import { Typography } from "@mui/material";
-import Chip from '@mui/material/Chip';
-import LocationOnIcon from "@mui/icons-material/LocationOn";
-import PropTypes from "prop-types";
-import Tabs from "@mui/material/Tabs";
-import Tab from "@mui/material/Tab";
-import Analytics from "./components/Analytics";
-import About from './components/About'
-import CompleteProfileCard from "./components/CompleteProfileCard";
-import { NavLink } from "react-router-dom";
-
-function CustomTabPanel(props) {
-  const { children, value, index, ...other } = props;
-
-  return (
-    <div
-      role="tabpanel"
-      hidden={value !== index}
-      id={`simple-tabpanel-${index}`}
-      aria-labelledby={`simple-tab-${index}`}
-      {...other}
-    >
-      {value === index && (
-        <Box sx={{ p: 3 }}>
-          <Typography>{children}</Typography>
-        </Box>
-      )}
-    </div>
-  );
-}
-
-CustomTabPanel.propTypes = {
-  children: PropTypes.node,
-  index: PropTypes.number.isRequired,
-  value: PropTypes.number.isRequired,
-};
-
-function a11yProps(index) {
-  return {
-    id: `simple-tab-${index}`,
-    "aria-controls": `simple-tabpanel-${index}`,
-  };
-}
+import {
+  Avatar,
+  Button,
+  TextField,
+  Box,
+  Typography,
+  Container,
+} from "@mui/material";
+import React, { useEffect, useState } from "react";
 
 export default function Account() {
-  const [value, setValue] = React.useState(0);
-  const user = JSON.parse(localStorage.getItem("user"))
+  const [photo, setPhoto] = useState(null); // actual file
+  const [preview, setPreview] = useState(""); // preview URL
 
-  const isProfileIncomplete = !user ||
-  !user.business ||
-  !user.business[0] ||
-  !user.business[0].image ||
-  !user.business[0].name ||
-  !user.business[0].user ||
-  !user.business[0].industry ||
-  user.business[0].industry.length === 0 ||
-  !user.business[0].address ||
-  !user.business[0].country;
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [regNo, setRegNo] = useState('');
+  const [companyType, setCompanyType] = useState('');
+  const [skills, setSkills] = useState('');
 
-
-  const handleChange = (event, newValue) => {
-    setValue(newValue);
+  const handlePhotoChange = (e) => {
+    const file = e.target.files[0];
+    setPhoto(file);
+    setPreview(URL.createObjectURL(file)); // update preview
   };
-  return (
-    <Box sx={{ display: "flex", width: 1 }}>
-        {isProfileIncomplete ? (
-            <Box sx={{width:1}} component={NavLink} to="/business/completeprofile">
-            <CompleteProfileCard  />
-          </Box>
-          ) : (
-      <Grid container spacing={2}>
-        <Grid item xs={3}>
-          <Box
-            className="accountimg"
-            sx={{
-              backgroundColor: "white",
-              display: "flex",
-              borderRadius: "16px",
-              flexDirection: "column",
-              alignItems: "center",
-            }}
-          >
-            <Card>
-              <CardMedia
-                component="img"
-                image={user.business[0].image}
-                alt="green iguana"
-              />
-            </Card>
 
-            <Box
-              sx={{
-                padding: "12px",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-              }}
-            >
-              <Typography sx={{ fontSize: "24px" }}>{user.business[0].name}</Typography>
-              <Typography sx={{ fontSize: "14px" }}>@{user.business[0].user}</Typography>
-              <Typography sx={{  fontSize: "12px", marginTop:"10px" }}>
-              {user.business[0].industry.map((industry, index) => (
-                    <Chip sx={{margin:"3px"}} key={index} label={industry} />
-                  ))}
-              </Typography>
-              <Box
-                sx={{
-                  display: "flex",
-                  marginTop: "20px",
-                  justifyContent: "center",
-                  alignItems: "center",
-                }}
-              >
-                <LocationOnIcon fontSize="small" />
-                <Typography>{user.business[0].address}, {user.business[0].country}</Typography>
-              </Box>
-              
-            </Box>
-          </Box>
-          
-        </Grid>
-        <Grid item xs={9}>
-          <Box
+  useEffect(() => {
+    const fetchAccount = async () => {
+      try {
+        const response = await fetch("http://localhost:4000/api/account/get-details", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: localStorage.getItem("authToken"),
+          },
+        });
+
+        const data = await response.json();
+        if (response.ok) {
+          setName(data.name || "");
+          setEmail(data.email || "");
+          setRegNo(data.reg_no || "");
+          setCompanyType(data.company_type || "");
+          setSkills((data.skills || []).join(", "));
+          setPreview(data.image || "");
+        } else {
+          console.error("Failed to load account:", data.message);
+        }
+      } catch (error) {
+        console.error("Error fetching account details:", error);
+      }
+    };
+
+    fetchAccount();
+  }, []);
+
+  const handleAccountSubmit = async () => {
+    const formData = new FormData();
+    formData.append("name", name);
+    formData.append("email", email);
+    formData.append("reg_no", regNo);
+    formData.append("company_type", companyType);
+    formData.append("skills", skills);
+    if (photo) formData.append("photo", photo);
+
+    try {
+      const res = await fetch("http://localhost:4000/api/account/update-details", {
+        method: "POST",
+        headers: {
+          Authorization: localStorage.getItem("authToken"),
+        },
+        body: formData,
+      });
+
+      const result = await res.json();
+      if (res.ok) {
+        alert("Account updated successfully!");
+      } else {
+        alert("Error: " + result.message);
+      }
+    } catch (err) {
+      console.error("Error updating account:", err);
+      alert("An unexpected error occurred.");
+    }
+  };
+
+  return (
+    <Container
+      sx={{
+        backgroundColor: "white",
+        borderRadius: "5px",
+        boxShadow: 3,
+        p: 2,
+        maxWidth: "600px",
+        height: "85vh",
+        overflowY: "auto",
+        margin: "auto",
+      }}
+    >
+      <Box sx={{ textAlign: "center", width: "100%" }}>
+        <label htmlFor="upload-photo">
+          <input
+            type="file"
+            id="upload-photo"
+            accept="image/*"
+            style={{ display: "none" }}
+            onChange={handlePhotoChange}
+          />
+          <Avatar
             sx={{
-              backgroundColor: "white",
-              display: "flex",
-              borderRadius: "16px",
-              flexDirection: "column",
-              alignItems: "center",
+              width: 100,
+              height: 100,
+              margin: "auto",
+              cursor: "pointer",
+              border: "2px solid #252526",
             }}
+            src={preview}
+          />
+          <Typography variant="caption" display="block" sx={{ color: "gray", mt: 1 }}>
+            Click to upload profile picture
+          </Typography>
+        </label>
+
+        <Box sx={{ maxWidth: "80%", margin: "auto", mt: 3 }}>
+          <TextField
+            fullWidth
+            label="Name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            sx={{ mb: 2 }}
+          />
+          <TextField
+            fullWidth
+            label="Email ID"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            sx={{ mb: 2 }}
+          />
+          <TextField
+            fullWidth
+            label="Registration Number"
+            value={regNo}
+            onChange={(e) => setRegNo(e.target.value)}
+            sx={{ mb: 2 }}
+          />
+          <TextField
+            fullWidth
+            label="Company Type"
+            value={companyType}
+            onChange={(e) => setCompanyType(e.target.value)}
+            sx={{ mb: 2 }}
+          />
+          <TextField
+            fullWidth
+            label="Skills"
+            value={skills}
+            onChange={(e) => setSkills(e.target.value)}
+            sx={{ mb: 2 }}
+          />
+          <Button
+            variant="contained"
+            fullWidth
+            sx={{ mt: 2, backgroundColor: "#252526", "&:hover": { backgroundColor: "#1e1e1e" } }}
+            onClick={handleAccountSubmit}
           >
-            <Box sx={{ width: "100%" }}>
-              <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
-                <Tabs
-                  value={value}
-                  onChange={handleChange}
-                  aria-label="Accounts"
-                >
-                  <Tab label="About" {...a11yProps(0)} />
-                  <Tab label="Analytics" {...a11yProps(1)} />
-                </Tabs>
-              </Box>
-              <CustomTabPanel value={value} index={0}>
-                <About/>
-              </CustomTabPanel>
-              <CustomTabPanel value={value} index={1}>
-              <Analytics/>
-              </CustomTabPanel>
-              <CustomTabPanel value={value} index={2}>
-                Item 
-              </CustomTabPanel>
-              <CustomTabPanel value={value} index={3}>
-                Item 
-              </CustomTabPanel>
-            </Box>
-          </Box>
-        </Grid>
-      </Grid>
-      )}
-    </Box>
+            Save Changes
+          </Button>
+        </Box>
+      </Box>
+    </Container>
   );
 }
