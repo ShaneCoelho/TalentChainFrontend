@@ -1,224 +1,178 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import {
-  Box,
   Avatar,
-  Typography,
-  Paper,
-  Divider,
+  Box,
+  //Card,
+  CardContent,
   CircularProgress,
+  Container,
+  Divider,
+  Typography,
+  Chip,
+  Link,
+  //Grid,
+  Paper
 } from "@mui/material";
 
+const SectionHeader = ({ title }) => (
+  <Typography variant="h6" fontWeight="bold" color="primary" gutterBottom>
+    {title}
+  </Typography>
+);
+
 const ViewFreelancer = () => {
-  const { freelancerId } = useParams();
-  const [freelancer, setFreelancer] = useState(null);
+  const { id } = useParams();
+  const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Dummy data for freelancer
-  const dummyFreelancerData = {
-    name: "John Doe",
-    email: "johndoe@example.com",
-    phone: "+1234567890",
-    photo: "https://randomuser.me/api/portraits/men/1.jpg",
-    about: "A passionate software developer with experience in full-stack development.",
-    skills: ["JavaScript", "React", "Node.js"],
-    education: [
-      {
-        institute: "University of Example",
-        degree: "Bachelor of Science in Computer Science",
-        startDate: "2015",
-        endDate: "2019",
-      },
-    ],
-    experience: [
-      {
-        company: "Tech Solutions",
-        position: "Frontend Developer",
-        startDate: "2020",
-        endDate: "2022",
-      },
-    ],
-    projects: [
-      {
-        name: "Project 1",
-        description: "A web application built with React and Node.js.",
-        link: "https://example.com/project1",
-      },
-    ],
-  };
-
   useEffect(() => {
-    const fetchFreelancer = async () => {
-      const token = localStorage.getItem("authToken");
-      console.log("Fetching freelancer data...");
+    const fetchProfile = async () => {
       try {
-        const res = await fetch(
-          `http://localhost:4000/api/freelancer/view_profile`,
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${token}`,
-            },
-            body: JSON.stringify({ freelancerId }),
-          }
-        );
-        const data = await res.json();
-        console.log("API Response Data: ", data);
+        const response = await fetch("http://localhost:4000/api/startup/view-profile", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ freelancerId: id }),
+        });
 
-        // If API data exists, set it; else fallback to dummy data
-        if (data && data.freelancer) {
-          setFreelancer(data.freelancer);
-        } else {
-          console.log("Error fetching data, using dummy data.");
-          setFreelancer(dummyFreelancerData);
+        if (!response.ok) {
+          throw new Error("Failed to fetch profile");
         }
+
+        const data = await response.json();
+        setProfile(data);
       } catch (error) {
-        console.error("Error fetching freelancer:", error);
-        // Use dummy data if API call fails
-        setFreelancer(dummyFreelancerData);
+        console.error("Error fetching profile:", error);
       } finally {
         setLoading(false);
       }
     };
 
-    fetchFreelancer();
-  }, [freelancerId]);
+    fetchProfile();
+  }, [id]);
 
   if (loading) {
     return (
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          height: "60vh",
-        }}
-      >
-        <CircularProgress />
-      </Box>
+      <Container sx={{ mt: 10, textAlign: "center" }}>
+        <CircularProgress size={50} thickness={5} />
+      </Container>
     );
   }
 
-  if (!freelancer) {
-    return <Typography>Error loading freelancer details.</Typography>;
+  if (!profile) {
+    return (
+      <Container sx={{ mt: 10 }}>
+        <Typography variant="h6" color="error">
+          Failed to load profile.
+        </Typography>
+      </Container>
+    );
   }
 
   return (
-    <Box sx={{ p: 4, maxWidth: 800, mx: "auto" }}>
-      {/* Basic Info */}
-      <Paper sx={{ p: 3, mb: 4 }} elevation={3}>
-        <Box sx={{ textAlign: "center" }}>
-          <Avatar
-            src={freelancer.photo}
-            sx={{ width: 100, height: 100, margin: "auto", mb: 2 }}
-          />
-          <Typography variant="h5">{freelancer.name}</Typography>
-          <Typography>{freelancer.email}</Typography>
-          <Typography>{freelancer.phone}</Typography>
-        </Box>
-      </Paper>
-
-      {/* Professional Summary */}
-      <Section title="Professional Summary">
-        <Typography>
-          <strong>About:</strong> {freelancer.about}
-        </Typography>
-        <Typography sx={{ mt: 1 }}>
-          <strong>Skills:</strong> {freelancer.skills?.join(", ")}
-        </Typography>
-      </Section>
-
-      {/* Education */}
-      <Section title="Education">
-        {freelancer.education?.length ? (
-          freelancer.education.map((edu, index) => (
-            <Box key={index} sx={{ mb: 2 }}>
-              <Typography>
-                <strong>Institute:</strong> {edu.institute}
+    <Container maxWidth="md" sx={{ mt: 5 }}>
+      <Paper elevation={4} sx={{ borderRadius: 3 }}>
+        <CardContent>
+          <Box display="flex" alignItems="center" flexDirection={{ xs: 'column', sm: 'row' }} mb={3}>
+            <Avatar
+              src={profile.profileImage}
+              sx={{ width: 100, height: 100, mr: { sm: 3 }, mb: { xs: 2, sm: 0 } }}
+            />
+            <Box textAlign={{ xs: "center", sm: "left" }}>
+              <Typography variant="h5" fontWeight="bold">
+                {profile.name}
               </Typography>
-              <Typography>
-                <strong>Degree:</strong> {edu.degree}
-              </Typography>
-              <Typography>
-                <strong>Start:</strong> {edu.startDate}
-              </Typography>
-              <Typography>
-                <strong>End:</strong> {edu.endDate}
-              </Typography>
-              <Divider sx={{ mt: 1, mb: 1 }} />
+              <Typography color="textSecondary">{profile.email}</Typography>
+              <Typography color="textSecondary">{profile.phone}</Typography>
             </Box>
-          ))
-        ) : (
-          <Typography>No education records available.</Typography>
-        )}
-      </Section>
+          </Box>
 
-      {/* Work Experience */}
-      <Section title="Work Experience">
-        {freelancer.experience?.length ? (
-          freelancer.experience.map((exp, index) => (
-            <Box key={index} sx={{ mb: 2 }}>
-              <Typography>
-                <strong>Company:</strong> {exp.company}
-              </Typography>
-              <Typography>
-                <strong>Position:</strong> {exp.position}
-              </Typography>
-              <Typography>
-                <strong>Start:</strong> {exp.startDate}
-              </Typography>
-              <Typography>
-                <strong>End:</strong> {exp.endDate}
-              </Typography>
-              <Divider sx={{ mt: 1, mb: 1 }} />
-            </Box>
-          ))
-        ) : (
-          <Typography>No work experience records available.</Typography>
-        )}
-      </Section>
+          <Divider sx={{ my: 3 }} />
 
-      {/* Projects */}
-      <Section title="Projects">
-        {freelancer.projects?.length ? (
-          freelancer.projects.map((proj, index) => (
-            <Box key={index} sx={{ mb: 2 }}>
-              <Typography>
-                <strong>Project Name:</strong> {proj.name}
-              </Typography>
-              <Typography>
-                <strong>Description:</strong> {proj.description}
-              </Typography>
-              {proj.link && (
-                <Typography>
-                  <strong>Link:</strong>{" "}
-                  <a href={proj.link} target="_blank" rel="noopener noreferrer">
-                    {proj.link}
-                  </a>
+          <SectionHeader title="About" />
+          <Typography paragraph sx={{ whiteSpace: 'pre-line' }}>
+            {profile.about || "No description available."}
+          </Typography>
+
+          <SectionHeader title="Skills" />
+          <Box display="flex" flexWrap="wrap" mb={3}>
+            {profile.skills[0]?.split(',').map((skill, index) => (
+              <Chip
+                key={index}
+                label={skill.trim()}
+                sx={{ mr: 1, mb: 1, backgroundColor: "#e3f2fd" }}
+              />
+            ))}
+          </Box>
+
+          <Divider sx={{ my: 3 }} />
+
+          <SectionHeader title="Education" />
+          {profile.education.length > 0 ? (
+            profile.education.map((edu) => (
+              <Box key={edu._id} mb={2}>
+                <Typography variant="subtitle1" fontWeight="bold">
+                  {edu.inst_name}
                 </Typography>
-              )}
-              <Divider sx={{ mt: 1, mb: 1 }} />
-            </Box>
-          ))
-        ) : (
-          <Typography>No project records available.</Typography>
-        )}
-      </Section>
-    </Box>
+                <Typography variant="body2">{edu.degree}</Typography>
+                <Typography variant="caption" color="textSecondary">
+                  {new Date(edu.start_year).getFullYear()} - {new Date(edu.end_year).getFullYear()}
+                </Typography>
+              </Box>
+            ))
+          ) : (
+            <Typography>No education details provided.</Typography>
+          )}
+
+          <Divider sx={{ my: 3 }} />
+
+          <SectionHeader title="Experience" />
+          {profile.experience.length > 0 ? (
+            profile.experience.map((exp) => (
+              <Box key={exp._id} mb={2}>
+                <Typography variant="subtitle1" fontWeight="bold">
+                  {exp.company_name}
+                </Typography>
+                <Typography variant="body2">{exp.position}</Typography>
+                <Typography variant="caption" color="textSecondary">
+                  {new Date(exp.start_date).toLocaleDateString()} -{" "}
+                  {new Date(exp.end_date).toLocaleDateString()}
+                </Typography>
+              </Box>
+            ))
+          ) : (
+            <Typography>No experience details provided.</Typography>
+          )}
+
+          <Divider sx={{ my: 3 }} />
+
+          <SectionHeader title="Projects" />
+          {profile.projects.length > 0 ? (
+            profile.projects.map((proj) => (
+              <Box key={proj._id} mb={2}>
+                <Typography variant="subtitle1" fontWeight="bold">
+                  {proj.proj_name}
+                </Typography>
+                <Typography variant="body2">{proj.desc}</Typography>
+                <Link
+                  href={proj.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  underline="hover"
+                >
+                  {proj.link}
+                </Link>
+              </Box>
+            ))
+          ) : (
+            <Typography>No projects added yet.</Typography>
+          )}
+        </CardContent>
+      </Paper>
+    </Container>
   );
 };
-
-// Reusable Section component
-const Section = ({ title, children }) => (
-  <Box sx={{ mb: 4 }}>
-    <Typography variant="h6" sx={{ mb: 2 }}>
-      {title}
-    </Typography>
-    <Paper variant="outlined" sx={{ p: 2 }}>
-      {children}
-    </Paper>
-  </Box>
-);
 
 export default ViewFreelancer;

@@ -167,7 +167,9 @@ const ViewCampaign = () => {
             user={user}
             actions={
               <>
-                <Button variant="outlined" sx={{ mr: 1 }}>View Profile</Button>
+                <Button variant="outlined" sx={{ mr: 1 }} onClick={() => navigate(`/startup/campaign/freelancer/view/${user._id}`)}>
+                  View Profile
+                </Button>
                 <Button variant="contained" onClick={() => handleAssign(user)}>Assign</Button>
               </>
             }
