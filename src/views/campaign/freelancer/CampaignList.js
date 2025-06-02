@@ -8,7 +8,7 @@ import { Search, CalendarToday } from "@mui/icons-material";
 import { SiEthereum } from "react-icons/si";
 
 const fetchCampaigns = async ({ pageParam = 1 }) => {
-  const { data } = await axios.post("http://localhost:4000/api/freelancer/explore-campaigns", {
+  const { data } = await axios.post("http://localhost:4000/api/freelancer/explore-campaigns-redis", {
     page: pageParam,
     limit: 10
   });
